@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "note": "一个变体一份配置；run_variant.py 会 merge 到 base 上。等预算 = 样本数、容量、分辨率、目标信息量全部对齐。",
+  "base": {
+    "dataset": {"name": "mvtec", "root": "D:/data/mvtec", "resolution": 448, "source_categories": "auto"},
+    "encoder": {"name": "dinov2_vits14", "frozen": true, "patch": 14},
+    "score": {"name": "patchcore", "coreset_ratio": 0.01, "k": 9},
+    "anchors": {"tau_n": 0.2, "tau_a": 0.8, "reliability": "none"},
+    "pair": {"lambdas": [1.0, 1.0, 1.0], "matching": "greedy", "tau_temp": 0.1},
+    "boundary": {"mode": "midpoint"},
+    "synth": {"steps": 5, "margin": 0.1, "preserve_side": true},
+    "interval": {"kappa": 1.0, "w_min": 0.01, "alpha": 0.1},
+    "eval": {"seeds": [0, 1, 2], "metrics": ["pixel_auroc", "pixel_ap", "aupro", "boundary_recall", "coverage"]}
+  },
+  "variants": [
+    {"id": "v0_reference", "desc": "只用参考分数 s0（冻结），下界", "overrides": {}},
+    {"id": "v1_normal_only", "desc": "只合成正常侧支持", "overrides": {"synth": {"sides": "normal"}}},
+    {"id": "v2_abnormal_only", "desc": "只合成异常侧支持", "overrides": {"synth": {"sides": "abnormal"}}},
+    {"id": "v3_random_perturb", "desc": "双侧随机/噪声扰动（排除'扰动本身有效'）", "overrides": {"synth": {"mode": "random"}}},
+    {"id": "v4_bilateral_nopair", "desc": "双侧困难支持，但两侧独立搜索（G2 的关键对照）", "overrides": {"pair": {"matching": "independent"}}},
+    {"id": "v5_train_synth", "desc": "训练期合成（区分训练期 vs 冻结推理期）", "overrides": {"synth": {"stage": "train"}}},
+    {"id": "v6_frozen_cond", "desc": "本方案：冻结支持条件化双侧", "overrides": {"synth": {"mode": "path", "stage": "inference"}}},
+    {"id": "v7_direct_cond", "desc": "直接锚点条件化，等记忆等容量（G1 的生死线）", "overrides": {"synth": {"mode": "none", "condition_on_anchors": true}}}
+  ]
+}
