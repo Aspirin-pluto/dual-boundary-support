@@ -10,8 +10,8 @@
 | 检查点 | 截止 | 状态 | 产物 / 证据 |
 |---|---|---|---|
 | CP0 基础链路 | 12-07 | ✅ 完成 | `src/metrics.py`（23 测试）、`src/score.py`、1-shot 基座 mean image AUROC **0.801** |
-| CP1 锚点与配对 | 12-08 17:30 | 🔄 进行中 | `src/anchor.py` + `tests/test_anchor.py` |
-| CP2 预测器 + 四臂冒烟 | 12-08 19:00 | ⏳ 待开始 | `src/predictor.py`、`scripts/run_c1.py`、4 个臂 loss 下降日志 |
+| CP1 锚点与配对 | 12-08 17:30 | ✅ 完成（17:55） | `src/anchor.py` + `tests/test_anchor.py` **14/14 通过**；commit `b52ce84` 已推送 |
+| CP2 预测器 + 四臂冒烟 | 12-08 19:00 | 🔄 进行中 | `src/predictor.py`（MLP 384-256-256-1）、`scripts/run_c1.py` 已重写为 1-shot + 特征缓存；冒烟通过 |
 | CP3 C1 第一张表 | 12-08 21:30 | ⏳ 待开始 | `docs/C1_ROUND1.md`（4 类 × 4 臂） |
 | CP4 C2 污染剂量-反应 | 12-26 | ⏳ 待开始 | `docs/C2_DOSE.md` |
 
