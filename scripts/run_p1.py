@@ -1,17 +1,20 @@
-"""P1: do the two sides contribute *distinct* information?
+"""P1: which side carries the information?
 
 The audit's Prediction 1 says the normal side and the abnormal side each carry
-information the other does not, so dropping either should hurt. This script tests
-that with the cheapest possible contrast: same backbone, same f, same budget, only
-the composition of the support pool changes.
+information the other does not. Dropping a side entirely is untestable inside a
+discriminative f (with no abnormal anchors there is no positive class at all), so
+the honest version of the question is a *mix ratio* at fixed budget:
 
-Arms (all with the same 1-shot patches, so the protocol does not change):
-    both      v7 exactly: source normal patches + source abnormal anchors + shot
-    normal    shot + source normal patches only (abnormal anchors resampled away)
-    abnormal  shot + source abnormal anchors only (normal anchors resampled away)
+    both        400 source-normal + 892 abnormal anchors   (v7, the reference)
+    abn_heavy   100 source-normal + 1192 abnormal anchors
+    norm_heavy  892 source-normal + 400 abnormal anchors
 
-Every arm is padded to the SAME support count (2316), with replacement when a side
-does not have enough patches, so a win cannot come from a bigger training set.
+Every arm also carries the same 1-shot patches (1024 normal patches from the target
+class) and is padded to the SAME total support count (2316) with replacement, so a
+difference cannot come from set size.
+
+If `both` is not the best arm, the two sides are not simply complementary: the mix
+of evidence matters more than the number of anchors.
 
 Usage:
     python scripts/run_p1.py --index data/index/visa_1cls.json --out runs/p1/p1.json
@@ -107,15 +110,19 @@ def main(argv=None):
     # shot-only block, isolated so all three arms start from the same 1-shot evidence
     Xshot, _ = add_shot(np.zeros((0, dim), np.float32), np.zeros((0,), np.float32),
                         tgt, args.shot_patches, args.seed)
-    n_fill = TARGET_N - len(Xshot)
     Xn, Xa = X7[y7 < 0.5], X7[y7 >= 0.5]
-    arms = {
-        "both": (X7, y7),
-        "normal": (np.concatenate([Xshot, resample(Xn, n_fill, args.seed)]),
-                   np.concatenate([np.zeros(len(Xshot)), np.zeros(n_fill)])),
-        "abnormal": (np.concatenate([Xshot, resample(Xa, n_fill, args.seed)]),
-                     np.concatenate([np.zeros(len(Xshot)), np.ones(n_fill)])),
+    mix = {
+        "both": (400, 892),
+        "abn_heavy": (100, 1192),
+        "norm_heavy": (892, 400),
     }
+    arms = {}
+    for name, (n_n, n_a) in mix.items():
+        Xn_s, Xa_s = resample(Xn, n_n, args.seed), resample(Xa, n_a, args.seed + 1)
+        X = np.concatenate([Xshot, Xn_s, Xa_s]).astype(np.float32)
+        y = np.concatenate([np.zeros(len(Xshot)), np.zeros(n_n), np.ones(n_a)]).astype(np.float32)
+        arms[name] = (X, y)
+        print(f"[{name}] normal={n_n} abnormal={n_a} shot={len(Xshot)} total={len(X)}", flush=True)
 
     rows, summary = [], {}
     for arm, (X, y) in arms.items():
