@@ -1,0 +1,397 @@
+{
+ "args": {
+  "index": "data\\index\\visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "candle,capsules,cashew,chewinggum,fryum,macaroni1,macaroni2,pipe_fryum",
+  "arms": "v7,v5,v5line,v5shuffle",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "coreset": 0.01,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "delta": 0.1,
+  "shot": 1,
+  "shot_patches": 256,
+  "seed": 1,
+  "max_test": 0,
+  "out": "runs\\c1_multi\\seed1.json"
+ },
+ "rows": [
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "candle",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.9481,
+   "pixel_ap": 0.0641,
+   "image_auroc": 0.7407,
+   "test_images": 200
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "capsules",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8208,
+   "pixel_ap": 0.0176,
+   "image_auroc": 0.7035,
+   "test_images": 160
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "cashew",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.92,
+   "pixel_ap": 0.2122,
+   "image_auroc": 0.7422,
+   "test_images": 150
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "chewinggum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.9826,
+   "pixel_ap": 0.6689,
+   "image_auroc": 0.945,
+   "test_images": 150
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.5604,
+   "pixel_ap": 0.0237,
+   "image_auroc": 0.5724,
+   "test_images": 150
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "macaroni1",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.6073,
+   "pixel_ap": 0.0004,
+   "image_auroc": 0.6684,
+   "test_images": 200
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "macaroni2",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.6206,
+   "pixel_ap": 0.0004,
+   "image_auroc": 0.5402,
+   "test_images": 200
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "pipe_fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8711,
+   "pixel_ap": 0.0678,
+   "image_auroc": 0.7304,
+   "test_images": 150
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "candle",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8485,
+   "pixel_ap": 0.0163,
+   "image_auroc": 0.7152,
+   "test_images": 200
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "capsules",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.6522,
+   "pixel_ap": 0.0047,
+   "image_auroc": 0.6505,
+   "test_images": 160
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "cashew",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.7953,
+   "pixel_ap": 0.056,
+   "image_auroc": 0.6892,
+   "test_images": 150
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "chewinggum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.9729,
+   "pixel_ap": 0.5613,
+   "image_auroc": 0.9454,
+   "test_images": 150
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.3388,
+   "pixel_ap": 0.016,
+   "image_auroc": 0.6008,
+   "test_images": 150
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "macaroni1",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.3717,
+   "pixel_ap": 0.0003,
+   "image_auroc": 0.6219,
+   "test_images": 200
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "macaroni2",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.2935,
+   "pixel_ap": 0.0002,
+   "image_auroc": 0.555,
+   "test_images": 200
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "pipe_fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.5271,
+   "pixel_ap": 0.0154,
+   "image_auroc": 0.6292,
+   "test_images": 150
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "candle",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.892,
+   "pixel_ap": 0.0463,
+   "image_auroc": 0.6413,
+   "test_images": 200
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "capsules",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.7653,
+   "pixel_ap": 0.0154,
+   "image_auroc": 0.7045,
+   "test_images": 160
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "cashew",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8739,
+   "pixel_ap": 0.2113,
+   "image_auroc": 0.7166,
+   "test_images": 150
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "chewinggum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.9765,
+   "pixel_ap": 0.6879,
+   "image_auroc": 0.9554,
+   "test_images": 150
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.6092,
+   "pixel_ap": 0.0286,
+   "image_auroc": 0.6056,
+   "test_images": 150
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "macaroni1",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.6142,
+   "pixel_ap": 0.0004,
+   "image_auroc": 0.6672,
+   "test_images": 200
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "macaroni2",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.5469,
+   "pixel_ap": 0.0003,
+   "image_auroc": 0.562,
+   "test_images": 200
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "pipe_fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8565,
+   "pixel_ap": 0.1054,
+   "image_auroc": 0.7224,
+   "test_images": 150
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "candle",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.877,
+   "pixel_ap": 0.0283,
+   "image_auroc": 0.7013,
+   "test_images": 200
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "capsules",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.7014,
+   "pixel_ap": 0.0065,
+   "image_auroc": 0.6652,
+   "test_images": 160
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "cashew",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.8592,
+   "pixel_ap": 0.1275,
+   "image_auroc": 0.7846,
+   "test_images": 150
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "chewinggum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.9789,
+   "pixel_ap": 0.6416,
+   "image_auroc": 0.9494,
+   "test_images": 150
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.4456,
+   "pixel_ap": 0.0187,
+   "image_auroc": 0.5882,
+   "test_images": 150
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "macaroni1",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.4295,
+   "pixel_ap": 0.0003,
+   "image_auroc": 0.6479,
+   "test_images": 200
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "macaroni2",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.3508,
+   "pixel_ap": 0.0002,
+   "image_auroc": 0.5602,
+   "test_images": 200
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "pipe_fryum",
+   "supports": 3574,
+   "pos_ratio": 0.1575,
+   "pixel_auroc": 0.771,
+   "pixel_ap": 0.0494,
+   "image_auroc": 0.7012,
+   "test_images": 150
+  }
+ ],
+ "summary": {
+  "v7": {
+   "supports": 3574,
+   "mean_pixel_auroc": 0.7914,
+   "mean_image_auroc": 0.7053
+  },
+  "v5": {
+   "supports": 3574,
+   "mean_pixel_auroc": 0.6,
+   "mean_image_auroc": 0.6759
+  },
+  "v5line": {
+   "supports": 3574,
+   "mean_pixel_auroc": 0.7668,
+   "mean_image_auroc": 0.6969
+  },
+  "v5shuffle": {
+   "supports": 3574,
+   "mean_pixel_auroc": 0.6767,
+   "mean_image_auroc": 0.6998
+  }
+ }
+}

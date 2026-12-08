@@ -24,14 +24,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
+def _git_commit() -> str:
+    """A4: every run records the code version it was produced with."""
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=Path(__file__).resolve().parents[2], text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        return "unknown"
 
 from src.backbone import extract, grid_for, load_mask, load_model, memory_from, score_maps  # noqa: E402
 from src.index import load_index  # noqa: E402
@@ -246,7 +259,9 @@ def main(argv=None):
     if args.out:
         p = Path(args.out)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"args": vars(args), "rows": rows, "summary": summary},
+        p.write_text(json.dumps({"args": vars(args), "rows": rows, "summary": summary,
+                                 "commit": _git_commit(),
+                                 "finished_at": datetime.now().isoformat(timespec="seconds")},
                                 indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"saved -> {p}")
     return 0

@@ -1,0 +1,8 @@
+﻿# Dependencies for the OFFICIAL PatchCore baseline (A2).
+# The main pipeline only needs requirements.txt; these are for
+# third_party/patchcore-inspection, which is cloned, not vendored.
+scikit-learn==1.9.1
+scipy==1.17.1
+faiss-cpu==1.16.1
+matplotlib==3.11.2
+scikit-image==0.26.0
