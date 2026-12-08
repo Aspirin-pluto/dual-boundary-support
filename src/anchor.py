@@ -227,6 +227,61 @@ def first_crossing(score_fn, z_n: np.ndarray, z_a: np.ndarray, tau: float,
     return float(ts[i - 1] + w * (ts[i] - ts[i - 1]))
 
 
+def place_supports(score_fn, z_n: np.ndarray, z_a: np.ndarray, tau: float,
+                   eps: float = 0.05, n: int = 33, tol: float = 0.10) -> dict:
+    """Supports straddling f0's boundary, with a bounded fallback.
+
+    Two outcomes are distinguished, because they mean different things in the
+    write-up:
+
+        "crossed"  the segment's score really passes tau; supports are tightened
+                   around the interpolation point t*.
+        "near"     the segment never reaches tau but comes within `tol` of it;
+                   supports are placed at the closest-approach point instead.
+        "dropped"  neither: the pair's segment stays far from the boundary, so no
+                   support is invented (this tap must be reported, not hidden).
+
+    Every returned dict carries the reason under "kind".
+    """
+    ts = np.linspace(0.0, 1.0, n)
+    s = np.asarray(score_fn(path_points(z_n, z_a, ts)), dtype=np.float64).reshape(-1)
+
+    t_star, kind = None, "dropped"
+    if s[0] >= tau:
+        kind = "start_crossed"          # normal anchor already abnormal: unusable
+    else:
+        hits = np.where(s >= tau)[0]
+        if hits.size:
+            i = int(hits[0])
+            s0, s1 = s[i - 1], s[i]
+            w = 0.0 if abs(s1 - s0) < 1e-12 else (tau - s0) / (s1 - s0)
+            t_star, kind = float(ts[i - 1] + w * (ts[i] - ts[i - 1])), "crossed"
+        else:
+            j = int(np.argmin(np.abs(s - tau)))
+            if abs(s[j] - tau) <= tol:
+                t_star, kind = float(ts[j]), "near"
+
+    if t_star is None:
+        return {"ok": False, "kind": kind, "t_star": None, "z_neg": None, "z_pos": None,
+                "margin": 0.0, "gap": float(np.min(np.abs(s - tau)))}
+
+    lo, hi = max(0.0, t_star - eps), min(1.0, t_star + eps)
+    z_neg, z_pos = path_point(z_n, z_a, lo), path_point(z_n, z_a, hi)
+    s_neg, s_pos = score_fn(z_neg[None, :])[0], score_fn(z_pos[None, :])[0]
+    ok = bool(s_neg < tau <= s_pos)
+    return {
+        "ok": ok,
+        "kind": kind if ok else "degenerate",
+        "t_star": t_star,
+        "z_neg": z_neg,
+        "z_pos": z_pos,
+        "margin": float(s_pos - s_neg),
+        "gap": float(abs(s_neg - tau)),
+        "t_lo": lo,
+        "t_hi": hi,
+    }
+
+
 def make_supports(score_fn, z_n: np.ndarray, z_a: np.ndarray, tau: float,
                   eps: float = 0.05, n: int = 33) -> dict:
     """Two side-preserving supports straddling the boundary along one shared path.
