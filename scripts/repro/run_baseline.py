@@ -19,7 +19,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.index import load_index  # noqa: E402
 from src.metrics import average_precision, aupro, roc_auc  # noqa: E402

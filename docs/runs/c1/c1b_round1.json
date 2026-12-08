@@ -1,0 +1,142 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "shot": 1,
+  "shot_patches": 256,
+  "eps": 0.03,
+  "tol": 0.1,
+  "tau_mode": "mid",
+  "seed": 0,
+  "out": "runs/c1/c1b_round1.json"
+ },
+ "rows": [
+  {
+   "arm": "v7",
+   "target": "capsules",
+   "supports": 2316,
+   "pixel_auroc": 0.7396,
+   "pixel_ap": 0.0124,
+   "image_auroc": 0.6158
+  },
+  {
+   "arm": "v7",
+   "target": "candle",
+   "supports": 2316,
+   "pixel_auroc": 0.9103,
+   "pixel_ap": 0.0384,
+   "image_auroc": 0.6944
+  },
+  {
+   "arm": "v7",
+   "target": "cashew",
+   "supports": 2316,
+   "pixel_auroc": 0.74,
+   "pixel_ap": 0.0389,
+   "image_auroc": 0.6116
+  },
+  {
+   "arm": "v7",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pixel_auroc": 0.8014,
+   "pixel_ap": 0.0009,
+   "image_auroc": 0.6437
+  },
+  {
+   "arm": "v5star",
+   "target": "capsules",
+   "supports": 1758,
+   "pixel_auroc": 0.504,
+   "pixel_ap": 0.0031,
+   "image_auroc": 0.4138
+  },
+  {
+   "arm": "v5star",
+   "target": "candle",
+   "supports": 1758,
+   "pixel_auroc": 0.5813,
+   "pixel_ap": 0.0015,
+   "image_auroc": 0.523
+  },
+  {
+   "arm": "v5star",
+   "target": "cashew",
+   "supports": 1758,
+   "pixel_auroc": 0.1969,
+   "pixel_ap": 0.0065,
+   "image_auroc": 0.7838
+  },
+  {
+   "arm": "v5star",
+   "target": "macaroni1",
+   "supports": 1758,
+   "pixel_auroc": 0.473,
+   "pixel_ap": 0.0003,
+   "image_auroc": 0.5205
+  },
+  {
+   "arm": "v5starshuf",
+   "target": "capsules",
+   "supports": 2106,
+   "pixel_auroc": 0.7088,
+   "pixel_ap": 0.0062,
+   "image_auroc": 0.509
+  },
+  {
+   "arm": "v5starshuf",
+   "target": "candle",
+   "supports": 2106,
+   "pixel_auroc": 0.839,
+   "pixel_ap": 0.02,
+   "image_auroc": 0.6121
+  },
+  {
+   "arm": "v5starshuf",
+   "target": "cashew",
+   "supports": 2106,
+   "pixel_auroc": 0.6258,
+   "pixel_ap": 0.014,
+   "image_auroc": 0.776
+  },
+  {
+   "arm": "v5starshuf",
+   "target": "macaroni1",
+   "supports": 2106,
+   "pixel_auroc": 0.8501,
+   "pixel_ap": 0.0018,
+   "image_auroc": 0.4925
+  }
+ ],
+ "summary": {
+  "v5star": {
+   "stats": {
+    "crossed": 167,
+    "near": 0,
+    "dropped": 36,
+    "degenerate": 13,
+    "start_crossed": 230,
+    "pairs_total": 446
+   },
+   "supports": 1758
+  },
+  "v5starshuf": {
+   "stats": {
+    "crossed": 341,
+    "near": 0,
+    "dropped": 26,
+    "degenerate": 19,
+    "start_crossed": 60,
+    "pairs_total": 446
+   },
+   "supports": 2106
+  }
+ }
+}

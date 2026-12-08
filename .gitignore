@@ -1,8 +1,22 @@
-.venv/
+# --- runtime output (never tracked) ---
+/runs/
+/data/
+/third_party/
+/hf_cache/
+*.log
+*.zip
+
+# --- python ---
 __pycache__/
 *.pyc
-runs/
-data/
-third_party/
-*.log
+.venv/
 .pytest_cache/
+
+# --- editors / os ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# NOTE: /runs/ is root-only on purpose - docs/runs/ holds the frozen evidence
+#       snapshot that docs/TABLES.md is generated from, and must stay tracked.

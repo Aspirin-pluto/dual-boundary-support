@@ -1,0 +1,22 @@
+{
+  "config": "p1_dup",
+  "description": "P1b unique-anchor control (coverage hypothesis)",
+  "run_output": "runs/p1/p1_dup_control.json",
+  "args": {
+    "index": "data/index/visa_1cls.json",
+    "source": "pcb1,pcb2,pcb3,pcb4",
+    "target": "capsules,candle,cashew,macaroni1",
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "resolution": 448,
+    "max_source": 40,
+    "max_anom": 60,
+    "max_pairs": 30,
+    "epochs": 12,
+    "shot": 1,
+    "shot_patches": 256,
+    "seed": 0,
+    "dup_arm": true,
+    "only": "abn_heavy,abn_dup400",
+    "out": "runs/p1/p1_dup_control.json"
+  }
+}

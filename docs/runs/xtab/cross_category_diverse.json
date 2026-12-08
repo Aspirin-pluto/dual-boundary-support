@@ -1,0 +1,93 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4,fryum,chewinggum,pipe_fryum",
+  "target": "capsules,candle,cashew",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "coreset": 0.008,
+  "max_source": 0,
+  "max_target": 0,
+  "calib_frac": 0.25,
+  "norm": "source",
+  "seed": 0,
+  "out": "runs/xtab/cross_category_diverse.json"
+ },
+ "rows": [
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "fryum",
+    "chewinggum",
+    "pipe_fryum"
+   ],
+   "target": "capsules",
+   "source_train_images": 3726,
+   "target_images": 160,
+   "target_anomalies": 100,
+   "memory_patches": 30523,
+   "calib_mean": 9.8463,
+   "calib_std": 2.0504,
+   "pixel_auroc": 0.7374,
+   "pixel_ap": 0.0066,
+   "image_auroc": 0.4365,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 23.8
+  },
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "fryum",
+    "chewinggum",
+    "pipe_fryum"
+   ],
+   "target": "candle",
+   "source_train_images": 3726,
+   "target_images": 200,
+   "target_anomalies": 100,
+   "memory_patches": 30523,
+   "calib_mean": 9.8463,
+   "calib_std": 2.0504,
+   "pixel_auroc": 0.7773,
+   "pixel_ap": 0.0035,
+   "image_auroc": 0.3102,
+   "pixel_tpr_at_source_q999": 0.9999,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 30.0
+  },
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "fryum",
+    "chewinggum",
+    "pipe_fryum"
+   ],
+   "target": "cashew",
+   "source_train_images": 3726,
+   "target_images": 150,
+   "target_anomalies": 100,
+   "memory_patches": 30523,
+   "calib_mean": 9.8463,
+   "calib_std": 2.0504,
+   "pixel_auroc": 0.9304,
+   "pixel_ap": 0.0774,
+   "image_auroc": 0.3868,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 22.6
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "config": "c1_vits",
+  "description": "C1 four-way matched-budget comparison, DINOv2 ViT-S/14",
+  "run_output": "runs/c1/c1_round1.json",
+  "args": {
+    "index": "data/index/visa_1cls.json",
+    "source": "pcb1,pcb2,pcb3,pcb4",
+    "target": "capsules,candle,cashew,macaroni1",
+    "arms": "v7,v5,v5line,v5shuffle",
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "resolution": 448,
+    "coreset": 0.01,
+    "max_source": 40,
+    "max_anom": 60,
+    "max_pairs": 30,
+    "epochs": 12,
+    "delta": 0.1,
+    "shot": 1,
+    "shot_patches": 256,
+    "seed": 0,
+    "max_test": 0,
+    "out": "runs/c1/c1_round1.json"
+  }
+}

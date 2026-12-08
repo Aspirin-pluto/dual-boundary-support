@@ -1,4 +1,4 @@
-﻿"""P2 -- re-score the same predictors on the metric the audit actually asks for.
+"""P2 -- re-score the same predictors on the metric the audit actually asks for.
 
 Everything so far was judged by image AUROC, where a training-free memory bank wins
 by construction (0.80 vs 0.73). The audit's main criterion is different: how well is
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 

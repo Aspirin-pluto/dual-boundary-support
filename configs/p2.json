@@ -1,0 +1,21 @@
+{
+  "config": "p2",
+  "description": "P2 boundary-band metrics + fusion readout",
+  "run_output": "runs/p2/p2_metric.json",
+  "args": {
+    "index": "data/index/visa_1cls.json",
+    "source": "pcb1,pcb2,pcb3,pcb4",
+    "target": "capsules,candle,cashew,macaroni1",
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "resolution": 448,
+    "max_source": 40,
+    "max_anom": 60,
+    "max_pairs": 30,
+    "epochs": 12,
+    "shot": 1,
+    "shot_patches": 256,
+    "band": 2,
+    "seed": 0,
+    "out": "runs/p2/p2_metric.json"
+  }
+}

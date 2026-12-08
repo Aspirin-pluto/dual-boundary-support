@@ -7,7 +7,7 @@
 命令（与 `runs/c1/c1b_round1.json` 一一对应）：
 
 ```
-python scripts/run_c1b.py --index data/index/visa_1cls.json \
+python scripts/repro/run_c1b.py --index data/index/visa_1cls.json \
   --source pcb1,pcb2,pcb3,pcb4 --target capsules,candle,cashew,macaroni1 \
   --max-source 40 --max-anom 60 --max-pairs 30 --epochs 12 --eps 0.03 \
   --tau-mode mid --out runs/c1/c1b_round1.json
@@ -61,7 +61,7 @@ C1b 先训练 f0（v7 直接锚点，同预算），再沿每对锚点找 **f0 �
 ## 产物与可追溯
 
 - `runs/c1/c1b_round1.json`（rows + summary + args）、`runs/c1/c1b_round1.log`
-- 代码：`scripts/run_c1b.py`、`src/anchor.py::place_supports`
+- 代码：`scripts/repro/run_c1b.py`、`src/anchor.py::place_supports`
 - 复现：上面那条命令，seed 0
 
 ## 下一步

@@ -1,0 +1,196 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "shot": 1,
+  "shot_patches": 256,
+  "band": 16,
+  "seed": 0,
+  "out": "runs/p2/p2_band16.json"
+ },
+ "rows": [
+  {
+   "pixel_ap": 0.0659636260664676,
+   "pixel_auroc": 0.8376202829869305,
+   "band_ap": 0.5418816359132844,
+   "band_auroc": 0.678303366182669,
+   "image_auroc": 0.56,
+   "band_frac": 0.0095703125,
+   "img_auroc_bin0": 0.44646464646464645,
+   "arm": "memory",
+   "target": "capsules"
+  },
+  {
+   "pixel_ap": 0.01244057852390242,
+   "pixel_auroc": 0.7395687294421993,
+   "band_ap": 0.5005015061746745,
+   "band_auroc": 0.697209164810042,
+   "image_auroc": 0.6158333333333333,
+   "band_frac": 0.0095703125,
+   "img_auroc_bin0": 0.5191919191919192,
+   "arm": "f",
+   "target": "capsules"
+  },
+  {
+   "pixel_ap": 0.04058592901212939,
+   "pixel_auroc": 0.8485867830422447,
+   "band_ap": 0.547233101265162,
+   "band_auroc": 0.7315714439717134,
+   "image_auroc": 0.6943333333333334,
+   "band_frac": 0.0095703125,
+   "img_auroc_bin0": 0.5494949494949495,
+   "arm": "fusion",
+   "target": "capsules"
+  },
+  {
+   "pixel_ap": 0.04102021460290644,
+   "pixel_auroc": 0.8258225575512591,
+   "band_ap": 0.546936628681813,
+   "band_auroc": 0.6898325198728851,
+   "image_auroc": 0.6043333333333333,
+   "band_frac": 0.0095703125,
+   "img_auroc_bin0": 0.44696969696969696,
+   "arm": "fusion_max",
+   "target": "capsules"
+  },
+  {
+   "pixel_ap": 0.09342569278880526,
+   "pixel_auroc": 0.904792320759265,
+   "band_ap": 0.4926523583601912,
+   "band_auroc": 0.7390289772451012,
+   "image_auroc": 0.6131,
+   "band_frac": 0.004619140625,
+   "img_auroc_bin0": 0.5806060606060606,
+   "arm": "memory",
+   "target": "candle"
+  },
+  {
+   "pixel_ap": 0.03841874184339517,
+   "pixel_auroc": 0.9103294745564292,
+   "band_ap": 0.40923991752548516,
+   "band_auroc": 0.6896068030114072,
+   "image_auroc": 0.6944,
+   "band_frac": 0.004619140625,
+   "img_auroc_bin0": 0.7454545454545455,
+   "arm": "f",
+   "target": "candle"
+  },
+  {
+   "pixel_ap": 0.08655722356507403,
+   "pixel_auroc": 0.9355182809841226,
+   "band_ap": 0.44786826972621124,
+   "band_auroc": 0.7258354101027465,
+   "image_auroc": 0.7563,
+   "band_frac": 0.004619140625,
+   "img_auroc_bin0": 0.6724242424242424,
+   "arm": "fusion",
+   "target": "candle"
+  },
+  {
+   "pixel_ap": 0.08204329195502003,
+   "pixel_auroc": 0.909496816346127,
+   "band_ap": 0.4882823281664065,
+   "band_auroc": 0.7322275147153308,
+   "image_auroc": 0.6356,
+   "band_frac": 0.004619140625,
+   "img_auroc_bin0": 0.6127272727272727,
+   "arm": "fusion_max",
+   "target": "candle"
+  },
+  {
+   "pixel_ap": 0.35459813535479834,
+   "pixel_auroc": 0.9183117625302493,
+   "band_ap": 0.7371642958628966,
+   "band_auroc": 0.7408898377804867,
+   "image_auroc": 0.743,
+   "band_frac": 0.013704427083333333,
+   "img_auroc_bin0": 0.6012121212121212,
+   "arm": "memory",
+   "target": "cashew"
+  },
+  {
+   "pixel_ap": 0.038946736802762574,
+   "pixel_auroc": 0.7399975518061398,
+   "band_ap": 0.5331489206880735,
+   "band_auroc": 0.5267398489534464,
+   "image_auroc": 0.6116,
+   "band_frac": 0.013704427083333333,
+   "img_auroc_bin0": 0.5515151515151515,
+   "arm": "f",
+   "target": "cashew"
+  },
+  {
+   "pixel_ap": 0.1811995969876341,
+   "pixel_auroc": 0.8910806716972927,
+   "band_ap": 0.6153682299036234,
+   "band_auroc": 0.6269279587345282,
+   "image_auroc": 0.6246,
+   "band_frac": 0.013704427083333333,
+   "img_auroc_bin0": 0.4503030303030303,
+   "arm": "fusion",
+   "target": "cashew"
+  },
+  {
+   "pixel_ap": 0.20553785966028562,
+   "pixel_auroc": 0.8969745797210906,
+   "band_ap": 0.7010456839427714,
+   "band_auroc": 0.7044386049349172,
+   "image_auroc": 0.6486,
+   "band_frac": 0.013704427083333333,
+   "img_auroc_bin0": 0.5406060606060606,
+   "arm": "fusion_max",
+   "target": "cashew"
+  },
+  {
+   "pixel_ap": 0.00037022346111937715,
+   "pixel_auroc": 0.5393586316800872,
+   "band_ap": 0.20973890276219243,
+   "band_auroc": 0.5337569349812501,
+   "image_auroc": 0.6123,
+   "band_frac": 0.00095703125,
+   "img_auroc_bin0": 0.5642424242424242,
+   "arm": "memory",
+   "target": "macaroni1"
+  },
+  {
+   "pixel_ap": 0.000911191043033563,
+   "pixel_auroc": 0.8014028964591641,
+   "band_ap": 0.23540639348555537,
+   "band_auroc": 0.6310341438979123,
+   "image_auroc": 0.6437,
+   "band_frac": 0.00095703125,
+   "img_auroc_bin0": 0.6445454545454545,
+   "arm": "f",
+   "target": "macaroni1"
+  },
+  {
+   "pixel_ap": 0.0008087216843799154,
+   "pixel_auroc": 0.7243773349477063,
+   "band_ap": 0.23732893447352632,
+   "band_auroc": 0.5922907494560677,
+   "image_auroc": 0.6461,
+   "band_frac": 0.00095703125,
+   "img_auroc_bin0": 0.7106060606060606,
+   "arm": "fusion",
+   "target": "macaroni1"
+  },
+  {
+   "pixel_ap": 0.0005515913614659067,
+   "pixel_auroc": 0.6940875103234332,
+   "band_ap": 0.23330594943166338,
+   "band_auroc": 0.6206444000755067,
+   "image_auroc": 0.63535,
+   "band_frac": 0.00095703125,
+   "img_auroc_bin0": 0.5777272727272728,
+   "arm": "fusion_max",
+   "target": "macaroni1"
+  }
+ ]
+}

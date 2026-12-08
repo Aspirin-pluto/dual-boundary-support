@@ -1,7 +1,7 @@
 # C1 第一张表（1-shot，源域训练 f，目标域冻结）
 
 - 日期：2026-12-08
-- 代码：`scripts/run_c1.py`（commit 见下）
+- 代码：`scripts/repro/run_c1.py`（commit 见下）
 - 协议：源 = pcb1–4（40 张正常 + 60 张异常挖锚点；400 张建 memory）；目标 = capsules / candle / cashew / macaroni1，每类 1 张正常图（256 patch）并入训练；f 训练后冻结，只做前向。
 - 每臂 supports = **2316**（严格等预算），f 结构/种子/轮数完全相同。
 

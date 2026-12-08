@@ -1,0 +1,21 @@
+{
+  "config": "v6",
+  "description": "v6 frozen inference-time support conditioning",
+  "run_output": "runs/v6/v6.json",
+  "args": {
+    "index": "data/index/visa_1cls.json",
+    "source": "pcb1,pcb2,pcb3,pcb4",
+    "target": "capsules,candle,cashew,macaroni1",
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "resolution": 448,
+    "max_source": 40,
+    "max_anom": 60,
+    "max_pairs": 30,
+    "epochs": 12,
+    "shot": 1,
+    "k": 8,
+    "eps": 0.03,
+    "seed": 0,
+    "out": "runs/v6/v6.json"
+  }
+}

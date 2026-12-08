@@ -1,0 +1,105 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "coreset": 0.01,
+  "max_source": 0,
+  "max_target": 0,
+  "calib_frac": 0.25,
+  "seed": 0,
+  "out": "runs/xtab/cross_category_pcb2rest.json"
+ },
+ "rows": [
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+   ],
+   "target": "capsules",
+   "source_train_images": 2711,
+   "target_images": 160,
+   "target_anomalies": 100,
+   "memory_patches": 27760,
+   "calib_mean": 9.2411,
+   "calib_std": 1.7631,
+   "pixel_auroc": 0.683,
+   "pixel_ap": 0.0049,
+   "image_auroc": 0.3913,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 24.2
+  },
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+   ],
+   "target": "candle",
+   "source_train_images": 2711,
+   "target_images": 200,
+   "target_anomalies": 100,
+   "memory_patches": 27760,
+   "calib_mean": 9.2411,
+   "calib_std": 1.7631,
+   "pixel_auroc": 0.7171,
+   "pixel_ap": 0.0025,
+   "image_auroc": 0.4423,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 30.0
+  },
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+   ],
+   "target": "cashew",
+   "source_train_images": 2711,
+   "target_images": 150,
+   "target_anomalies": 100,
+   "memory_patches": 27760,
+   "calib_mean": 9.2411,
+   "calib_std": 1.7631,
+   "pixel_auroc": 0.8933,
+   "pixel_ap": 0.0481,
+   "image_auroc": 0.4,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 22.2
+  },
+  {
+   "variant": "v0_cross_category_zero_ref",
+   "source": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+   ],
+   "target": "macaroni1",
+   "source_train_images": 2711,
+   "target_images": 200,
+   "target_anomalies": 100,
+   "memory_patches": 27760,
+   "calib_mean": 9.2411,
+   "calib_std": 1.7631,
+   "pixel_auroc": 0.8609,
+   "pixel_ap": 0.0012,
+   "image_auroc": 0.5829,
+   "pixel_tpr_at_source_q999": 1.0,
+   "image_fpr_at_source_q999": 1.0,
+   "seconds": 29.8
+  }
+ ]
+}

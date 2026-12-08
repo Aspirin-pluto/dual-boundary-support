@@ -1,0 +1,221 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "arms": "v7,v5,v5line,v5shuffle",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "coreset": 0.01,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "delta": 0.1,
+  "shot": 1,
+  "shot_patches": 256,
+  "seed": 0,
+  "max_test": 0,
+  "out": "runs/c1/c1_round1.json"
+ },
+ "rows": [
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.7728,
+   "pixel_ap": 0.0181,
+   "image_auroc": 0.6577,
+   "test_images": 160
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "candle",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.9106,
+   "pixel_ap": 0.0474,
+   "image_auroc": 0.7298,
+   "test_images": 200
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.7958,
+   "pixel_ap": 0.0819,
+   "image_auroc": 0.7594,
+   "test_images": 150
+  },
+  {
+   "arm": "v7",
+   "mode": "direct",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8126,
+   "pixel_ap": 0.001,
+   "image_auroc": 0.6325,
+   "test_images": 200
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.7011,
+   "pixel_ap": 0.0075,
+   "image_auroc": 0.5307,
+   "test_images": 160
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "candle",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8271,
+   "pixel_ap": 0.0177,
+   "image_auroc": 0.6744,
+   "test_images": 200
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.654,
+   "pixel_ap": 0.0312,
+   "image_auroc": 0.733,
+   "test_images": 150
+  },
+  {
+   "arm": "v5",
+   "mode": "paired",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8085,
+   "pixel_ap": 0.0011,
+   "image_auroc": 0.5591,
+   "test_images": 200
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.698,
+   "pixel_ap": 0.0057,
+   "image_auroc": 0.5578,
+   "test_images": 160
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "candle",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8711,
+   "pixel_ap": 0.0384,
+   "image_auroc": 0.7125,
+   "test_images": 200
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.7885,
+   "pixel_ap": 0.0675,
+   "image_auroc": 0.8006,
+   "test_images": 150
+  },
+  {
+   "arm": "v5line",
+   "mode": "line",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8498,
+   "pixel_ap": 0.0017,
+   "image_auroc": 0.6059,
+   "test_images": 200
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.6784,
+   "pixel_ap": 0.0057,
+   "image_auroc": 0.5825,
+   "test_images": 160
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "candle",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8596,
+   "pixel_ap": 0.034,
+   "image_auroc": 0.6974,
+   "test_images": 200
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.6492,
+   "pixel_ap": 0.025,
+   "image_auroc": 0.7762,
+   "test_images": 150
+  },
+  {
+   "arm": "v5shuffle",
+   "mode": "shuffle",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_ratio": 0.1926,
+   "pixel_auroc": 0.8088,
+   "pixel_ap": 0.0012,
+   "image_auroc": 0.5978,
+   "test_images": 200
+  }
+ ],
+ "summary": {
+  "v7": {
+   "supports": 2316,
+   "mean_pixel_auroc": 0.823,
+   "mean_image_auroc": 0.6948
+  },
+  "v5": {
+   "supports": 2316,
+   "mean_pixel_auroc": 0.7477,
+   "mean_image_auroc": 0.6243
+  },
+  "v5line": {
+   "supports": 2316,
+   "mean_pixel_auroc": 0.8018,
+   "mean_image_auroc": 0.6692
+  },
+  "v5shuffle": {
+   "supports": 2316,
+   "mean_pixel_auroc": 0.749,
+   "mean_image_auroc": 0.6635
+  }
+ }
+}

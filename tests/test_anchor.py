@@ -1,9 +1,34 @@
-"""Unit tests for src/anchor.py — pure numpy, no GPU, no dataset."""
-import numpy as np
-import pytest
+"""Unit tests for src/anchor.py — pure numpy, no GPU, no dataset.
 
+Runs under pytest (`pytest tests/test_anchor.py`) and also standalone
+(`python tests/test_anchor.py`), which is why pytest is imported defensively.
+"""
 import sys
+import types
 from pathlib import Path
+
+import numpy as np
+
+try:
+    import pytest
+except ImportError:  # pragma: no cover - bare conda env without pytest
+    pytest = types.ModuleType("pytest")
+
+    class _Raises:
+        def __init__(self, exc):
+            self.exc = exc
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            if exc_type is None:
+                raise AssertionError(f"expected {self.exc.__name__}")
+            return issubclass(exc_type, self.exc)
+
+    pytest.raises = _Raises
+    sys.modules["pytest"] = pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.anchor import (  # noqa: E402
@@ -150,3 +175,10 @@ def test_make_supports_reports_failure():
     za = np.array([-0.5, 0.0])
     out = make_supports(_scorer_first_dim, zn, za, tau=0.0)
     assert out["ok"] is False and out["z_neg"] is None
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for fn in fns:
+        fn()
+    print(f"{len(fns)} PASS")

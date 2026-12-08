@@ -1,0 +1,272 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "shot": 1,
+  "shot_patches": 256,
+  "rates": "0,0.1,0.25,0.5",
+  "seed": 0,
+  "out": "runs/c2/c2_contam.json"
+ },
+ "rows": [
+  {
+   "arm": "c0",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_frac": 0.193,
+   "pixel_auroc": 0.7973,
+   "pixel_ap": 0.0386,
+   "image_auroc": 0.6152
+  },
+  {
+   "arm": "c0",
+   "target": "candle",
+   "supports": 2316,
+   "pos_frac": 0.193,
+   "pixel_auroc": 0.9156,
+   "pixel_ap": 0.0583,
+   "image_auroc": 0.6392
+  },
+  {
+   "arm": "c0",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_frac": 0.193,
+   "pixel_auroc": 0.7948,
+   "pixel_ap": 0.0457,
+   "image_auroc": 0.4112
+  },
+  {
+   "arm": "c0",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_frac": 0.193,
+   "pixel_auroc": 0.8446,
+   "pixel_ap": 0.0012,
+   "image_auroc": 0.5433
+  },
+  {
+   "arm": "c10",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_frac": 0.21,
+   "pixel_auroc": 0.8102,
+   "pixel_ap": 0.0224,
+   "image_auroc": 0.6285
+  },
+  {
+   "arm": "c10",
+   "target": "candle",
+   "supports": 2316,
+   "pos_frac": 0.21,
+   "pixel_auroc": 0.9395,
+   "pixel_ap": 0.0665,
+   "image_auroc": 0.6923
+  },
+  {
+   "arm": "c10",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_frac": 0.21,
+   "pixel_auroc": 0.8075,
+   "pixel_ap": 0.0643,
+   "image_auroc": 0.5022
+  },
+  {
+   "arm": "c10",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_frac": 0.21,
+   "pixel_auroc": 0.7696,
+   "pixel_ap": 0.0008,
+   "image_auroc": 0.5574
+  },
+  {
+   "arm": "c10filt",
+   "target": "capsules",
+   "supports": 2216,
+   "pos_frac": 0.215,
+   "pixel_auroc": 0.8161,
+   "pixel_ap": 0.0346,
+   "image_auroc": 0.6145
+  },
+  {
+   "arm": "c10filt",
+   "target": "candle",
+   "supports": 2216,
+   "pos_frac": 0.215,
+   "pixel_auroc": 0.9216,
+   "pixel_ap": 0.0614,
+   "image_auroc": 0.6663
+  },
+  {
+   "arm": "c10filt",
+   "target": "cashew",
+   "supports": 2216,
+   "pos_frac": 0.215,
+   "pixel_auroc": 0.761,
+   "pixel_ap": 0.0504,
+   "image_auroc": 0.5006
+  },
+  {
+   "arm": "c10filt",
+   "target": "macaroni1",
+   "supports": 2216,
+   "pos_frac": 0.215,
+   "pixel_auroc": 0.82,
+   "pixel_ap": 0.001,
+   "image_auroc": 0.5456
+  },
+  {
+   "arm": "c25",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_frac": 0.236,
+   "pixel_auroc": 0.7621,
+   "pixel_ap": 0.0125,
+   "image_auroc": 0.6115
+  },
+  {
+   "arm": "c25",
+   "target": "candle",
+   "supports": 2316,
+   "pos_frac": 0.236,
+   "pixel_auroc": 0.9265,
+   "pixel_ap": 0.0567,
+   "image_auroc": 0.6853
+  },
+  {
+   "arm": "c25",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_frac": 0.236,
+   "pixel_auroc": 0.6885,
+   "pixel_ap": 0.0352,
+   "image_auroc": 0.589
+  },
+  {
+   "arm": "c25",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_frac": 0.236,
+   "pixel_auroc": 0.7081,
+   "pixel_ap": 0.0006,
+   "image_auroc": 0.5318
+  },
+  {
+   "arm": "c25filt",
+   "target": "capsules",
+   "supports": 2216,
+   "pos_frac": 0.235,
+   "pixel_auroc": 0.7717,
+   "pixel_ap": 0.0159,
+   "image_auroc": 0.6078
+  },
+  {
+   "arm": "c25filt",
+   "target": "candle",
+   "supports": 2216,
+   "pos_frac": 0.235,
+   "pixel_auroc": 0.9017,
+   "pixel_ap": 0.0487,
+   "image_auroc": 0.6682
+  },
+  {
+   "arm": "c25filt",
+   "target": "cashew",
+   "supports": 2216,
+   "pos_frac": 0.235,
+   "pixel_auroc": 0.6489,
+   "pixel_ap": 0.0313,
+   "image_auroc": 0.6214
+  },
+  {
+   "arm": "c25filt",
+   "target": "macaroni1",
+   "supports": 2216,
+   "pos_frac": 0.235,
+   "pixel_auroc": 0.7248,
+   "pixel_ap": 0.0006,
+   "image_auroc": 0.5433
+  },
+  {
+   "arm": "c50",
+   "target": "capsules",
+   "supports": 2316,
+   "pos_frac": 0.279,
+   "pixel_auroc": 0.7684,
+   "pixel_ap": 0.0114,
+   "image_auroc": 0.6182
+  },
+  {
+   "arm": "c50",
+   "target": "candle",
+   "supports": 2316,
+   "pos_frac": 0.279,
+   "pixel_auroc": 0.9095,
+   "pixel_ap": 0.0482,
+   "image_auroc": 0.6524
+  },
+  {
+   "arm": "c50",
+   "target": "cashew",
+   "supports": 2316,
+   "pos_frac": 0.279,
+   "pixel_auroc": 0.7039,
+   "pixel_ap": 0.0364,
+   "image_auroc": 0.6556
+  },
+  {
+   "arm": "c50",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pos_frac": 0.279,
+   "pixel_auroc": 0.7459,
+   "pixel_ap": 0.0007,
+   "image_auroc": 0.5213
+  },
+  {
+   "arm": "c50filt",
+   "target": "capsules",
+   "supports": 2216,
+   "pos_frac": 0.269,
+   "pixel_auroc": 0.7669,
+   "pixel_ap": 0.012,
+   "image_auroc": 0.6048
+  },
+  {
+   "arm": "c50filt",
+   "target": "candle",
+   "supports": 2216,
+   "pos_frac": 0.269,
+   "pixel_auroc": 0.8899,
+   "pixel_ap": 0.0457,
+   "image_auroc": 0.6445
+  },
+  {
+   "arm": "c50filt",
+   "target": "cashew",
+   "supports": 2216,
+   "pos_frac": 0.269,
+   "pixel_auroc": 0.6741,
+   "pixel_ap": 0.0356,
+   "image_auroc": 0.6774
+  },
+  {
+   "arm": "c50filt",
+   "target": "macaroni1",
+   "supports": 2216,
+   "pos_frac": 0.269,
+   "pixel_auroc": 0.7375,
+   "pixel_ap": 0.0007,
+   "image_auroc": 0.5404
+  }
+ ]
+}

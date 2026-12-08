@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  numpy-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install (numpy only - no torch needed for metrics/anchors/tables)
+        run: pip install numpy==2.4.6 pytest
+      - name: Metric tests
+        run: python -m pytest tests/test_metrics.py -q
+      - name: Anchor tests
+        run: python -m pytest tests/test_anchor.py -q
+      - name: Tables match the frozen evidence in docs/runs/
+        run: python scripts/repro/make_tables.py --check
+      - name: Figures regenerate cleanly
+        run: |
+          python scripts/repro/make_figures.py
+          git diff --exit-code docs/ || (echo "::error::generated docs are stale, run make tables && make figures"; exit 1)

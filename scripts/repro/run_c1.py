@@ -1,4 +1,4 @@
-﻿"""C1: matched-budget comparison of four ways to build supports for the frozen f.
+"""C1: matched-budget comparison of four ways to build supports for the frozen f.
 
     v7        direct      use the anchors themselves (no synthesis)
     v5        paired      points on the segment between a MATCHED (normal, abnormal)
@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.backbone import extract, grid_for, load_mask, load_model, memory_from, score_maps  # noqa: E402
 from src.index import load_index  # noqa: E402

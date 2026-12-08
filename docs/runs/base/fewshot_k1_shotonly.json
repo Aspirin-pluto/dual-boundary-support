@@ -1,0 +1,74 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "categories": "capsules,candle,cashew,macaroni1",
+  "shot": 1,
+  "source": "",
+  "no_source": true,
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "coreset": 0.01,
+  "seed": 0,
+  "max_test": 0,
+  "out": "runs/base/fewshot_k1_shotonly.json"
+ },
+ "rows": [
+  {
+   "variant": "v0_fewshot_base",
+   "category": "capsules",
+   "shot": 1,
+   "source_pool": null,
+   "memory_patches": 1024,
+   "test_images": 160,
+   "test_anomalies": 100,
+   "pixel_auroc": 0.9339,
+   "pixel_ap": 0.1379,
+   "image_auroc": 0.8237,
+   "image_best_f1": 0.8151,
+   "seconds": 33.9
+  },
+  {
+   "variant": "v0_fewshot_base",
+   "category": "candle",
+   "shot": 1,
+   "source_pool": null,
+   "memory_patches": 1024,
+   "test_images": 200,
+   "test_anomalies": 100,
+   "pixel_auroc": 0.9857,
+   "pixel_ap": 0.2712,
+   "image_auroc": 0.8216,
+   "image_best_f1": 0.7963,
+   "seconds": 33.3
+  },
+  {
+   "variant": "v0_fewshot_base",
+   "category": "cashew",
+   "shot": 1,
+   "source_pool": null,
+   "memory_patches": 1024,
+   "test_images": 150,
+   "test_anomalies": 100,
+   "pixel_auroc": 0.9955,
+   "pixel_ap": 0.7458,
+   "image_auroc": 0.8894,
+   "image_best_f1": 0.8692,
+   "seconds": 24.5
+  },
+  {
+   "variant": "v0_fewshot_base",
+   "category": "macaroni1",
+   "shot": 1,
+   "source_pool": null,
+   "memory_patches": 1024,
+   "test_images": 200,
+   "test_anomalies": 100,
+   "pixel_auroc": 0.804,
+   "pixel_ap": 0.0017,
+   "image_auroc": 0.6713,
+   "image_best_f1": 0.696,
+   "seconds": 32.6
+  }
+ ],
+ "mean_image_auroc": 0.8015
+}

@@ -11,13 +11,14 @@
 |---|---|---|---|
 | CP0 基础链路 | 12-07 | ✅ 完成 | `src/metrics.py`（23 测试）、`src/score.py`、1-shot 基座 mean image AUROC **0.801** |
 | CP1 锚点与配对 | 12-08 17:30 | ✅ 完成（17:55） | `src/anchor.py` + `tests/test_anchor.py` **14/14 通过**；commit `b52ce84` 已推送 |
-| CP2 预测器 + 四臂冒烟 | 12-08 19:00 | ✅ 完成 | `src/predictor.py`、`scripts/run_c1.py`（1-shot + 特征缓存）；冒烟通过 |
+| CP2 预测器 + 四臂冒烟 | 12-08 19:00 | ✅ 完成 | `src/predictor.py`、`scripts/repro/run_c1.py`（1-shot + 特征缓存）；冒烟通过 |
 | CP3 C1 第一张表 | 12-08 21:30 | ✅ 完成 | `docs/C1_ROUND1.md`：v7 0.823/0.695 > v5line > v5shuffle ≈ v5 0.748/0.624（commit `c2f6a97`） |
 | CP4 C1b 贴边界 | 12-08 | ✅ 完成 | `docs/C1B.md`：v5star 0.409/0.556 远差于 v7 0.798/0.641，62.6% 对被丢弃（commit `4c88f75`） |
 | CP5 难度配比 + 指标复核 | 12-08 | ✅ 完成 | `docs/P1.md`（abn_heavy 0.902/0.727 最优，但等于用更多异常信息）、`docs/P2.md`（memory 在 AP/band 上碾压 f） |
 | CP6 C2 污染剂量-反应 | 12-08 | ✅ 完成 | `docs/C2.md`：50% 污染仅掉 0.056，筛子无效且有害，image AUROC 随训练分布漂移（commit `005c02d`） |
 | CP7 v6 推理期条件化 | 12-08 | ✅ 完成（**负**） | `docs/v6.md`：pixAUC 0.614 vs memory 0.800；cashew 98% 对 start_crossed（`runs/v6/v6.json`） |
 | CP8 ViT-B/14 复跑 C1 | 12-08 | ✅ 完成（**负，且更负**） | `docs/VITB.md`：v7 0.871 vs v5 0.672，差距从 0.075 放大到 0.199（`runs/c1_vitb/c1_vitb.json`） |
+| CP9 仓库工程化（投稿级） | 12-08 22:50 | ✅ 完成 | 数字可追溯链：`docs/runs/` 证据快照 + `docs/TABLES.md`/`results.csv`（脚本生成，CI `--check`）+ `configs/*.json` 10 份 + LICENSE/CITATION/CI/Makefile；`scripts/` 分 `repro/` 与 `dev/` |
 
 ## 已完成的关键结论（避免重复踩坑）
 
@@ -48,4 +49,6 @@
 
 ## 未推送
 
-`c2f6a97`（C1）、`4c88f75`（C1b）、`a307d7e`（P1）、`005c02d`（C2）及 v6 提交——需用户在本机执行 `git push`。
+从 `5f09da6` 之后的所有提交（C1 表、C1b、P1/P1b、C2、v6、ViT-B、本次工程化）都在本地——需用户在本机执行
+`git push origin main`（沙箱里 git 起不了凭据助手，推送只能由本机完成）。
+

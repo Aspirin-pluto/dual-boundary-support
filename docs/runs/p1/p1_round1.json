@@ -1,0 +1,135 @@
+{
+ "args": {
+  "index": "data/index/visa_1cls.json",
+  "source": "pcb1,pcb2,pcb3,pcb4",
+  "target": "capsules,candle,cashew,macaroni1",
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "resolution": 448,
+  "max_source": 40,
+  "max_anom": 60,
+  "max_pairs": 30,
+  "epochs": 12,
+  "shot": 1,
+  "shot_patches": 256,
+  "seed": 0,
+  "out": "runs/p1/p1_round1.json"
+ },
+ "rows": [
+  {
+   "arm": "both",
+   "target": "capsules",
+   "supports": 2316,
+   "pixel_auroc": 0.8395,
+   "pixel_ap": 0.028,
+   "image_auroc": 0.5965
+  },
+  {
+   "arm": "both",
+   "target": "candle",
+   "supports": 2316,
+   "pixel_auroc": 0.9024,
+   "pixel_ap": 0.0359,
+   "image_auroc": 0.7041
+  },
+  {
+   "arm": "both",
+   "target": "cashew",
+   "supports": 2316,
+   "pixel_auroc": 0.8496,
+   "pixel_ap": 0.123,
+   "image_auroc": 0.7426
+  },
+  {
+   "arm": "both",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pixel_auroc": 0.8359,
+   "pixel_ap": 0.0011,
+   "image_auroc": 0.5799
+  },
+  {
+   "arm": "abn_heavy",
+   "target": "capsules",
+   "supports": 2316,
+   "pixel_auroc": 0.8711,
+   "pixel_ap": 0.075,
+   "image_auroc": 0.7715
+  },
+  {
+   "arm": "abn_heavy",
+   "target": "candle",
+   "supports": 2316,
+   "pixel_auroc": 0.9185,
+   "pixel_ap": 0.0792,
+   "image_auroc": 0.7526
+  },
+  {
+   "arm": "abn_heavy",
+   "target": "cashew",
+   "supports": 2316,
+   "pixel_auroc": 0.9243,
+   "pixel_ap": 0.2987,
+   "image_auroc": 0.793
+  },
+  {
+   "arm": "abn_heavy",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pixel_auroc": 0.8934,
+   "pixel_ap": 0.0027,
+   "image_auroc": 0.5898
+  },
+  {
+   "arm": "norm_heavy",
+   "target": "capsules",
+   "supports": 2316,
+   "pixel_auroc": 0.6482,
+   "pixel_ap": 0.0065,
+   "image_auroc": 0.5327
+  },
+  {
+   "arm": "norm_heavy",
+   "target": "candle",
+   "supports": 2316,
+   "pixel_auroc": 0.8677,
+   "pixel_ap": 0.0257,
+   "image_auroc": 0.6911
+  },
+  {
+   "arm": "norm_heavy",
+   "target": "cashew",
+   "supports": 2316,
+   "pixel_auroc": 0.585,
+   "pixel_ap": 0.0191,
+   "image_auroc": 0.6164
+  },
+  {
+   "arm": "norm_heavy",
+   "target": "macaroni1",
+   "supports": 2316,
+   "pixel_auroc": 0.6883,
+   "pixel_ap": 0.0005,
+   "image_auroc": 0.5691
+  }
+ ],
+ "summary": {
+  "both": {
+   "supports": 2316,
+   "pos": 892,
+   "mean_pixel_auroc": 0.8569,
+   "mean_image_auroc": 0.6558
+  },
+  "abn_heavy": {
+   "supports": 2316,
+   "pos": 1192,
+   "mean_pixel_auroc": 0.9018,
+   "mean_image_auroc": 0.7267
+  },
+  "norm_heavy": {
+   "supports": 2316,
+   "pos": 400,
+   "mean_pixel_auroc": 0.6973,
+   "mean_image_auroc": 0.6023
+  }
+ }
+}

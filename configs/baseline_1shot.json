@@ -1,0 +1,18 @@
+{
+  "config": "baseline_1shot",
+  "description": "1-shot memory baseline (K=1)",
+  "run_output": "runs/base/fewshot_k1_shotonly.json",
+  "args": {
+    "index": "data/index/visa_1cls.json",
+    "categories": "capsules,candle,cashew,macaroni1",
+    "shot": 1,
+    "source": "",
+    "no_source": true,
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "resolution": 448,
+    "coreset": 0.01,
+    "seed": 0,
+    "max_test": 0,
+    "out": "runs/base/fewshot_k1_shotonly.json"
+  }
+}
