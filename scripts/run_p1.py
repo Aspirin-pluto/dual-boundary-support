@@ -65,6 +65,9 @@ def main(argv=None):
     ap.add_argument("--shot", type=int, default=1)
     ap.add_argument("--shot-patches", type=int, default=256)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--dup-arm", action="store_true",
+                    help="add abn_dup400: same 1192 abnormal slots but drawn from only 400 unique anchors")
+    ap.add_argument("--only", default="", help="comma list of arms to run (default all)")
     ap.add_argument("--out", default="")
     args = ap.parse_args(argv)
 
@@ -123,6 +126,19 @@ def main(argv=None):
         y = np.concatenate([np.zeros(len(Xshot)), np.zeros(n_n), np.ones(n_a)]).astype(np.float32)
         arms[name] = (X, y)
         print(f"[{name}] normal={n_n} abnormal={n_a} shot={len(Xshot)} total={len(X)}", flush=True)
+
+    if args.dup_arm:
+        rng = np.random.default_rng(args.seed + 7)
+        Xa400 = Xa[rng.choice(len(Xa), min(400, len(Xa)), replace=False)]
+        Xn_s, Xa_s = resample(Xn, 100, args.seed), resample(Xa400, 1192, args.seed + 1)
+        X = np.concatenate([Xshot, Xn_s, Xa_s]).astype(np.float32)
+        y = np.concatenate([np.zeros(len(Xshot)), np.zeros(100), np.ones(1192)]).astype(np.float32)
+        arms["abn_dup400"] = (X, y)
+        print(f"[abn_dup400] normal=100 abnormal=1192 (from {len(Xa400)} unique) total={len(X)}", flush=True)
+
+    if args.only:
+        keep = [a.strip() for a in args.only.split(",")]
+        arms = {k: v for k, v in arms.items() if k in keep}
 
     rows, summary = [], {}
     for arm, (X, y) in arms.items():
