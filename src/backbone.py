@@ -53,7 +53,9 @@ def load_mask(path: str | None, res: int) -> np.ndarray:
 
 
 @torch.no_grad()
-def extract(model, paths: list[str], resolution: int, batch: int = 8) -> torch.Tensor:
+def extract(model, paths: list[str], resolution: int, batch: int | None = None) -> torch.Tensor:
+    if batch is None:
+        batch = int(__import__("os").environ.get("DBS_BATCH", "8"))
     out = []
     for start in range(0, len(paths), batch):
         chunk = paths[start : start + batch]
