@@ -91,15 +91,21 @@ def pair_anchors(zn: np.ndarray, za: np.ndarray, xy_n: np.ndarray, xy_a: np.ndar
 
 
 def synthesize(zn: np.ndarray, za: np.ndarray, pairs: np.ndarray, mode: str,
-               delta: float = 0.10, seed: int = 0):
+               delta: float = 0.10, seed: int = 0, alpha: float | None = None):
     """Produce supports and their side labels.
 
     Returns (supports (M, D), labels (M,) with 0=normal side, 1=abnormal side).
     Every arm returns exactly 2 * len(pairs) supports, so budgets match by
     construction -- this is the property the audit's matched comparison needs.
+
+    `alpha` is the fraction of the way each anchor travels toward its target
+    (cross-class mean for "line", own-class mean for "shrink"). The default
+    None reproduces the historical (1 - delta) / 2 = 0.45 step, so old runs
+    stay comparable.
     """
-    if mode not in {"direct", "paired", "line", "shuffle"}:
+    if mode not in {"direct", "paired", "line", "shuffle", "shrink"}:
         raise ValueError(f"unknown mode {mode}")
+    step = (1.0 - delta) / 2.0 if alpha is None else float(alpha)
 
     if len(pairs) == 0:
         return np.zeros((0, zn.shape[1])), np.zeros((0,), dtype=int)
@@ -128,8 +134,17 @@ def synthesize(zn: np.ndarray, za: np.ndarray, pairs: np.ndarray, mode: str,
 
     # line: each anchor moves toward the opposite-class mean, no pairing
     mean_n, mean_a = zn.mean(0), za.mean(0)
+    if mode == "shrink":
+        # same travel distance, but toward the anchor's own mean: separates
+        # "cross-class direction" from "shrinkage toward a prototype".
+        for i, j in pairs:
+            a, n = za[i], zn[j]
+            out.append(n + (mean_n - n) * step); lab.append(0)
+            out.append(a + (mean_a - a) * step); lab.append(1)
+        return np.asarray(out), np.asarray(lab)
+
     for i, j in pairs:
         a, n = za[i], zn[j]
-        out.append(n + (mean_a - n) * (1.0 - delta) / 2.0); lab.append(0)
-        out.append(a + (mean_n - a) * (1.0 - delta) / 2.0); lab.append(1)
+        out.append(n + (mean_a - n) * step); lab.append(0)
+        out.append(a + (mean_n - a) * step); lab.append(1)
     return np.asarray(out), np.asarray(lab)

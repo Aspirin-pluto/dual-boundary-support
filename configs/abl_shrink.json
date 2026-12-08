@@ -1,0 +1,17 @@
+{
+  "id": "abl_shrink",
+  "question": "v5line 的收益来自跨类方向，还是来自把锚点往原型收缩？",
+  "arms": ["v7", "v5line", "v7shrink", "v5line015"],
+  "arm_definition": {
+    "v7": "direct anchors (no synthesis)",
+    "v5line": "each anchor moves 0.45 toward the opposite-class mean",
+    "v7shrink": "each anchor moves 0.45 toward its OWN class mean, same distance",
+    "v5line015": "same as v5line but with step 0.15 (dose-response, low)"
+  },
+  "command": "python scripts/repro/run_c1.py --index data/index/visa_1cls.json --target candle,capsules,cashew,chewinggum,fryum,macaroni1,macaroni2,pipe_fryum --arms v7,v5line,v7shrink,v5line015 --seed {0,1,2} --epochs 12 --out runs/abl/seed{seed}.json",
+  "setting": "1-shot source-trained f, frozen DINOv2 ViT-S/14 @448, source pool pcb1-4",
+  "budget": "2316 supports per arm (identical by construction)",
+  "reads": "v7shrink beats v7 by a similar margin to v5line => the effect is shrinkage toward prototypes, not the cross-class direction; if v5line015 is between v5line and v7shrink, the dose-response is gradual.",
+  "owner": "Aspirin-pluto",
+  "date": "2026-12-09"
+}

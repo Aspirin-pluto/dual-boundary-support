@@ -23,8 +23,10 @@ from pathlib import Path
 
 import numpy as np
 
-ARMS = ["v7", "v5line", "v5shuffle", "v5"]
-LABEL = {"v7": "direct anchors", "v5line": "line", "v5shuffle": "shuffle", "v5": "paired"}
+ARMS = ["v7", "v5line", "v7shrink", "v5line015", "v5line075", "v5shuffle", "v5"]
+LABEL = {"v7": "direct anchors", "v5line": "line@0.45", "v7shrink": "shrink@0.45",
+         "v5line015": "line@0.15", "v5line075": "line@0.75",
+         "v5shuffle": "shuffle", "v5": "paired"}
 
 
 def norm_sf(z: float) -> float:
@@ -57,6 +59,7 @@ def main(argv=None) -> int:
         print(f"no files match {args.glob}")
         return 1
     rows = load(paths)
+    ARMS[:] = [a for a in ARMS if any(r["arm"] == a for r in rows)]
     targets = sorted({r["target"] for r in rows})
     seeds = sorted({r["seed"] for r in rows})
     print(f"{len(paths)} seed files, {len(targets)} classes, {len(seeds)} seeds")

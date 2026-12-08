@@ -57,7 +57,16 @@ def _safe(v):
     return v if np.isfinite(v) else float("nan")
 
 
-ARM_MODE = {"v7": "direct", "v5": "paired", "v5line": "line", "v5shuffle": "shuffle"}
+ARM_MODE = {
+    "v7": ("direct", None),
+    "v5": ("paired", None),
+    "v5line": ("line", 0.45),
+    "v5shuffle": ("shuffle", None),
+    # ablations that separate "cross-class direction" from "shrinkage"
+    "v7shrink": ("shrink", 0.45),
+    "v5line015": ("line", 0.15),
+    "v5line075": ("line", 0.75),
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -95,7 +104,7 @@ def coords(grid: tuple[int, int]) -> np.ndarray:
 # support construction (the only thing the arms change)
 # --------------------------------------------------------------------------- #
 def build_supports(feats_a, masks_a, feats_n, mode, grid, delta, seed,
-                   max_pairs=30, norm_per_img=10):
+                   max_pairs=30, norm_per_img=10, alpha=None):
     xy = coords(grid)
     xs_all, ys_all = [], []
     for i in range(feats_a.shape[0]):
@@ -109,7 +118,7 @@ def build_supports(feats_a, masks_a, feats_n, mode, grid, delta, seed,
         if len(pairs) == 0:
             continue
         sup, lab = synthesize(feats_a[i][idx_n], feats_a[i][idx_a], pairs, mode,
-                              delta=delta, seed=seed)
+                              delta=delta, seed=seed, alpha=alpha)
         xs_all.append(sup)
         ys_all.append(lab)
 
@@ -196,10 +205,10 @@ def main(argv=None):
 
     rows, summary = [], {}
     for arm in [a.strip() for a in args.arms.split(",")]:
-        mode = ARM_MODE[arm]
+        mode, alpha = ARM_MODE[arm]
         t0 = time.time()
         X, y = build_supports(feats_a, masks_a, feats_n, mode, grid, args.delta, args.seed,
-                              max_pairs=args.max_pairs)
+                              max_pairs=args.max_pairs, alpha=alpha)
 
         # 1-shot: the SAME normal patches are appended to every arm
         if args.shot and any(d["shot_feats"].shape[0] for d in tgt.values()):
