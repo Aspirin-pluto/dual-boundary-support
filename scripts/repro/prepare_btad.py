@@ -63,10 +63,22 @@ def main(argv=None) -> int:
                     dest = out / cls / "ground_truth" / "bad" / f"{stem}_mask.png"
             if dest is None:
                 continue
+            # SubspaceAD's mvtec reader globs *.png only; BTAD mixes .bmp in
+            # classes 01/03, so those images are re-encoded instead of copied.
+            if dest.suffix.lower() != ".png":
+                dest = dest.with_suffix(".png")
             dest.parent.mkdir(parents=True, exist_ok=True)
             if not dest.exists():
-                with z.open(name) as src, dest.open("wb") as dst:
-                    shutil.copyfileobj(src, dst)
+                with z.open(name) as src:
+                    data = src.read()
+                if Path(name).suffix.lower() == ".png":
+                    dest.write_bytes(data)
+                else:
+                    from io import BytesIO
+
+                    from PIL import Image
+
+                    Image.open(BytesIO(data)).convert("RGB").save(dest, format="PNG")
             counts[f"{cls}/{dest.relative_to(out / cls).as_posix()}"] = counts.get(
                 f"{cls}/{dest.relative_to(out / cls).as_posix()}", 0
             ) + 1
