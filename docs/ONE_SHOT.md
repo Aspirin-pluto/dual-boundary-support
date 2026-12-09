@@ -94,10 +94,34 @@ This is a *baseline correction*, not a contribution: UniVAD v2 and SubspaceAD bo
 reference set one way or another, so our earlier 77.7 row was an unfair comparison. The row must
 be reported with augmentation and labelled as such.
 
-## 7. Next step
+## 7. Augmentation is the lever, and it also lifts the official base
 
-1. Supports on the official base: done, no gain (section 3).
-2. Therefore the 1-shot row stays as the reproduction of an official baseline, and the paper
-   reports the negative result plus the "support hardness" mechanism.
-4. Remaining leaderboard gap: BTAD rows (23 % coverage). Top-venue papers rarely report BTAD, so
+Same 15 classes, same encoder, same reference image; only the reference set changes:
+
+| setup | image AUROC | pixel AUROC | AUPRO | beats external few/zero rows |
+|---|---|---|---|---|
+| SubspaceAD k=1, no augmentation | 94.51 | 96.84 | 92.65 | 65 % (11/17) |
+| SubspaceAD k=1 + official aug x7 | **96.06** | 97.03 | 93.30 | **76 % (13/17)** |
+| SubspaceAD, 8 fixed views, k=8 | 94.77 | 96.72 | 92.74 | 65 % |
+| ours: memory kNN + 16 views, zero training | 93.82 | 95.31 | - | 59 % (10/17) |
+
+Three readings, in order of importance:
+
+1. **The numeric bar (beat 70 % of the table) is reached at 96.06** — but by the official method
+   with its own augmentation code, not by anything we invented. Section 3 already measured our
+   support points on this base at 0.00, so the honest attribution is "reproduction + official
+   augmentation", and the row is labelled `ours-repro` in the CSV.
+2. **Random diverse views beat hand-picked views** (96.06 vs 94.77 at the same 8-image budget):
+   the gain comes from covering appearance variation, not from a clever selection rule. This kills
+   the "we choose better views" contribution before it is proposed.
+3. Our own memory floor moves 77.69 → 93.82 with augmentation alone, i.e. most of the "1-shot is
+   hard" gap was an under-specified reference set, not missing method.
+
+## 8. Next step
+
+1. Supports on the official base: done, no gain (section 3); with augmentation the base is at the
+   70th percentile, so there is nothing left for the support mechanism to add on MVTec.
+2. The paper's 1-shot row must therefore be the reproduction with augmentation, and the negative
+   result stands as the mechanism finding.
+3. Remaining leaderboard gap: BTAD rows (23 % coverage). Top-venue papers rarely report BTAD, so
    rows are added only from primary papers, never from blogs or lower-tier venues.

@@ -37,6 +37,10 @@ def main(argv=None) -> int:
                     help="negative hidden-state indices; the default band is for ViT-L, "
                          "a 12-block ViT needs a shallower band such as -2..-8")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--aug-count", type=int, default=0,
+                    help="extra augmented copies per reference image (official --aug_count)")
+    ap.add_argument("--aug-list", nargs="*", default=None,
+                    help="subset of hflip vflip rotate color_jitter affine")
     a = ap.parse_args(argv)
 
     pylibs = ROOT / "third_party" / "pylibs"
@@ -59,6 +63,9 @@ def main(argv=None) -> int:
     ]
     if a.cats:
         args += ["--categories", *a.cats]
+    if a.aug_count:
+        args += ["--aug_count", str(a.aug_count),
+                 "--aug_list", *(a.aug_list or ["hflip", "vflip", "rotate", "color_jitter", "affine"])]
     # numpy>=2.4 dropped np.trapz, which SubspaceAD uses for PRO; alias it first.
     bootstrap = "\n".join([
         "import sys, runpy, numpy as np",

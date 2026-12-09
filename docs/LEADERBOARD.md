@@ -41,8 +41,11 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| SubspaceAD + official aug x7 (ours-repro) | ours-repro 2026 | 1 | DINOv2 ViT-S/14 @448, layers -2..-8 | 96.06 | 97.03 |  |  |  |  |  |  |
+| SubspaceAD + 8 fixed views (ours-repro) | ours-repro 2026 | 8 | DINOv2 ViT-S/14 @448, layers -2..-8 | 94.77 | 96.72 |  |  |  |  |  |  |
 | SubspaceAD (our repro, ViT-S/448) | ours 2026 | 1 | DINOv2 ViT-S/14 | 94.5 | 96.8 |  |  |  |  |  |  |
 | ours (supports on official base) | ours 2026 | 1 | DINOv2 ViT-S/14 | 94.40 | 96.82 |  |  |  |  |  |  |
+| ours: 1-shot memory + reference augmentation | ours 2026 | 1 | DINOv2 ViT-S/14 @448 | 93.82 | 95.31 |  |  |  |  |  |  |
 | ours (memory readout) | ours 2026 | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
 
 ## 零样本 zero-shot
@@ -64,20 +67,21 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 28 | 93% |
-| MVTec-AD | P-AUROC | 22 | 73% |
-| MVTec-AD | AUPRO | 17 | 57% |
-| VisA | I-AUROC | 22 | 73% |
-| VisA | P-AUROC | 18 | 60% |
-| VisA | AUPRO | 14 | 47% |
-| BTAD | I-AUROC | 11 | 37% |
-| BTAD | P-AUROC | 12 | 40% |
-| MPDD | I-AUROC | 14 | 47% |
-| MPDD | P-AUROC | 14 | 47% |
+| MVTec-AD | I-AUROC | 31 | 94% |
+| MVTec-AD | P-AUROC | 25 | 76% |
+| MVTec-AD | AUPRO | 19 | 58% |
+| VisA | I-AUROC | 22 | 67% |
+| VisA | P-AUROC | 18 | 55% |
+| VisA | AUPRO | 14 | 42% |
+| BTAD | I-AUROC | 11 | 33% |
+| BTAD | P-AUROC | 12 | 36% |
+| MPDD | I-AUROC | 14 | 42% |
+| MPDD | P-AUROC | 14 | 42% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 77.7 | 27 | 0 | 0% |
-| MVTec-AD | P-AUROC | 86.9 | 21 | 1 | 5% |
+| MVTec-AD | I-AUROC | 94.8 | 30 | 16 | 53% |
+| MVTec-AD | P-AUROC | 96.7 | 24 | 12 | 50% |
+| MVTec-AD | AUPRO | 92.7 | 18 | 9 | 50% |
