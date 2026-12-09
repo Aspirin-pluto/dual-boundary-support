@@ -82,7 +82,7 @@ def t1_oneshot(rows: list[dict]) -> tuple[str, str]:
 
 
 def t2_ablation() -> tuple[str, str]:
-    runs = [("layers -1..-8, aug 7 (base)", find_csv("*mvtec_l8c_*.csv")),
+    runs = [("layers -1..-8, aug 7 (ref)", find_csv("*_l8ref_*.csv")),
             ("layers -1..-4, aug 7", find_csv("*_layers4_*.csv")),
             ("layers -1..-12, aug 7", find_csv("*_layers12_*.csv")),
             ("layers -1..-8, aug 0", find_csv("*_aug0_*.csv"))]
