@@ -1,4 +1,4 @@
-"""One-shot PCA-subspace baseline (SubspaceAD-style) on a timm backbone.
+﻿"""One-shot PCA-subspace baseline (SubspaceAD-style) on a timm backbone.
 
 Why this exists: the official SubspaceAD code needs a HuggingFace-format checkpoint,
 and the HF cache is not writable in this sandbox. This script re-implements the
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -78,8 +79,9 @@ def main() -> int:
 
         paths = [r["path"] for r in test]
         maps = []
-        for i in range(0, len(paths), 6):
-            f = extract(model, paths[i:i + 6], res)
+        batch = int(os.environ.get("DBS_BATCH", "6"))
+        for i in range(0, len(paths), batch):
+            f = extract(model, paths[i:i + batch], res)
             f = emb_avg(f.cuda(), grid_for(res), k=3)
             maps.append(residual_maps(f.reshape(-1, f.shape[-1]).reshape(f.shape[0], -1, f.shape[-1]),
                                       basis, center, res).cpu())
