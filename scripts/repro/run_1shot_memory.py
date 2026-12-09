@@ -1,4 +1,4 @@
-﻿"""1-shot memory readout: no training, no anomalous image, no source class.
+"""1-shot memory readout: no training, no anomalous image, no source class.
 
 Baseline row for the leaderboard and the floor every support arm has to beat.
 Memory = k nearest patches of the single normal reference image; the score map is
@@ -41,6 +41,32 @@ def _commit() -> str:
         return "unknown"
 
 
+def _tta_paths(path: str, cat: str, k: int) -> list[str]:
+    """k augmented copies of one reference image, written once and reused."""
+    from PIL import Image, ImageEnhance
+    src = Image.open(path).convert("RGB")
+    w, h = src.size
+    out_dir = ROOT / ".tmp" / "tta" / cat
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ops = [
+        lambda im: im,
+        lambda im: im.transpose(Image.FLIP_LEFT_RIGHT),
+        lambda im: im.transpose(Image.FLIP_TOP_BOTTOM),
+        lambda im: im.rotate(90, expand=True),
+        lambda im: im.rotate(180, expand=True),
+        lambda im: ImageEnhance.Brightness(im).enhance(1.25),
+        lambda im: ImageEnhance.Brightness(im).enhance(0.8),
+        lambda im: im.crop((int(0.08 * w), int(0.08 * h), int(0.92 * w), int(0.92 * h))).resize((w, h)),
+    ]
+    paths = []
+    for i in range(k):
+        dst = out_dir / f"{Path(path).stem}_v{i}.png"
+        if not dst.exists():
+            ops[i % len(ops)](src).save(dst)
+        paths.append(str(dst))
+    return paths
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", required=True)
@@ -48,6 +74,8 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="vit_small_patch14_dinov2.lvd142m")
     ap.add_argument("--resolution", type=int, default=448)
     ap.add_argument("--shot", type=int, default=1)
+    ap.add_argument("--tta", type=int, default=0,
+                    help="augmented copies of each reference image added to the memory")
     ap.add_argument("--coreset", type=float, default=0.01)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="")
@@ -64,7 +92,10 @@ def main(argv=None) -> int:
         shots = [r for r in recs if r["category"] == cat and r["split"] == "train"
                  and r["label"] == 0][: a.shot]
         t0 = time.time()
-        mem = memory_from(model, [r["path"] for r in shots], a.resolution, a.coreset, a.seed)
+        ref = [r["path"] for r in shots]
+        if a.tta:
+            ref = ref + [p for r in shots for p in _tta_paths(r["path"], cat, a.tta)]
+        mem = memory_from(model, ref, a.resolution, a.coreset, a.seed)
         maps = score_maps(model, [r["path"] for r in test], a.resolution, mem)
         masks = np.stack([load_mask(r["mask"], a.resolution) for r in test])
         labels = np.array([r["label"] for r in test])

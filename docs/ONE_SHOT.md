@@ -74,10 +74,30 @@ The larger backbone is *worse* on capsule, so "the papers above 96 only use ViT-
 whole explanation: at this protocol the bottleneck is how one reference image is turned into a
 normal model, not the width of the encoder. ViT-L @672 stays untested (needs >8 GB).
 
-## 6. Next step
+## 6. Cheap lever that does work: augment the single reference image
+
+Everything above says "one image is not enough to fit a normal model". The cheapest way to test
+that is to give the memory more views of the *same* image (flip, 90/180 rotation, brightness
+±25 %, central 84 % crop), i.e. test-time augmentation of the reference. No training, no extra
+labels, no extra capture:
+
+| memory | image AUROC | pixel AUROC |
+|---|---|---|
+| 1 image, coreset 1 % (55 patches) | 0.7769 | 0.8688 |
+| 8 views (1 + 7 aug), coreset 5 % (409 patches) | **0.9272** | **0.9512** |
+
+Gains are class-dependent: capsule 0.546 → 0.907, bottle 0.916 → 1.000, screw only 0.431 → 0.581.
+Screw stays the floor of this dataset. Against the 1-shot target line (94.6 image) this is −1.9,
+against the official SubspaceAD reproduction (94.5/96.8) it is −1.8 image / −1.7 pixel.
+
+This is a *baseline correction*, not a contribution: UniVAD v2 and SubspaceAD both enlarge the
+reference set one way or another, so our earlier 77.7 row was an unfair comparison. The row must
+be reported with augmentation and labelled as such.
+
+## 7. Next step
 
 1. Supports on the official base: done, no gain (section 3).
 2. Therefore the 1-shot row stays as the reproduction of an official baseline, and the paper
    reports the negative result plus the "support hardness" mechanism.
-3. Remaining leaderboard gap: BTAD rows (23 % coverage). Top-venue papers rarely report BTAD, so
+4. Remaining leaderboard gap: BTAD rows (23 % coverage). Top-venue papers rarely report BTAD, so
    rows are added only from primary papers, never from blogs or lower-tier venues.

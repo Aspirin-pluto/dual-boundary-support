@@ -46,7 +46,7 @@ def main() -> int:
         seen.add(lo)
         print(f"--- line {h} ---")
         for l in lines[lo:hi]:
-            print(l)
+            print(l.encode("utf-8", "replace").decode("utf-8"))
     print(f"\n[{out}] pages={len(PdfReader(str(out)).pages)} hits={len(hits)}")
     return 0
 
