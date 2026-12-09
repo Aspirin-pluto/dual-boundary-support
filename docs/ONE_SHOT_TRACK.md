@@ -17,7 +17,10 @@ rows are excluded because they train on the whole normal set and are not a fair 
 | WinCLIP | CVPR | 2023 | few | ViT-L/14 CLIP | 1 | 93.1 | 95.2 | 83.8 | 96.4 | true |
 | DualAnchors | CVPR Findings | 2026 | zero | DINOv3 ViT-L/16 | 0 | 92.7 | 92.4 | 88.3 | 96.6 | true |
 | CEAR | arXiv | 2026 | zero | MoonViT-SO-400M | 0 | 92.4 | 91.2 | 84.8 | 95.9 | true |
+| Bayes-PFL | CVPR | 2025 | zero | CLIP ViT-L/14 | 0 | 92.3 | — | 87.0 | — | true |
 | WinCLIP | CVPR | 2023 | zero | ViT-L/14 CLIP | 0 | 91.8 | 85.1 | 78.1 | 79.6 | true |
+| FAPrompt | ICCV | 2025 | zero | CLIP ViT-L/14 | 0 | 91.1 | — | 82.8 | — | true |
+| AACLIP | CVPR | 2025 | zero | CLIP ViT-L/14 | 0 | 90.5 | — | 84.6 | — | true |
 | VisualAD | CVPR | 2026 | zero | DINOv2 ViT-L/14 | 0 | 90.1 | — | — | — | partial |
 | AdaCLIP | ECCV | 2024 | zero | CLIP ViT-L/14@336 | 0 | 89.2 | 88.7 | 85.8 | 95.5 | partial |
 | PatchCore | CVPR | 2022 | few | WideResNet-50 | 1 | 83.4 | 92.0 | 79.9 | 95.4 | true |
@@ -26,17 +29,17 @@ rows are excluded because they train on the whole normal set and are not a fair 
 
 ## Target lines
 
-- rows on the 1-shot / zero-shot track: **18**
-- MVTec image AUROC: best 98.100, 70th percentile **94.600**, median 94.200
-- VisA image AUROC: best 94.700, 70th percentile **88.300**, median 86.900
+- rows on the 1-shot / zero-shot track: **21**
+- MVTec image AUROC: best 98.100, 70th percentile **94.500**, median 92.900
+- VisA image AUROC: best 94.700, 70th percentile **87.400**, median 86.350
 
 ## Where our rows sit
 
 | row | MVTec I | gap to 70th pct | source |
 |---|---|---|---|
-| SubspaceAD (our repro, ViT-S/448) | 94.5 | -0.100 | runs/baselines/subspacead_1shot_res448_vits448_20261209_143840.csv |
-| ours (memory readout) | 77.69 | -16.910 | runs/one_shot/memory_vits448.json |
-| ours (supports on official base) | 94.40 | -0.200 | runs/baselines/subspacead_1shot_res448full_shrink_20261209_151854.csv |
+| SubspaceAD (our repro, ViT-S/448) | 94.5 | +0.000 | runs/baselines/subspacead_1shot_res448_vits448_20261209_143840.csv |
+| ours (memory readout) | 77.69 | -16.810 | runs/one_shot/memory_vits448.json |
+| ours (supports on official base) | 94.40 | -0.100 | runs/baselines/subspacead_1shot_res448full_shrink_20261209_151854.csv |
 
 Our rows are 1-shot, 448 px, DINOv2 ViT-S/14; papers above 96 often use ViT-L @ 672 px,
 which does not fit an 8 GB card. The gap is therefore reported together with the backbone.

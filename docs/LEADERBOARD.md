@@ -52,29 +52,32 @@ imputed. Our own row is marked `(ours)`.
 | AnomalyVFM | CVPR 2026 | 0 | RADIO | 94.9 | 92.7 | 93.6 | 96.2 | 96.0 | 92.3 | 85.5 | 97.0 |
 | DualAnchors | CVPR Findings 2026 | 0 | DINOv3 ViT-L/16 | 92.7 | 92.4 | 88.3 | 96.6 | 95.9 | 97.5 | 78.5 | 95.9 |
 | CEAR | arXiv 2026 | 0 | MoonViT-SO-400M | 92.4 | 91.2 | 84.8 | 95.9 | 94.9 | 96.7 | 78.2 | 97.4 |
-| WinCLIP | CVPR 2023 | 0 | ViT-L/14 CLIP | 91.8 | 85.1 | 78.1 | 79.6 |  |  |  |  |
+| Bayes-PFL | CVPR 2025 | 0 | CLIP ViT-L/14 | 92.3 |  | 87.0 |  | 93.2 | 93.9 | 81.2 | 97.8 |
+| WinCLIP | CVPR 2023 | 0 | ViT-L/14 CLIP | 91.8 | 85.1 | 78.1 | 79.6 | 68.2 | 92.1 | 61.4 | 96.1 |
+| FAPrompt | ICCV 2025 | 0 | CLIP ViT-L/14 | 91.1 |  | 82.8 |  | 90.7 | 95.8 | 76.6 | 95.5 |
+| AACLIP | CVPR 2025 | 0 | CLIP ViT-L/14 | 90.5 |  | 84.6 |  | 94.8 | 97.3 | 75.1 | 96.7 |
 | VisualAD | CVPR 2026 | 0 | DINOv2 ViT-L/14 | 90.1 |  |  |  |  | 88.2 |  |  |
 | AdaCLIP | ECCV 2024 | 0 | CLIP ViT-L/14@336 | 89.2 | 88.7 | 85.8 | 95.5 | 88.6 | 92.1 | 76.0 | 96.1 |
-| AnomalyCLIP | ICLR 2024 | 0 | CLIP ViT-L/14@336 |  |  |  |  |  |  |  |  |
+| AnomalyCLIP | ICLR 2024 | 0 | CLIP ViT-L/14@336 |  |  |  |  | 88.2 | 94.2 | 77.5 | 96.5 |
 
 ## 覆盖度（有多少行真的报告了这个指标）
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 25 | 93% |
-| MVTec-AD | P-AUROC | 22 | 81% |
-| MVTec-AD | AUPRO | 17 | 63% |
-| VisA | I-AUROC | 19 | 70% |
-| VisA | P-AUROC | 18 | 67% |
-| VisA | AUPRO | 14 | 52% |
-| BTAD | I-AUROC | 6 | 22% |
-| BTAD | P-AUROC | 7 | 26% |
-| MPDD | I-AUROC | 9 | 33% |
-| MPDD | P-AUROC | 9 | 33% |
+| MVTec-AD | I-AUROC | 28 | 93% |
+| MVTec-AD | P-AUROC | 22 | 73% |
+| MVTec-AD | AUPRO | 17 | 57% |
+| VisA | I-AUROC | 22 | 73% |
+| VisA | P-AUROC | 18 | 60% |
+| VisA | AUPRO | 14 | 47% |
+| BTAD | I-AUROC | 11 | 37% |
+| BTAD | P-AUROC | 12 | 40% |
+| MPDD | I-AUROC | 14 | 47% |
+| MPDD | P-AUROC | 14 | 47% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 77.7 | 24 | 0 | 0% |
+| MVTec-AD | I-AUROC | 77.7 | 27 | 0 | 0% |
 | MVTec-AD | P-AUROC | 86.9 | 21 | 1 | 5% |
