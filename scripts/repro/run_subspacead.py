@@ -41,6 +41,12 @@ def main(argv=None) -> int:
                     help="extra augmented copies per reference image (official --aug_count)")
     ap.add_argument("--aug-list", nargs="*", default=None,
                     help="subset of hflip vflip rotate color_jitter affine")
+    ap.add_argument("--bg-mask", default=None, choices=["dino_saliency", "pca_normality"],
+                    help="official --bg_mask_method: suppress background before scoring")
+    ap.add_argument("--img-agg", default=None, choices=["max", "mean", "p99", "mtop5", "mtop1p"],
+                    help="official --img_score_agg (default in code: mtop1p)")
+    ap.add_argument("--drop-k", type=int, default=None,
+                    help="official --drop_k: drop the first k principal components")
     a = ap.parse_args(argv)
 
     pylibs = ROOT / "third_party" / "pylibs"
@@ -66,6 +72,12 @@ def main(argv=None) -> int:
     if a.aug_count:
         args += ["--aug_count", str(a.aug_count),
                  "--aug_list", *(a.aug_list or ["hflip", "vflip", "rotate", "color_jitter", "affine"])]
+    if a.bg_mask:
+        args += ["--bg_mask_method", a.bg_mask]
+    if a.img_agg:
+        args += ["--img_score_agg", a.img_agg]
+    if a.drop_k is not None:
+        args += ["--drop_k", str(a.drop_k)]
     # numpy>=2.4 dropped np.trapz, which SubspaceAD uses for PRO; alias it first.
     bootstrap = "\n".join([
         "import sys, runpy, numpy as np",
