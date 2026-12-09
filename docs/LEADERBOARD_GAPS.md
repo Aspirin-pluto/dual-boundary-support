@@ -1,19 +1,19 @@
 # Leaderboard gaps
 
-rows: 46
+rows: 41
 
 ## coverage (cells with a number)
 
 | dataset | image AUROC | pixel AUROC | AUPRO | rows present |
 |---|---|---|---|---|
-| MVTEC | 30 | 24 | 18 | 30 |
-| VISA | 22 | 18 | 14 | 22 |
+| MVTEC | 26 | 20 | 15 | 26 |
+| VISA | 21 | 17 | 13 | 21 |
 | BTAD | 24 | 25 | 0 | 25 |
 | MPDD | 21 | 21 | 0 | 21 |
 
 ## rows per track
 
-- 1shot: 7
+- 1shot: 2
 - few: 8
 - full: 9
 - full-muad: 8

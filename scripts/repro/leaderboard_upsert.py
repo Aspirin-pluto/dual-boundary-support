@@ -59,7 +59,15 @@ def main(argv=None) -> int:
         key = tuple(row[c] for c in KEY)
         if rows.get(key) != row:
             changed.append(f"{'update' if key in rows else 'add'}: {row['method']} ({row['track']}/{row['shot']})")
-        rows[key] = row
+        if key in rows:
+            # merge: non-empty incoming cells win, empty ones keep the stored value
+            merged = dict(rows[key])
+            for c in COLUMNS:
+                if row[c]:
+                    merged[c] = row[c]
+            rows[key] = merged
+        else:
+            rows[key] = row
 
     ordered = sorted(rows.values(), key=lambda r: (r["track"], r["year"], r["method"]))
     with path.open("w", encoding="utf-8", newline="") as fh:
