@@ -55,3 +55,16 @@
 2. `dinov2-with-registers-base` 需要 transformers ≥ 4.47；本机锁在 4.46.3（SubspaceAD 依赖链），升级包在代理上下载 30 分钟未完成，下一轮再试或改用 timm 加载。
 3. giant 权重 4.7 GB，本机实测镜像 0.2–2.6 MB/s，需分块续传约 1–2 小时；若拿到，VisA 用 batch=1、res 448 预计可跑（显存约 6 GB）。
 4. 图级分数换聚合方式（`--img_score_agg max|mean|p99`）未试，官方默认已是 `mtop1p`，预期收益小。
+
+
+## giant（ViT-g/14）尝试：权重拿到，加载器不通（2026-12-09）
+
+- 权重：ModelScope `AI-ModelScope/dinov2-giant`，4,546,005,432 字节，4 连接并行下载 6.8 MB/s（串行只有 0.2 MB/s），文件完整。
+- 检查点是 HuggingFace transformers 布局：`embeddings.position_embeddings`、`encoder.layer.*.mlp.weights_in/out`（SwiGLU，40 层、1536 维、24 头）。
+- timm `vit_giant_patch14_dinov2.lvd142m` 期望另一套键名；本机 transformers 4.46.3 不认识 SwiGLU 配置，升级 4.48 失败（pip 无法写临时目录）。当前 env 已无 transformers，但所有在用脚本只走 timm，不受影响。
+- 结论：“VisA 图级差距来自骨干容量” 仍是**推断**而非实测。表中 ours 行必须标注 backbone-limited，不得写成已验证。
+
+## 本地 PCA 复现（同管线、12 类）
+
+- reg-base@448、ev=0.99：image **0.7202** / pixel **0.9173**（`runs/pca_regbase_visa12.json`）。
+- 与官方 93.2 相距极远 → 该复现是**弱代理**：只能比较不同骨干之间的相对差异，不能当作 SubspaceAD 的等价实现，也不能进主表。
