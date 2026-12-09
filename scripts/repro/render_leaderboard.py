@@ -51,7 +51,8 @@ def load(path: Path) -> list[dict]:
 
 def _sort_key(r: dict):
     v = _f(r.get("mvtec_i_auroc"))
-    return (-v if v is not None else 1e9, r["method"].lower())
+    shot = _f(r.get("shot"))
+    return (-v if v is not None else 1e9, shot if shot is not None else 1e9, r["method"].lower())
 
 
 def render(rows: list[dict]) -> str:
@@ -66,11 +67,11 @@ def render(rows: list[dict]) -> str:
         if not sub:
             continue
         out.append(f"\n## {label}\n")
-        head = ["method", "venue", "backbone"] + [f"{dn} {mn}" for _, dn in DATASETS for _, mn in METRICS[:2]]
+        head = ["method", "venue", "shot", "backbone"] + [f"{dn} {mn}" for _, dn in DATASETS for _, mn in METRICS[:2]]
         out.append("| " + " | ".join(head) + " |")
         out.append("|" + "|".join(["---"] * len(head)) + "|")
         for r in sub:
-            cells = [r["method"], f'{r.get("venue","")} {r.get("year","")}', r.get("backbone", "")]
+            cells = [r["method"], f'{r.get("venue","")} {r.get("year","")}', r.get("shot", ""), r.get("backbone", "")]
             for dk, _ in DATASETS:
                 for mk, _ in METRICS[:2]:
                     cells.append(r.get(f"{dk}_{mk}") or "")

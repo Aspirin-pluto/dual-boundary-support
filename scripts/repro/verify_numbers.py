@@ -1,4 +1,4 @@
-﻿"""Fetch a paper PDF and grep it for a results row.
+"""Fetch a paper PDF and grep it for a results row.
 
 The leaderboard must be checkable: every number needs a page and a table. PDFs
 cannot be fetched by the built-in web tools, so this script downloads through
@@ -65,10 +65,16 @@ def main(argv=None) -> int:
     ap.add_argument("--grep", default="")
     ap.add_argument("--pages", default="", help="e.g. 5-8; default: all matching pages")
     ap.add_argument("--context", type=int, default=2)
+    ap.add_argument("--dump", action="store_true", help="write the whole text next to the pdf")
     a = ap.parse_args(argv)
 
     pdf = fetch_pdf(a.arxiv)
     texts = page_texts(pdf)
+    if a.dump:
+        out = pdf.with_suffix(".txt")
+        out.write_text("\n".join(f"[[page {i+1}]]\n{t}" for i, t in enumerate(texts)),
+                       encoding="utf-8")
+        print(f"[dump] {out}")
     pat = re.compile(a.grep, re.I) if a.grep else None
     lo, hi = 1, len(texts)
     if a.pages:
