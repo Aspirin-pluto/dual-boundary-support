@@ -12,8 +12,12 @@ imputed. Our own row is marked `(ours)`.
 | GLASS | ECCV 2024 | all | WideResNet-50 | 99.9 | 99.3 | 98.8 | 98.8 |  |  | 100.0 | 98.9 |
 | SimpleNet | CVPR 2023 | all | WideResNet-50 | 99.5 | 98.1 | 97.1 | 98.2 |  |  | 98.8 | 98.0 |
 | EfficientAD | WACV 2024 | all | EfficientNet-B5+PDN | 99.1 |  | 98.1 |  |  |  |  |  |
-| PatchCore | CVPR 2022 | all | WideResNet-50 | 99.1 | 98.1 | 94.7 | 98.5 |  |  | 93.5 | 98.9 |
 | DeSTSeg | CVPR 2023 | all | ResNet-18 | 98.6 |  |  |  |  |  |  |  |
+| CFA | CVPR 2022 | all | WideResNet-50 |  |  |  |  | 94.20 | 96.83 |  |  |
+| FastFlow | CVPR 2022 | all | WideResNet-50 |  |  |  |  | 90.97 | 96.33 |  |  |
+| PatchCore | CVPR 2022 | all | WideResNet-50 |  |  |  |  | 92.68 | 97.35 |  |  |
+| RD | CVPR 2022 | all | WideResNet-50 |  |  |  |  | 94.30 | 97.67 |  |  |
+| RD++ | CVPR 2023 | all | WideResNet-50 |  |  |  |  | 95.63 | 97.43 |  |  |
 
 ## 多类单模型（一个模型覆盖全部类别）
 
@@ -67,21 +71,21 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 31 | 94% |
-| MVTec-AD | P-AUROC | 25 | 76% |
-| MVTec-AD | AUPRO | 19 | 58% |
-| VisA | I-AUROC | 22 | 67% |
-| VisA | P-AUROC | 18 | 55% |
-| VisA | AUPRO | 14 | 42% |
-| BTAD | I-AUROC | 11 | 33% |
-| BTAD | P-AUROC | 12 | 36% |
-| MPDD | I-AUROC | 14 | 42% |
-| MPDD | P-AUROC | 14 | 42% |
+| MVTec-AD | I-AUROC | 30 | 81% |
+| MVTec-AD | P-AUROC | 24 | 65% |
+| MVTec-AD | AUPRO | 18 | 49% |
+| VisA | I-AUROC | 21 | 57% |
+| VisA | P-AUROC | 17 | 46% |
+| VisA | AUPRO | 13 | 35% |
+| BTAD | I-AUROC | 16 | 43% |
+| BTAD | P-AUROC | 17 | 46% |
+| MPDD | I-AUROC | 13 | 35% |
+| MPDD | P-AUROC | 13 | 35% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 94.8 | 30 | 16 | 53% |
-| MVTec-AD | P-AUROC | 96.7 | 24 | 12 | 50% |
-| MVTec-AD | AUPRO | 92.7 | 18 | 9 | 50% |
+| MVTec-AD | I-AUROC | 94.8 | 29 | 16 | 55% |
+| MVTec-AD | P-AUROC | 96.7 | 23 | 12 | 52% |
+| MVTec-AD | AUPRO | 92.7 | 17 | 9 | 53% |
