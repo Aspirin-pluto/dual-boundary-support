@@ -108,7 +108,7 @@ def t3_ours(rows: list[dict]) -> tuple[str, str]:
     head = ["Variant", "Track", "MVTec I", "MVTec P", "VisA I", "VisA P", "BTAD I", "Note"]
     body = [[r["method"], r["track"] + "/" + r["shot"], f(r["mvtec_i_auroc"]),
              f(r["mvtec_p_auroc"]), f(r["visa_i_auroc"]), f(r["visa_p_auroc"]),
-             f(r["btad_i_auroc"]), r["note"][:34]] for r in sel]
+             f(r["btad_i_auroc"]), r["note"][:60]] for r in sel]
     return md_table(head, body), tex_table("Our rows.", "tab:ours", head, body)
 
 
