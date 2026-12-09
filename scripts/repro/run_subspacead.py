@@ -33,6 +33,9 @@ def main(argv=None) -> int:
     ap.add_argument("--res", type=int, default=672)
     ap.add_argument("--model", default="data/tools/dinov2-small", help="HF id or local weights dir")
     ap.add_argument("--cats", nargs="*", default=None)
+    ap.add_argument("--layers", default="-12,-13,-14,-15,-16,-17,-18",
+                    help="negative hidden-state indices; the default band is for ViT-L, "
+                         "a 12-block ViT needs a shallower band such as -2..-8")
     ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
 
@@ -44,19 +47,28 @@ def main(argv=None) -> int:
     outdir = ROOT / ".tmp" / "sa" / f"k{a.k}_{a.res}"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    cmd = [
-        sys.executable, "main.py",
+    args = [
         "--dataset_name", "mvtec_ad",
         "--dataset_path", str((ROOT / a.data).resolve()),
         "--k_shot", str(a.k),
         "--image_res", str(a.res),
         "--model_ckpt", str((ROOT / a.model).resolve()) if (ROOT / a.model).exists() else a.model,
         "--batch_size", "4",
+        f"--layers={a.layers}",
         "--outdir", str(outdir),
     ]
     if a.cats:
-        cmd += ["--categories", *a.cats]
-    print("[run]", " ".join(cmd))
+        args += ["--categories", *a.cats]
+    # numpy>=2.4 dropped np.trapz, which SubspaceAD uses for PRO; alias it first.
+    bootstrap = "\n".join([
+        "import sys, runpy, numpy as np",
+        "if not hasattr(np, 'trapz'):",
+        "    np.trapz = np.trapezoid",  # removed in numpy 2.4, used by SubspaceAD's PRO
+        "sys.argv = ['main.py'] + sys.argv[1:]",
+        "runpy.run_path('main.py', run_name='__main__')",
+    ])
+    cmd = [sys.executable, "-c", bootstrap, *args]
+    print("[run]", "main.py", " ".join(args))
     t0 = time.time()
     subprocess.run(cmd, cwd=SA, env=env, check=False)
 

@@ -22,6 +22,7 @@ imputed. Our own row is marked `(ours)`.
 | INP-Former | CVPR 2025 | mc | DINOv2 ViT-B/14 | 99.7 | 98.5 | 98.9 | 98.9 |  |  |  |  |
 | Dinomaly | CVPR 2025 | mc | DINOv2 ViT-B/14 | 99.6 | 98.4 | 98.7 | 98.7 | 95.4 | 97.9 | 97.3 | 99.1 |
 | MambaAD | NeurIPS 2024 | mc | ResNet-34 | 98.6 | 97.7 |  |  |  |  |  |  |
+| SubspaceAD | CVPR 2026 | 1 | DINOv2 ViT-S/14@448 | 94.5 | 96.8 |  |  |  |  |  |  |
 | HVQ-Trans | NeurIPS 2023 |  | HVQ |  |  |  |  | 90.9 | 96.7 | 86.5 | 96.9 |
 
 ## 少样本 few-shot
@@ -53,16 +54,16 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 22 | 92% |
-| MVTec-AD | P-AUROC | 19 | 79% |
-| MVTec-AD | AUPRO | 15 | 62% |
-| VisA | I-AUROC | 19 | 79% |
-| VisA | P-AUROC | 18 | 75% |
-| VisA | AUPRO | 14 | 58% |
-| BTAD | I-AUROC | 6 | 25% |
-| BTAD | P-AUROC | 7 | 29% |
-| MPDD | I-AUROC | 9 | 38% |
-| MPDD | P-AUROC | 9 | 38% |
+| MVTec-AD | I-AUROC | 23 | 92% |
+| MVTec-AD | P-AUROC | 20 | 80% |
+| MVTec-AD | AUPRO | 16 | 64% |
+| VisA | I-AUROC | 19 | 76% |
+| VisA | P-AUROC | 18 | 72% |
+| VisA | AUPRO | 14 | 56% |
+| BTAD | I-AUROC | 6 | 24% |
+| BTAD | P-AUROC | 7 | 28% |
+| MPDD | I-AUROC | 9 | 36% |
+| MPDD | P-AUROC | 9 | 36% |
 
 ## 与靶子的差距
 （表里还没有我们自己的行，先占位再说差距。）
