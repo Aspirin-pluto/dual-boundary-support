@@ -32,7 +32,6 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| UniVAD v2 | arXiv 2026 | 1 | frozen encoders | 98.1 | 96.4 | 93.8 | 98.2 |  |  |  |  |
 | SubspaceAD | CVPR 2026 | 4 | DINOv2 ViT-L/14 @672 | 98.0 | 97.9 | 94.7 | 98.4 |  |  |  |  |
 | SubspaceAD | CVPR 2026 | 1 | DINOv2 ViT-L/14 @672 | 97.1 | 97.5 | 93.2 | 98.2 |  |  |  |  |
 | AnomalyDINO | WACV 2025 | 1 | DINOv2 ViT-S/14 | 96.6 | 96.8 | 87.4 | 97.8 |  |  |  |  |
@@ -40,6 +39,7 @@ imputed. Our own row is marked `(ours)`.
 | IIPAD | arXiv 2024 | 1 | ViT-L/14 CLIP | 94.2 | 96.4 | 85.4 | 96.9 |  |  |  |  |
 | WinCLIP | CVPR 2023 | 1 | ViT-L/14 CLIP | 93.1 | 95.2 | 83.8 | 96.4 |  |  |  |  |
 | PatchCore | CVPR 2022 | 1 | WideResNet-50 | 83.4 | 92.0 | 79.9 | 95.4 |  |  |  |  |
+| UniVAD v2 | arXiv 2026 | 1 | frozen encoders |  |  |  |  |  |  |  |  |
 
 ## 单样本 1-shot
 
@@ -60,34 +60,34 @@ imputed. Our own row is marked `(ours)`.
 | FAPrompt | ICCV 2025 | 0 | CLIP ViT-L/14 | 91.1 |  | 82.8 |  | 90.7 | 95.8 | 76.6 | 95.5 |
 | AACLIP | CVPR 2025 | 0 | CLIP ViT-L/14 | 90.5 |  | 84.6 |  | 94.8 | 97.3 | 75.1 | 96.7 |
 | VisualAD | CVPR 2026 | 0 | DINOv2 ViT-L/14 | 90.1 |  |  |  |  | 88.2 |  |  |
-| AdaCLIP | ECCV 2024 | 0 | CLIP ViT-L/14@336 | 89.2 | 88.7 | 85.8 | 95.5 | 88.6 | 92.1 | 76.0 | 96.1 |
+| AdaCLIP | ECCV 2024 | 0 | CLIP ViT-L/14@336 | 89.6 |  | 83.9 |  | 88.6 |  | 76.8 |  |
 | AnomalyCLIP | ICLR 2024 | 0 | CLIP ViT-L/14@336 |  |  |  |  | 88.2 | 94.2 | 77.5 | 96.5 |
 
 ## 覆盖度（有多少行真的报告了这个指标）
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 26 | 63% |
-| MVTec-AD | P-AUROC | 20 | 49% |
-| MVTec-AD | AUPRO | 15 | 37% |
-| VisA | I-AUROC | 22 | 54% |
-| VisA | P-AUROC | 18 | 44% |
-| VisA | AUPRO | 14 | 34% |
+| MVTec-AD | I-AUROC | 25 | 61% |
+| MVTec-AD | P-AUROC | 18 | 44% |
+| MVTec-AD | AUPRO | 14 | 34% |
+| VisA | I-AUROC | 21 | 51% |
+| VisA | P-AUROC | 16 | 39% |
+| VisA | AUPRO | 13 | 32% |
 | BTAD | I-AUROC | 25 | 61% |
-| BTAD | P-AUROC | 26 | 63% |
+| BTAD | P-AUROC | 25 | 61% |
 | BTAD | AUPRO | 1 | 2% |
 | MPDD | I-AUROC | 21 | 51% |
-| MPDD | P-AUROC | 21 | 51% |
+| MPDD | P-AUROC | 20 | 49% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 97.0 | 25 | 15 | 60% |
-| MVTec-AD | P-AUROC | 96.9 | 19 | 12 | 63% |
-| MVTec-AD | AUPRO | 93.2 | 14 | 8 | 57% |
-| VisA | I-AUROC | 85.8 | 21 | 7 | 33% |
-| VisA | P-AUROC | 97.9 | 17 | 10 | 59% |
-| VisA | AUPRO | 91.8 | 13 | 6 | 46% |
+| MVTec-AD | I-AUROC | 97.0 | 24 | 15 | 62% |
+| MVTec-AD | P-AUROC | 96.9 | 17 | 10 | 59% |
+| MVTec-AD | AUPRO | 93.2 | 13 | 8 | 62% |
+| VisA | I-AUROC | 85.8 | 20 | 8 | 40% |
+| VisA | P-AUROC | 97.9 | 15 | 9 | 60% |
+| VisA | AUPRO | 91.8 | 12 | 6 | 50% |
 | BTAD | I-AUROC | 94.2 | 24 | 15 | 62% |
-| BTAD | P-AUROC | 97.5 | 25 | 19 | 76% |
+| BTAD | P-AUROC | 97.5 | 24 | 18 | 75% |
