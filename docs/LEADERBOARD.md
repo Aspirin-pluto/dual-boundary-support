@@ -45,7 +45,7 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ours (SubspaceAD + paired supports, l8 aug7) |   | 1 | DINOv2 ViT-B/14 | 97.04 | 97.58 |  |  |  |  |  |  |
+| ours (SubspaceAD + paired supports, l8 aug7) |   | 1 | DINOv2-S/14 @448 | 97.04 | 97.58 | 87.46 | 97.57 |  |  |  |  |
 | ours (SubspaceAD baseline, l8 aug7) |   | 1 | DINOv2-S/14 @448 | 97.03 | 96.94 | 87.42 | 97.57 |  |  |  |  |
 | ours (memory readout, ViT-S) |   | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
 
@@ -68,24 +68,24 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 26 | 62% |
-| MVTec-AD | P-AUROC | 19 | 45% |
-| MVTec-AD | AUPRO | 15 | 36% |
-| VisA | I-AUROC | 21 | 50% |
-| VisA | P-AUROC | 16 | 38% |
-| VisA | AUPRO | 13 | 31% |
-| BTAD | I-AUROC | 24 | 57% |
-| BTAD | P-AUROC | 24 | 57% |
-| MPDD | I-AUROC | 21 | 50% |
-| MPDD | P-AUROC | 20 | 48% |
+| MVTec-AD | I-AUROC | 27 | 63% |
+| MVTec-AD | P-AUROC | 19 | 44% |
+| MVTec-AD | AUPRO | 15 | 35% |
+| VisA | I-AUROC | 23 | 53% |
+| VisA | P-AUROC | 17 | 40% |
+| VisA | AUPRO | 14 | 33% |
+| BTAD | I-AUROC | 24 | 56% |
+| BTAD | P-AUROC | 24 | 56% |
+| MPDD | I-AUROC | 22 | 51% |
+| MPDD | P-AUROC | 20 | 47% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 97.0 | 25 | 15 | 60% |
+| MVTec-AD | I-AUROC | 97.0 | 26 | 15 | 58% |
 | MVTec-AD | P-AUROC | 96.9 | 18 | 10 | 56% |
 | MVTec-AD | AUPRO | 93.2 | 14 | 9 | 64% |
-| VisA | I-AUROC | 87.4 | 20 | 11 | 55% |
-| VisA | P-AUROC | 97.6 | 15 | 8 | 53% |
-| VisA | AUPRO | 89.9 | 12 | 5 | 42% |
+| VisA | I-AUROC | 87.4 | 22 | 11 | 50% |
+| VisA | P-AUROC | 97.6 | 16 | 8 | 50% |
+| VisA | AUPRO | 89.9 | 13 | 6 | 46% |
