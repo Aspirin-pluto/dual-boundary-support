@@ -77,3 +77,11 @@
 - 复跑命令：`python scripts/repro/run_subspacead.py --data data/VisA_pytorch/1cls --dataset visa --k 1 --res 448 --layers "-1..-8" --aug-count 7 --aug-list hflip vflip rotate color_jitter affine --tag _visafull`
 - 依赖补丁：`third_party/pylibs`（pandas 2.2.3 + pytz/dateutil/six/tzdata，手动解包，pip 在沙箱内无法解包），记录在 `docs/BASELINE_OFFICIAL.md`。
 - 判定：若完整测试集上回到 93 附近 → VisA 行的 7.4 分归因"转换截断"，CSV 的 `reproduced_partial` 可解除；若仍差 >2 分 → 需查 resize/裁剪协议与 `aug_list` 默认值。
+
+### 更正（2026-12-10 01:20，重要）
+
+上一条的"测试集截断"假设**实测不成立**：`data/visa_jpg` 的测试图为 **2162** 张，官方 `prepare_visa.py` 产出的 `data/VisA_pytorch/1cls` 测试图也是 **2162** 张——两边一致，我们的转换没有丢图。
+
+真正的差异是**骨干**：官方 `config.py` 的默认 `--model_ckpt` 是 `facebook/dinov2-with-registers-large`（ViT-L，300M 参数），`--image_res` 默认 **256**；我们此前用 ViT-S/base @448。README 的 93.4/98.2 是 ViT-L-reg 的数字，所以 85.78 与它**不同骨干，不可直接相减**。
+
+处置：① 本仓库同骨干对照（ViT-S/base @448）保留为 `repro` 行，列名必须带骨干；② 另跑官方默认骨干（ViT-L-reg，res 256）得到真正可比的官方复现行；③ leaderboard 中 SubspaceAD 一行的 `backbone` 列改为 `DINOv2-L-reg/14 @256`，`numbers_official=true` 只适用于该配置。
