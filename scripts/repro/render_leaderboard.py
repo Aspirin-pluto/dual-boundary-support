@@ -79,6 +79,20 @@ def render(rows: list[dict]) -> str:
     return "\n".join(out) + "\n"
 
 
+def coverage(rows: list[dict]) -> str:
+    """How many rows report each dataset/metric - exposes the holes in the table."""
+    lines = ["## 覆盖度（有多少行真的报告了这个指标）\n"]
+    lines.append("| dataset | metric | 报告行数 | 占比 |")
+    lines.append("|---|---|---|---|")
+    for dk, dn in DATASETS:
+        for mk, mn in METRICS:
+            n = sum(1 for r in rows if _f(r.get(f"{dk}_{mk}")) is not None)
+            if n == 0:
+                continue
+            lines.append(f"| {dn} | {mn} | {n} | {100.0*n/len(rows):.0f}% |")
+    return "\n".join(lines) + "\n"
+
+
 def gap_report(rows: list[dict], ours: dict | None = None) -> str:
     """How many published methods would we beat on each metric/dataset."""
     lines = ["## 与靶子的差距\n"]
@@ -108,7 +122,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     rows = load(Path(a.csv))
-    text = render(rows) + "\n" + gap_report(rows)
+    text = render(rows) + "\n" + coverage(rows) + "\n" + gap_report(rows)
     Path(a.md).write_text(text, encoding="utf-8")
     print(f"rows={len(rows)} -> {a.md}")
     return 0

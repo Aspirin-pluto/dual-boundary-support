@@ -9,11 +9,11 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| SimpleNet | CVPR 2023 | all | WideResNet-50 | 99.6 | 98.1 | 97.1 | 98.2 |  |  |  |  |
+| GLASS | ECCV 2024 | all | WideResNet-50 | 99.9 | 99.3 | 98.8 | 98.8 |  |  | 100.0 | 98.9 |
+| SimpleNet | CVPR 2023 | all | WideResNet-50 | 99.5 | 98.1 | 97.1 | 98.2 |  |  | 98.8 | 98.0 |
 | EfficientAD | WACV 2024 | all | EfficientNet-B5+PDN | 99.1 |  | 98.1 |  |  |  |  |  |
-| PatchCore | CVPR 2022 | all | WideResNet-50 | 99.1 | 98.1 | 94.7 | 98.5 |  |  |  |  |
+| PatchCore | CVPR 2022 | all | WideResNet-50 | 99.1 | 98.1 | 94.7 | 98.5 |  |  | 93.5 | 98.9 |
 | DeSTSeg | CVPR 2023 | all | ResNet-18 | 98.6 |  |  |  |  |  |  |  |
-| GLASS | ECCV 2024 | all | WideResNet-50 |  |  |  |  |  |  |  |  |
 
 ## 多类单模型（一个模型覆盖全部类别）
 
@@ -47,6 +47,21 @@ imputed. Our own row is marked `(ours)`.
 | VisualAD | CVPR 2026 | 0 | DINOv2 ViT-L/14 | 90.1 |  |  |  |  | 88.2 |  |  |
 | AdaCLIP | ECCV 2024 | 0 | CLIP ViT-L/14@336 | 89.2 | 88.7 | 85.8 | 95.5 | 88.6 | 92.1 | 76.0 | 96.1 |
 | AnomalyCLIP | ICLR 2024 | 0 | CLIP ViT-L/14@336 |  |  |  |  |  |  |  |  |
+
+## 覆盖度（有多少行真的报告了这个指标）
+
+| dataset | metric | 报告行数 | 占比 |
+|---|---|---|---|
+| MVTec-AD | I-AUROC | 22 | 96% |
+| MVTec-AD | P-AUROC | 19 | 83% |
+| MVTec-AD | AUPRO | 15 | 65% |
+| VisA | I-AUROC | 19 | 83% |
+| VisA | P-AUROC | 18 | 78% |
+| VisA | AUPRO | 14 | 61% |
+| BTAD | I-AUROC | 4 | 17% |
+| BTAD | P-AUROC | 5 | 22% |
+| MPDD | I-AUROC | 7 | 30% |
+| MPDD | P-AUROC | 7 | 30% |
 
 ## 与靶子的差距
 （表里还没有我们自己的行，先占位再说差距。）
