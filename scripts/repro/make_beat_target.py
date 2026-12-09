@@ -46,6 +46,8 @@ def main() -> int:
         for r in rows:
             if r["method"].lower().startswith("ours"):
                 continue
+            if (r.get("shot") or "").strip() != "1":
+                continue          # same-track comparison: full-shot rows are not our target
             raw = (r.get(col) or "").strip()
             if raw:
                 vals.append(float(raw))

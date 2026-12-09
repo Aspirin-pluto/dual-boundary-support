@@ -29,6 +29,8 @@ SA = ROOT / "third_party" / "SubspaceAD"
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/mvtec_ad")
+    ap.add_argument("--dataset", default=None,
+                    help="official --dataset_name; inferred from --data when omitted")
     ap.add_argument("--k", type=int, default=1)
     ap.add_argument("--res", type=int, default=672)
     ap.add_argument("--model", default="data/tools/dinov2-small", help="HF id or local weights dir")
@@ -58,7 +60,7 @@ def main(argv=None) -> int:
     outdir.mkdir(parents=True, exist_ok=True)
 
     args = [
-        "--dataset_name", "mvtec_ad",
+        "--dataset_name", a.dataset or ("visa" if "visa" in a.data.lower() else "mvtec_ad"),
         "--dataset_path", str((ROOT / a.data).resolve()),
         "--k_shot", str(a.k),
         "--image_res", str(a.res),

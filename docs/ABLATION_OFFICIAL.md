@@ -57,3 +57,24 @@ jitter 相对 none：image 5 / 6（p = 1.00）、**pixel 2 好 / 13 坏（p = 0.
 
 因此当前最强措辞仍是：**在冻结强基座上，配对支持不损害基座（图级 ±0.1、定位略降），但也不带来增益。**
 `docs/tables/t4_supports.md` 由 `runs/supp_aug/summary.json` 自动生成。
+
+## 跨数据集复核：VisA（12 类、1-shot、DINOv2-base、MVtec 式转换根 data/visa_jpg）
+
+官方 VisADataset 只认 `train/good/*.JPG` 且掩码按 `<stem>.png` 查找，我们的转换根是 `.png` + `<stem>_mask.png`，
+直接跑会得到空索引与 NaN 像素指标。scripts/repro/prepare_visa_jpg.py 用硬链接改名（不重编码）解决，
+这一步本身是 A2 的可复现性细节，写在 docs/BASELINE_OFFICIAL.md。
+
+| 配置 | image | pixel | AU-PRO | Δimage vs l8+aug7 |
+|---|---|---|---|---|
+| l8 + aug7（参照） | 85.78 | 97.93 | 91.80 | — |
+| l4 + aug7 | 84.86 | 97.86 | 91.24 | -0.92 |
+| l8 + aug0 | 83.86 | 97.96 | 91.03 | -1.92 |
+
+逐类符号检验（12 类，精确双侧）：
+- **层带 l8→l4**：image 0 好 / 12 坏（p = 0.0005）、pixel 0 / 10（p = 0.0020）、AU-PRO 0 / 11（p = 0.0010）。
+- **增强 aug7→aug0**：image 3 好 / 9 坏（p = 0.146）、pixel 7 / 5（p = 0.774）、AU-PRO 3 / 9（p = 0.146）。
+
+**结论与 MVTec 相反**：在 VisA 上，层带是显著变量（12/12 类一致下降），增强不显著；
+在 MVTec 上则是增强主导（-2.32）、层带次要（-0.16）。两句话合起来才是可写的方法学发现：
+**"哪个旋钮重要取决于数据集的对象结构"**，不能把 MVTec 上调出的配置当普适最优。
+直接后果：ours 的 VisA 行用的也是 l4，按本表应能再拿约 +0.9 分——这是下一轮要验证的第一件事。
