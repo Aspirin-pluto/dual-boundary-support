@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -111,6 +112,28 @@ def t3_ours(rows: list[dict]) -> tuple[str, str]:
     return md_table(head, body), tex_table("Our rows.", "tab:ours", head, body)
 
 
+def t4_supports() -> tuple[str, str]:
+    """Ours vs official at the *same* config (layers -1..-4, base, aug 7)."""
+    src = ROOT / "runs" / "supp_aug" / "summary.json"
+    if not src.exists():
+        return "missing runs/supp_aug/summary.json\n", "% no data\n"
+    d = json.loads(src.read_text(encoding="utf-8"))
+    paired = d.get("paired", {})
+    rows = []
+    for arm in ("none", "shrink", "jitter"):
+        a = d["arms"][arm]
+        p = paired.get(arm, {})
+        rows.append([arm, f"{a['Image AUROC']:.2f}", f"{a['Pixel AUROC']:.2f}",
+                     f"{a['AU-PRO']:.2f}",
+                     f"{p.get('d_image', 0):+.2f}" if p else "--",
+                     f"{p['wins_image']}/{p['n']}" if p else "--"])
+    head = ["Arm", "Image AUROC", "Pixel AUROC", "AU-PRO", "dImage vs none", "Classes better"]
+    return md_table(head, rows), tex_table(
+        "Support-point intervention on the official SubspaceAD pipeline "
+        "(MVTec, 15 classes, k=1, DINOv2-base, layers -1..-4, aug 7).",
+        "tab:supports", head, rows)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", default="docs/tables")
@@ -123,6 +146,7 @@ def main() -> int:
         "t1_oneshot": t1_oneshot(rows),
         "t2_ablation": t2_ablation(),
         "t3_ours": t3_ours(rows),
+        "t4_supports": t4_supports(),
     }.items():
         (out / f"{stem}.md").write_text(md + "\n", encoding="utf-8")
         (out / f"{stem}.tex").write_text(tex, encoding="utf-8")
@@ -132,3 +156,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
