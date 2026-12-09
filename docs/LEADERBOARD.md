@@ -46,7 +46,7 @@ imputed. Our own row is marked `(ours)`.
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ours (SubspaceAD + paired supports, l8 aug7) |   | 1 | DINOv2-S/14 @448 | 97.04 | 97.58 | 87.46 | 97.57 |  |  |  |  |
-| ours (SubspaceAD baseline, l8 aug7) |   | 1 | DINOv2-S/14 @448 | 97.03 | 96.94 | 88.50 | 98.03 | 92.38 | 96.45 |  |  |
+| ours (SubspaceAD baseline, l8; aug7 MVTec / aug0 VisA) |   | 1 | DINOv2-S/14 @448 | 97.03 | 96.94 | 88.50 | 98.03 | 92.38 | 96.45 |  |  |
 | ours (memory readout, ViT-S) |   | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
 
 ## 零样本 zero-shot
