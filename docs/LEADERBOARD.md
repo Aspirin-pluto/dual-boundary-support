@@ -45,7 +45,7 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| SubspaceAD (ours-repro) | ours 2026 | 1 | DINOv2-base @448 (+7 aug) | 97.03 | 96.94 | 85.78 | 97.93 | 94.21 | 97.51 |  |  |
+| SubspaceAD (ours-repro) | ours 2026 | 1 | DINOv2-base @448 (+7 aug) | 97.03 | 96.94 | 86.16 | 97.17 | 94.21 | 97.51 |  |  |
 | ours (memory readout) | ours 2026 | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
 
 ## 零样本 zero-shot
@@ -86,8 +86,8 @@ imputed. Our own row is marked `(ours)`.
 | MVTec-AD | I-AUROC | 97.0 | 24 | 15 | 62% |
 | MVTec-AD | P-AUROC | 96.9 | 17 | 10 | 59% |
 | MVTec-AD | AUPRO | 93.2 | 13 | 8 | 62% |
-| VisA | I-AUROC | 85.8 | 20 | 8 | 40% |
-| VisA | P-AUROC | 97.9 | 15 | 9 | 60% |
-| VisA | AUPRO | 91.8 | 12 | 6 | 50% |
+| VisA | I-AUROC | 86.2 | 20 | 8 | 40% |
+| VisA | P-AUROC | 97.2 | 15 | 8 | 53% |
+| VisA | AUPRO | 90.3 | 12 | 5 | 42% |
 | BTAD | I-AUROC | 94.2 | 24 | 15 | 62% |
 | BTAD | P-AUROC | 97.5 | 24 | 18 | 75% |
