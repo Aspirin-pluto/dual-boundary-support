@@ -103,7 +103,7 @@ def synthesize(zn: np.ndarray, za: np.ndarray, pairs: np.ndarray, mode: str,
     None reproduces the historical (1 - delta) / 2 = 0.45 step, so old runs
     stay comparable.
     """
-    if mode not in {"direct", "paired", "line", "shuffle", "shrink"}:
+    if mode not in {"direct", "paired", "line", "shuffle", "shrink", "jitter"}:
         raise ValueError(f"unknown mode {mode}")
     step = (1.0 - delta) / 2.0 if alpha is None else float(alpha)
 
@@ -130,6 +130,19 @@ def synthesize(zn: np.ndarray, za: np.ndarray, pairs: np.ndarray, mode: str,
             # inside each side of the pair's own margin
             out.append(n + (a - n) * (1.0 - delta) / 2.0); lab.append(0)
             out.append(n + (a - n) * (1.0 + delta) / 2.0); lab.append(1)
+        return np.asarray(out), np.asarray(lab)
+
+    # jitter: isotropic noise of matched energy, labels untouched -- the control
+    # that separates "prototype contraction" from "any smoothing of the anchors".
+    if mode == "jitter":
+        rng = np.random.default_rng(seed)
+        scale = float(alpha) if alpha is not None else step
+        mean_n = zn.mean(0)
+        travel = float(np.mean([np.linalg.norm(x - mean_n) for x in zn])) if len(zn) else 0.0
+        sigma = scale * travel / np.sqrt(zn.shape[1])
+        for i, j in pairs:
+            out.append(za[i] + rng.normal(0.0, sigma, za.shape[1])); lab.append(1)
+            out.append(zn[j] + rng.normal(0.0, sigma, zn.shape[1])); lab.append(0)
         return np.asarray(out), np.asarray(lab)
 
     # line: each anchor moves toward the opposite-class mean, no pairing

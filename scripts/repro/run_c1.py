@@ -66,6 +66,7 @@ ARM_MODE = {
     "v7shrink": ("shrink", 0.45),
     "v5line015": ("line", 0.15),
     "v5line075": ("line", 0.75),
+    "v7jitter": ("jitter", 1.0),
 }
 
 
