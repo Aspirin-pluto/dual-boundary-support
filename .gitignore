@@ -23,3 +23,5 @@ Thumbs.db
 
 # --- scratch ---
 /.tmp/
+# stray pip temp dirs (created when an install is killed mid-flight)
+pip-*/
