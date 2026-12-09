@@ -54,3 +54,22 @@ python scripts/repro/summarize_supp_aug.py     # -> runs/supp_aug/summary.json
 - 层聚合 `-1..-4` 与 SubspaceAD 论文的默认不同，故本表列在 `docs/ONE_SHOT.md` §7 的"our re-run"语境下，
   不能当作官方数字引用。
 - 未测 4-shot 与 672 分辨率。
+
+
+## VisA aug 0 复核（2026-12-10 03:05）
+
+VisA 的配置在验证协议里改成了 aug 0（见 `docs/VALIDATION_PROTOCOL.md`），所以支持点必须在 aug 0 下再验一次。
+同一官方管线、同一骨干（dinov2-base, res 448, layers -1..-8）、VisA 全 12 类、seed 42：
+
+| arm | image AUROC | pixel AUROC | AU-PRO | 配对差（image） | 变好/变差 | 符号检验 p |
+|---|---|---|---|---|---|---|
+| none（官方原样） | 88.50 | 98.03 | 91.02 | — | — | — |
+| shrink（朝原型收缩） | **88.56** | 98.03 | 91.02 | **+0.06** | 5/12 | 0.77 |
+| jitter（等能量噪声） | 87.52 | 97.57 | 90.10 | **−0.98** | 1/11 | **0.012** |
+
+结论与 aug 7 那次一致：**收缩式支持点没有效果（+0.06，p=0.77），等能量噪声显著有害（−0.98，p=0.012）**。
+两个增强设置 × 两个数据集，四次检验全部同向——支持点在强基座上既无害也无益，噪声则稳定地伤性能。
+原始 CSV：`runs/baselines/subspacead_1shot_res448visaA0_supp_{shrink,jitter}_*.csv`；汇总：`runs/supp_visa_a0/summary.json`。
+
+补充协议说明：aug 0 下的 none 行（88.50）与 aug 7 下的 ours 行（87.42）不可直接对比，
+前者是"增强关掉"的基座，后者是官方默认；本表只用于回答"支持点是否改变基座"，不用于宣称方法增益。
