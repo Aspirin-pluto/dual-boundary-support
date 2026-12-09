@@ -43,40 +43,49 @@ class _PatchOnly(torch.nn.Module):
         return f[:, -(h * w):, :]
 
 
-def _load_reg_base(path: Path, resolution: int):
-    """timm DINOv2-base with registers, from a local safetensors file.
+def _load_local_weights(name: str, path: Path, resolution: int):
+    """Any timm DINOv2 checkpoint from a local safetensors file.
 
-    The HF cache is not writable inside this sandbox, so the weights are fetched
-    once with scripts/repro/fetch_range.py and the 37x37 position table is
-    interpolated to the working resolution here.
+    The HF cache is not writable inside this sandbox, so weights are fetched once
+    with scripts/repro/fetch_range.py and the position table is interpolated from
+    the checkpoint's native grid to the working resolution here.
     """
     import timm
     from safetensors.torch import load_file
 
-    net = timm.create_model("vit_base_patch14_reg4_dinov2.lvd142m", pretrained=False,
-                            num_classes=0, img_size=resolution, dynamic_img_size=True)
+    net = timm.create_model(name, pretrained=False, num_classes=0,
+                            img_size=resolution, dynamic_img_size=True)
     sd = load_file(str(path))
     pe = sd["pos_embed"]
     side = int(round(pe.shape[1] ** 0.5))
     c = pe.shape[-1]
     tgt = resolution // PATCH
-    x = pe.reshape(1, side, side, c).permute(0, 3, 1, 2)
-    x = torch.nn.functional.interpolate(x, size=(tgt, tgt), mode="bicubic", align_corners=False)
-    sd["pos_embed"] = x.permute(0, 2, 3, 1).reshape(1, tgt * tgt, c)
+    if side != tgt:
+        x = pe.reshape(1, side, side, c).permute(0, 3, 1, 2)
+        x = torch.nn.functional.interpolate(x, size=(tgt, tgt), mode="bicubic", align_corners=False)
+        sd["pos_embed"] = x.permute(0, 2, 3, 1).reshape(1, tgt * tgt, c)
     missing, unexpected = net.load_state_dict(sd, strict=False)
     if missing or unexpected:
         raise RuntimeError(f"weight mismatch: missing={len(missing)} unexpected={len(unexpected)}")
     return net
 
 
+_LOCAL: tuple[tuple[str, str], ...] = (
+    ("reg4_dinov2", "regbase.safetensors"),
+    ("vit_giant_patch14_dinov2", "giant_ms.safetensors"),
+)
+
+
 def load_model(name: str, resolution: int):
     import timm
 
-    local = Path(__file__).resolve().parents[1] / "data" / "tools" / "regbase.safetensors"
-    if "reg4_dinov2" in name and local.exists():
-        model = _PatchOnly(_load_reg_base(local, resolution))
-        model.eval().cuda()
-        return model
+    tools = Path(__file__).resolve().parents[1] / "data" / "tools"
+    for marker, fname in _LOCAL:
+        local = tools / fname
+        if marker in name and local.exists():
+            model = _PatchOnly(_load_local_weights(name, local, resolution))
+            model.eval().cuda()
+            return model
     model = timm.create_model(name, pretrained=True, num_classes=0,
                               img_size=resolution, dynamic_img_size=True)
     model.eval().cuda()
