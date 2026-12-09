@@ -20,3 +20,6 @@ Thumbs.db
 
 # NOTE: /runs/ is root-only on purpose - docs/runs/ holds the frozen evidence
 #       snapshot that docs/TABLES.md is generated from, and must stay tracked.
+
+# --- scratch ---
+/.tmp/

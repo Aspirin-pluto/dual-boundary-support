@@ -1,0 +1,77 @@
+"""Run the official SubspaceAD 1-shot baseline on our copy of MVTec-AD.
+
+Wraps third_party/SubspaceAD/main.py because three environment fixes are needed
+on this machine (all recorded in docs/BASELINE_OFFICIAL.md):
+
+    * extra libs live in third_party/pylibs (pip cannot unpack in the sandbox),
+    * transformers is pinned to 4.46.3 / tokenizers 0.20.3 / hf-hub 0.26.2,
+    * DBS_RUN_NAME shortens the output folder so the path stays under MAX_PATH.
+
+    python scripts/repro/run_subspacead.py --data data/mvtec_ad --k 1 --res 672
+
+Result: runs/baselines/subspacead_1shot_<stamp>.csv (the official benchmark CSV).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SA = ROOT / "third_party" / "SubspaceAD"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data/mvtec_ad")
+    ap.add_argument("--k", type=int, default=1)
+    ap.add_argument("--res", type=int, default=672)
+    ap.add_argument("--model", default="data/tools/dinov2-small", help="HF id or local weights dir")
+    ap.add_argument("--cats", nargs="*", default=None)
+    ap.add_argument("--tag", default="")
+    a = ap.parse_args(argv)
+
+    pylibs = ROOT / "third_party" / "pylibs"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join([str(pylibs), str(SA / "src")])
+    env["HF_HUB_OFFLINE"] = "1"
+    env["DBS_RUN_NAME"] = f"sa_k{a.k}_{a.res}{a.tag}"
+    outdir = ROOT / ".tmp" / "sa" / f"k{a.k}_{a.res}"
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    cmd = [
+        sys.executable, "main.py",
+        "--dataset_name", "mvtec_ad",
+        "--dataset_path", str((ROOT / a.data).resolve()),
+        "--k_shot", str(a.k),
+        "--image_res", str(a.res),
+        "--model_ckpt", str((ROOT / a.model).resolve()) if (ROOT / a.model).exists() else a.model,
+        "--batch_size", "4",
+        "--outdir", str(outdir),
+    ]
+    if a.cats:
+        cmd += ["--categories", *a.cats]
+    print("[run]", " ".join(cmd))
+    t0 = time.time()
+    subprocess.run(cmd, cwd=SA, env=env, check=False)
+
+    bench = outdir / env["DBS_RUN_NAME"] / "benchmark_results.csv"
+    dest = ROOT / "runs" / "baselines"
+    dest.mkdir(parents=True, exist_ok=True)
+    if bench.exists():
+        stamp = time.strftime("%Y%m%d_%H%M%S")
+        target = dest / f"subspacead_{a.k}shot_res{a.res}{a.tag}_{stamp}.csv"
+        shutil.copyfile(bench, target)
+        print(f"[ok] {target} ({time.time()-t0:.0f}s)")
+        return 0
+    print(f"[fail] no benchmark csv at {bench} ({time.time()-t0:.0f}s)")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

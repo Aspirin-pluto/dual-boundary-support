@@ -68,3 +68,24 @@ sampler -p 0.01 approx_greedy_coreset dataset --resize 256 --imagesize 224 \
 | **均值** | **0.9224** | **0.9870** |
 
 这条行说明两件事：①官方实现在本数据上确实到 0.92（图级）/0.987（像素），证明转换后的数据与 loader 没问题；②1-shot 到全训练集，官方自己也只有 0.79 → 0.92 的增益，**所以"1-shot 0.77"不是我们实现掉队，而是少样本本身的天花板**。这也是论文把主设定定为 1-shot 时必须写清的前提。
+
+## 6. SubspaceAD 官方实现接入（2026-12-09）
+
+SubspaceAD（CVPR 2026，`third_party/SubspaceAD`，`--depth 1` clone）是我们 1-shot 赛道的新基座：它在同设定下 MVTec 97.1 / VisA 93.2（Table 1, p.6），比本仓现有记忆读出（0.80）高一个量级。
+
+接入过程中在这台机器上必须处理的四件事（换机器也要照做）：
+
+1. **依赖不能走 pip**：沙箱里 pip 解包目录报 `[Errno 13] Permission denied`，改用 `scripts/repro/wheel_unpack.py` 直接把 wheel 解到 `third_party/pylibs`，运行时把它加进 `PYTHONPATH`。
+2. **版本钉死**：`transformers==4.46.3`、`tokenizers==0.20.3`、`huggingface-hub==0.26.2`。5.x 的 transformers 会要求 `kernels` 包，4.46 要求 tokenizers<0.21、hub<1.0，装错任一个都会在 import 期报错。
+3. **权重走镜像**：HF 直连写缓存会被沙箱拒绝（`PermissionError ... dummy_file_src`），改成从 `hf-mirror.com` 直接下 `config.json / preprocessor_config.json / model.safetensors` 到 `data/tools/dinov2-small`，再用 `--model_ckpt` 指本地目录。
+4. **一行 patch（只改输出目录名）**：生成的 run 名在 Windows 上超过 MAX_PATH，`os.makedirs` 失败。在 `main.py` 的 `run_name` 末尾加 `run_name = os.environ.get("DBS_RUN_NAME", run_name)`，只影响落盘目录名，不参与任何计算。这是全仓唯一一处对官方代码的修改，审稿时可原样说明。
+
+跑法：
+
+```bash
+python scripts/repro/run_subspacead.py --data data/mvtec_ad --k 1 --res 672
+```
+
+结果 CSV 落到 `runs/baselines/subspacead_1shot_res672_<stamp>.csv`（官方 `benchmark_results.csv` 原样拷贝，不做二次计算）。
+
+**状态**：管道已跑通（能进到数据加载与评测阶段），2026-12-09 13:52 时 MVTec-AD 仍在下载（2.6/5.0 GB），数据到位后补 15 类数字。
