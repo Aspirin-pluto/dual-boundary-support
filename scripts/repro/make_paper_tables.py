@@ -82,10 +82,10 @@ def t1_oneshot(rows: list[dict]) -> tuple[str, str]:
 
 
 def t2_ablation() -> tuple[str, str]:
-    runs = [("layers -1..-8, aug 7 (ref)", find_csv("*_l8ref_*.csv")),
-            ("layers -1..-4, aug 7", find_csv("*_layers4_*.csv")),
-            ("layers -1..-12, aug 7", find_csv("*_layers12_*.csv")),
-            ("layers -1..-8, aug 0", find_csv("*_aug0_*.csv"))]
+    runs = [("layers -1..-8, aug 7 (ref)", find_csv("*_b_l8_*.csv")),
+            ("layers -1..-4, aug 7", find_csv("*_b_l4_*.csv")),
+            ("layers -1..-12, aug 7", find_csv("*_b_l12_*.csv")),
+            ("layers -1..-8, aug 0", find_csv("*_b_aug0_*.csv"))]
     base = read_avg(runs[0][1]) if runs[0][1] else None
     rows = []
     for name, path in runs:
