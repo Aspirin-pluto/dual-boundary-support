@@ -51,6 +51,7 @@ imputed. Our own row is marked `(ours)`.
 | ours (supports on official base) | ours 2026 | 1 | DINOv2 ViT-S/14 | 94.40 | 96.82 |  |  |  |  |  |  |
 | ours: 1-shot memory + reference augmentation | ours 2026 | 1 | DINOv2 ViT-S/14 @448 | 93.82 | 95.31 |  |  |  |  |  |  |
 | ours (memory readout) | ours 2026 | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
+| SubspaceAD + official aug x7, VisA (ours-repro) | ours-repro 2026 | 1 | DINOv2 ViT-S/14 @448, layers -2..-8 |  |  | 86.16 | 97.17 |  |  |  |  |
 
 ## 零样本 zero-shot
 
@@ -71,16 +72,16 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 30 | 81% |
-| MVTec-AD | P-AUROC | 24 | 65% |
-| MVTec-AD | AUPRO | 18 | 49% |
-| VisA | I-AUROC | 21 | 57% |
-| VisA | P-AUROC | 17 | 46% |
-| VisA | AUPRO | 13 | 35% |
-| BTAD | I-AUROC | 16 | 43% |
-| BTAD | P-AUROC | 17 | 46% |
-| MPDD | I-AUROC | 13 | 35% |
-| MPDD | P-AUROC | 13 | 35% |
+| MVTec-AD | I-AUROC | 30 | 79% |
+| MVTec-AD | P-AUROC | 24 | 63% |
+| MVTec-AD | AUPRO | 18 | 47% |
+| VisA | I-AUROC | 22 | 58% |
+| VisA | P-AUROC | 18 | 47% |
+| VisA | AUPRO | 14 | 37% |
+| BTAD | I-AUROC | 16 | 42% |
+| BTAD | P-AUROC | 17 | 45% |
+| MPDD | I-AUROC | 13 | 34% |
+| MPDD | P-AUROC | 13 | 34% |
 
 ## 与靶子的差距
 

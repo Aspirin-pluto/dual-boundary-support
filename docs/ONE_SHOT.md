@@ -125,3 +125,25 @@ Three readings, in order of importance:
    result stands as the mechanism finding.
 3. Remaining leaderboard gap: BTAD rows (23 % coverage). Top-venue papers rarely report BTAD, so
    rows are added only from primary papers, never from blogs or lower-tier venues.
+
+## 9. VisA: the same recipe is 7 points short at image level
+
+12 classes, ViT-S/14 @448, official augmentation x7, 1-shot:
+
+| metric | ours-repro | published SubspaceAD (ViT-L @672, 1-shot) | published 4-shot |
+|---|---|---|---|
+| image AUROC | 86.16 | 93.2 | 94.7 |
+| pixel AUROC | 97.17 | 98.2 | 98.4 |
+| AUPRO | 90.30 | 88.5 | 91.6 |
+
+Pixel-level is within 1.0 of the published number; **image-level is 7 points behind**, which is the
+opposite pattern to MVTec (where we were 1 point behind). The damage is concentrated in the PCB
+classes and macaroni2: pcb3 0.708, pcb2 0.768, macaroni2 0.649, pcb1 0.818.
+
+Resolution probe on exactly those four classes: 448 → 672 moves pcb1 0.818→0.892, pcb2 0.768→0.806,
+macaroni2 0.649→0.663, pcb3 0.708→0.691 (mean 0.736→0.763). So resolution helps a little but does
+not close 7 points; the rest is likely the ViT-L vs ViT-S gap that MVTec does not expose.
+
+Consequence for the target sheet: on VisA the reproduction sits at the 50th percentile (8/16
+few/zero rows), and reaching the 70th percentile there needs either a bigger encoder or a
+VisA-specific fix. It is not reachable by tuning the augmentation budget alone.
