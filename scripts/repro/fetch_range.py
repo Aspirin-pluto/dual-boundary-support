@@ -43,6 +43,10 @@ def main(argv=None) -> int:
     ap.add_argument("--dest", required=True)
     ap.add_argument("--chunk-mb", type=int, default=24)
     ap.add_argument("--retries", type=int, default=8)
+    ap.add_argument("--start", type=int, default=None,
+                    help="byte offset to start at (default: current size of --dest)")
+    ap.add_argument("--end", type=int, default=None,
+                    help="inclusive last byte (default: end of file)")
     a = ap.parse_args(argv)
 
     dest = Path(a.dest)
@@ -50,15 +54,16 @@ def main(argv=None) -> int:
     op = opener()
     total = total_size(op, a.url)
     chunk = a.chunk_mb * 2**20
-    print(f"[size] {total/2**30:.2f} GiB -> {dest}")
+    stop = total - 1 if a.end is None else min(a.end, total - 1)
+    print(f"[size] {total/2**30:.2f} GiB -> {dest}  window={a.start}:{stop}")
 
     t0 = time.time()
     with dest.open("ab") as fh:
         while True:
-            have = dest.stat().st_size
-            if total and have >= total:
+            have = dest.stat().st_size if a.start is None else a.start + dest.stat().st_size
+            if have > stop:
                 break
-            end = min(have + chunk, total - 1) if total else have + chunk
+            end = min(have + chunk - 1, stop)
             req = urllib.request.Request(a.url, headers={"Range": f"bytes={have}-{end}"})
             for attempt in range(1, a.retries + 1):
                 try:
