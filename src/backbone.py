@@ -25,13 +25,62 @@ __all__ = ["load_model", "grid_for", "load_image", "load_mask", "extract",
            "memory_from", "score_maps", "visa_source_pool"]
 
 
+class _PatchOnly(torch.nn.Module):
+    """Keep only the patch tokens, whatever prefix tokens the backbone prepends.
+
+    Register-augmented ViTs add 4 registers next to the CLS token, so a hard-coded
+    ``[:, 1:, :]`` would silently feed 4 register vectors into the memory bank.
+    """
+
+    def __init__(self, net):
+        super().__init__()
+        self.net = net
+
+    def forward_features(self, x: torch.Tensor) -> torch.Tensor:
+        f = self.net.forward_features(x)
+        h = x.shape[-2] // PATCH
+        w = x.shape[-1] // PATCH
+        return f[:, -(h * w):, :]
+
+
+def _load_reg_base(path: Path, resolution: int):
+    """timm DINOv2-base with registers, from a local safetensors file.
+
+    The HF cache is not writable inside this sandbox, so the weights are fetched
+    once with scripts/repro/fetch_range.py and the 37x37 position table is
+    interpolated to the working resolution here.
+    """
+    import timm
+    from safetensors.torch import load_file
+
+    net = timm.create_model("vit_base_patch14_reg4_dinov2.lvd142m", pretrained=False,
+                            num_classes=0, img_size=resolution, dynamic_img_size=True)
+    sd = load_file(str(path))
+    pe = sd["pos_embed"]
+    side = int(round(pe.shape[1] ** 0.5))
+    c = pe.shape[-1]
+    tgt = resolution // PATCH
+    x = pe.reshape(1, side, side, c).permute(0, 3, 1, 2)
+    x = torch.nn.functional.interpolate(x, size=(tgt, tgt), mode="bicubic", align_corners=False)
+    sd["pos_embed"] = x.permute(0, 2, 3, 1).reshape(1, tgt * tgt, c)
+    missing, unexpected = net.load_state_dict(sd, strict=False)
+    if missing or unexpected:
+        raise RuntimeError(f"weight mismatch: missing={len(missing)} unexpected={len(unexpected)}")
+    return net
+
+
 def load_model(name: str, resolution: int):
     import timm
 
+    local = Path(__file__).resolve().parents[1] / "data" / "tools" / "regbase.safetensors"
+    if "reg4_dinov2" in name and local.exists():
+        model = _PatchOnly(_load_reg_base(local, resolution))
+        model.eval().cuda()
+        return model
     model = timm.create_model(name, pretrained=True, num_classes=0,
                               img_size=resolution, dynamic_img_size=True)
     model.eval().cuda()
-    return model
+    return _PatchOnly(model)
 
 
 def grid_for(resolution: int) -> tuple[int, int]:
@@ -60,7 +109,7 @@ def extract(model, paths: list[str], resolution: int, batch: int | None = None) 
     for start in range(0, len(paths), batch):
         chunk = paths[start : start + batch]
         x = torch.stack([load_image(p, resolution) for p in chunk]).cuda()
-        out.append(model.forward_features(x)[:, 1:, :].cpu())
+        out.append(model.forward_features(x).cpu())
     return torch.cat(out, dim=0)
 
 
