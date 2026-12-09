@@ -1,15 +1,15 @@
 \begin{table*}[t]
 \centering
-\caption{Support-point intervention on the official SubspaceAD pipeline (MVTec, 15 classes, k=1, DINOv2-base, layers -1..-4, aug 7).}
+\caption{Support-point intervention on the official SubspaceAD pipeline (MVTec, 15 classes, k=1, DINOv2-base, layers -1..-4, aug 7). better/worse are classes out of 15; p is an exact two-sided sign test.}
 \label{tab:supports}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
-Arm & Image AUROC & Pixel AUROC & AU-PRO & dImage vs none & Classes better \\
+Arm & Image AUROC & Pixel AUROC & AU-PRO & dImage vs none & Image better/worse & Pixel better/worse \\
 \midrule
-none & 96.87 & 96.81 & 92.89 & -- & -- \\
-shrink & 96.94 & 96.72 & 92.76 & +0.07 & 5/15 \\
-jitter & 96.71 & 96.50 & 92.44 & -0.15 & 5/15 \\
+none & 96.87 & 96.81 & 92.89 & -- & -- & -- \\
+shrink & 96.94 & 96.72 & 92.76 & +0.07 & 5/5 (p=1.0) & 6/7 (p=1.0) \\
+jitter & 96.71 & 96.50 & 92.44 & -0.15 & 5/6 (p=1.0) & 2/13 (p=0.0074) \\
 \bottomrule
 \end{tabular}}
 \end{table*}

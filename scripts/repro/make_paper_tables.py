@@ -119,18 +119,28 @@ def t4_supports() -> tuple[str, str]:
         return "missing runs/supp_aug/summary.json\n", "% no data\n"
     d = json.loads(src.read_text(encoding="utf-8"))
     paired = d.get("paired", {})
+    psrc = ROOT / "runs" / "supp_aug" / "paired_sign.json"
+    sign = json.loads(psrc.read_text(encoding="utf-8")) if psrc.exists() else {}
     rows = []
     for arm in ("none", "shrink", "jitter"):
         a = d["arms"][arm]
         p = paired.get(arm, {})
-        rows.append([arm, f"{a['Image AUROC']:.2f}", f"{a['Pixel AUROC']:.2f}",
-                     f"{a['AU-PRO']:.2f}",
-                     f"{p.get('d_image', 0):+.2f}" if p else "--",
-                     f"{p['wins_image']}/{p['n']}" if p else "--"])
-    head = ["Arm", "Image AUROC", "Pixel AUROC", "AU-PRO", "dImage vs none", "Classes better"]
+        sig = sign.get(arm, {})
+        ip = sig.get("Image AUROC", {})
+        pp = sig.get("Pixel AUROC", {})
+        rows.append([
+            arm,
+            f"{a['Image AUROC']:.2f}", f"{a['Pixel AUROC']:.2f}", f"{a['AU-PRO']:.2f}",
+            f"{p.get('d_image', 0):+.2f}" if p else "--",
+            f"{ip.get('better', '')}/{ip.get('worse', '')} (p={ip.get('p', '')})" if ip else "--",
+            f"{pp.get('better', '')}/{pp.get('worse', '')} (p={pp.get('p', '')})" if pp else "--",
+        ])
+    head = ["Arm", "Image AUROC", "Pixel AUROC", "AU-PRO", "dImage vs none",
+            "Image better/worse", "Pixel better/worse"]
     return md_table(head, rows), tex_table(
         "Support-point intervention on the official SubspaceAD pipeline "
-        "(MVTec, 15 classes, k=1, DINOv2-base, layers -1..-4, aug 7).",
+        "(MVTec, 15 classes, k=1, DINOv2-base, layers -1..-4, aug 7). "
+        "better/worse are classes out of 15; p is an exact two-sided sign test.",
         "tab:supports", head, rows)
 
 
