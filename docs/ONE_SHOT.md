@@ -58,7 +58,23 @@ re-implementation.
 - Comparing our row with ViT-L@672 papers: 8 GB of VRAM cannot hold that backbone, so the table
   must carry a `backbone` column (it does).
 
-## 5. Next step
+## 5. Backbone swap does not rescue the row
+
+DINOv2 ViT-B/14 at 448 px (weights fetched with `scripts/repro/fetch_dinov2.py`, official code
+unchanged, same 1-shot protocol) on the three hardest classes:
+
+| class | ViT-S/448 | ViT-B/448 |
+|---|---|---|
+| bottle | 0.9937 | 1.0000 |
+| screw | 0.5048 | 0.5108 |
+| capsule | 0.9805 | 0.6598 |
+| mean (3 classes) | 0.826 | 0.7235 |
+
+The larger backbone is *worse* on capsule, so "the papers above 96 only use ViT-L" is not the
+whole explanation: at this protocol the bottleneck is how one reference image is turned into a
+normal model, not the width of the encoder. ViT-L @672 stays untested (needs >8 GB).
+
+## 6. Next step
 
 1. Supports on the official base: done, no gain (section 3).
 2. Therefore the 1-shot row stays as the reproduction of an official baseline, and the paper
