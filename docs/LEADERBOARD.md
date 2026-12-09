@@ -45,8 +45,9 @@ imputed. Our own row is marked `(ours)`.
 
 | method | venue | shot | backbone | MVTec-AD I-AUROC | MVTec-AD P-AUROC | VisA I-AUROC | VisA P-AUROC | BTAD I-AUROC | BTAD P-AUROC | MPDD I-AUROC | MPDD P-AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| SubspaceAD (ours-repro) | ours 2026 | 1 | DINOv2-base @448 (+7 aug) | 97.03 | 96.94 | 86.16 | 97.17 | 94.21 | 97.51 |  |  |
-| ours (memory readout) | ours 2026 | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
+| ours (SubspaceAD + paired supports, l8 aug7) |   | 1 | DINOv2 ViT-B/14 | 97.04 | 97.58 |  |  |  |  |  |  |
+| ours (SubspaceAD baseline, l8 aug7) |   | 1 | DINOv2-S/14 @448 | 97.03 | 96.94 | 87.42 | 97.57 |  |  |  |  |
+| ours (memory readout, ViT-S) |   | 1 | DINOv2 ViT-S/14 | 77.69 | 86.88 |  |  |  |  |  |  |
 
 ## 零样本 zero-shot
 
@@ -67,27 +68,24 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 25 | 61% |
-| MVTec-AD | P-AUROC | 18 | 44% |
-| MVTec-AD | AUPRO | 14 | 34% |
-| VisA | I-AUROC | 21 | 51% |
-| VisA | P-AUROC | 16 | 39% |
-| VisA | AUPRO | 13 | 32% |
-| BTAD | I-AUROC | 25 | 61% |
-| BTAD | P-AUROC | 25 | 61% |
-| BTAD | AUPRO | 1 | 2% |
-| MPDD | I-AUROC | 21 | 51% |
-| MPDD | P-AUROC | 20 | 49% |
+| MVTec-AD | I-AUROC | 26 | 62% |
+| MVTec-AD | P-AUROC | 19 | 45% |
+| MVTec-AD | AUPRO | 15 | 36% |
+| VisA | I-AUROC | 21 | 50% |
+| VisA | P-AUROC | 16 | 38% |
+| VisA | AUPRO | 13 | 31% |
+| BTAD | I-AUROC | 24 | 57% |
+| BTAD | P-AUROC | 24 | 57% |
+| MPDD | I-AUROC | 21 | 50% |
+| MPDD | P-AUROC | 20 | 48% |
 
 ## 与靶子的差距
 
 | dataset | metric | ours | 表中报告该指标的 n | 被我们超过 | 占比 |
 |---|---|---|---|---|---|
-| MVTec-AD | I-AUROC | 97.0 | 24 | 15 | 62% |
-| MVTec-AD | P-AUROC | 96.9 | 17 | 10 | 59% |
-| MVTec-AD | AUPRO | 93.2 | 13 | 8 | 62% |
-| VisA | I-AUROC | 86.2 | 20 | 8 | 40% |
-| VisA | P-AUROC | 97.2 | 15 | 8 | 53% |
-| VisA | AUPRO | 90.3 | 12 | 5 | 42% |
-| BTAD | I-AUROC | 94.2 | 24 | 15 | 62% |
-| BTAD | P-AUROC | 97.5 | 24 | 18 | 75% |
+| MVTec-AD | I-AUROC | 97.0 | 25 | 15 | 60% |
+| MVTec-AD | P-AUROC | 96.9 | 18 | 10 | 56% |
+| MVTec-AD | AUPRO | 93.2 | 14 | 9 | 64% |
+| VisA | I-AUROC | 87.4 | 20 | 11 | 55% |
+| VisA | P-AUROC | 97.6 | 15 | 8 | 53% |
+| VisA | AUPRO | 89.9 | 12 | 5 | 42% |

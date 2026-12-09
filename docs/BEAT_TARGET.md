@@ -4,7 +4,7 @@ Target: beat at least 70% of the leaderboard rows on each dataset (i.e. exceed t
 
 	Dataset	n	median	70th pct (target)	best	ours	beats	verdict
 	MVTec AD	6	94.40	95.60	97.10	97.03	5/6 (83%)	PASS
-	VisA	6	86.15	87.15	93.20	85.78	3/6 (50%)	need +1.37
+	VisA	6	86.15	87.15	93.20	87.42	5/6 (83%)	PASS
 	BTAD	0	--	--	--	--	--	no data
 	MPDD	0	--	--	--	--	--	no data
 
