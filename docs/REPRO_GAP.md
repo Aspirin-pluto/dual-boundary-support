@@ -85,3 +85,11 @@
 真正的差异是**骨干**：官方 `config.py` 的默认 `--model_ckpt` 是 `facebook/dinov2-with-registers-large`（ViT-L，300M 参数），`--image_res` 默认 **256**；我们此前用 ViT-S/base @448。README 的 93.4/98.2 是 ViT-L-reg 的数字，所以 85.78 与它**不同骨干，不可直接相减**。
 
 处置：① 本仓库同骨干对照（ViT-S/base @448）保留为 `repro` 行，列名必须带骨干；② 另跑官方默认骨干（ViT-L-reg，res 256）得到真正可比的官方复现行；③ leaderboard 中 SubspaceAD 一行的 `backbone` 列改为 `DINOv2-L-reg/14 @256`，`numbers_official=true` 只适用于该配置。
+
+### 实测（2026-12-10 01:26，官方布局 + ViT-S @448）
+
+`data/VisA_pytorch/1cls`（2162 测试图，官方 prepare_visa 布局）上跑本仓库管线：**image 87.42 / pixel 97.57 / AU-PRO 89.93**（12 类均值，`runs/visa_full`）。
+
+对照：同一套代码在 `data/visa_jpg`（自建布局）上是 85.78 / 97.93 / 91.80。**同样 2162 张图，仅布局/掩码约定不同，image 差 +1.64**——说明此前的 85.78 里有一部分是转换误差，不是方法差距。
+
+剩余差距（87.42 vs 官方 93.4）由骨干解释：官方默认 `dinov2-with-registers-large @256`，我们是 ViT-S @448。已在 `runs/visa_official_L` 启动官方默认配置复跑，出数后替换本段。
