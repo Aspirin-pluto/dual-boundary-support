@@ -13,7 +13,7 @@ SimpleNet,CVPR,2023,full,WideResNet-50,all,99.5,98.1,90.0,97.1,98.2,90.7,,,98.8,
 EfficientAD,WACV,2024,full,EfficientNet-B5+PDN,all,99.1,,93.5,98.1,,94.0,,,,,https://link.springer.com/article/10.1007/s10845-025-02680-8/tables/4,Table 4 (secondary review),https://github.com/nelson1425/EfficientAD,false,false,
 GLASS,ECCV,2024,full,WideResNet-50,all,99.9,99.3,96.8,98.8,98.8,92.8,,,100.0,98.9,https://arxiv.org/pdf/2407.09359,Table 2 p.11-12 (GLASS-j row),https://github.com/cqylunlun/GLASS,true,true,MPDD PRO 94.9; GLASS Table 2 has no BTAD column (4th dataset is their own WFDD)
 MambaAD,NeurIPS,2024,mc,ResNet-34,mc,98.6,97.7,93.1,,,,,,,,,https://arxiv.org/html/2404.06564,Sec 4.2 (multi-class MUAD),https://lewandofskee.github.io/projects/MambaAD,true,
-Dinomaly,CVPR,2025,mc,DINOv2 ViT-B/14,mc,99.6,98.4,94.8,98.7,98.7,94.5,,,,,https://arxiv.org/html/2405.14325,"Table 1, Dinomaly row",https://github.com/guojiajeremy/Dinomaly,true,true,
+Dinomaly,CVPR,2025,mc,DINOv2 ViT-B/14,mc,99.6,98.4,94.8,98.7,98.7,94.5,95.4,97.9,97.3,99.1,https://arxiv.org/html/2405.14325,"Table 1, Dinomaly row",https://github.com/guojiajeremy/Dinomaly,true,true," | BTAD/MPDD 取自 arXiv:2510.03363 Tables XXXIII/XXXV (multi-class re-run), AUPRO BTAD 76.5 / MPDD 96.7"
 INP-Former,CVPR,2025,mc,DINOv2 ViT-B/14,mc,99.7,98.5,94.9,98.9,98.9,94.4,,,,,https://arxiv.org/html/2503.02424,"Table 2, multi-class",https://github.com/luow23/INP-Former,true,true,
 WinCLIP,CVPR,2023,zero,ViT-L/14 CLIP,0,91.8,85.1,64.6,78.1,79.6,56.8,,,,,https://arxiv.org/pdf/2602.23013,Table 1 p.6 (0-shot row),https://github.com/JingyiNiu/WinCLIP,true,true,0-shot reference
 AdaCLIP,ECCV,2024,zero,CLIP ViT-L/14@336,0,89.2,88.7,,85.8,95.5,,88.6,92.1,76.0,96.1,https://arxiv.org/html/2407.15795,"Table 1, AdaCLIP column",https://github.com/caoyunkang/AdaCLIP,partial,partial,
@@ -22,3 +22,4 @@ AnomalyVFM,CVPR,2026,zero,RADIO,0,94.9,92.7,,93.6,96.2,,96.0,92.3,85.5,97.0,http
 CEAR,arXiv,2026,zero,MoonViT-SO-400M,0,92.4,91.2,,84.8,95.9,,94.9,96.7,78.2,97.4,https://arxiv.org/abs/2610.39727,"Table 1, CEAR column",None,true,true,
 DualAnchors,CVPR Findings,2026,zero,DINOv3 ViT-L/16,0,92.7,92.4,,88.3,96.6,,95.9,97.5,78.5,95.9,https://arxiv.org/abs/2608.11933,"Table 1/2, Ours",None,true,true,
 VisualAD,CVPR,2026,zero,DINOv2 ViT-L/14,0,90.1,,,,,,,88.2,,,,https://arxiv.org/html/2603.07952,"Table 1, VisualAD(DINOv2)",https://github.com/7HHHHH/VisualAD,partial,
+HVQ-Trans,NeurIPS,2023,mc,HVQ,,,,,,,,90.9,96.7,86.5,96.9,https://arxiv.org/abs/2510.03363,arXiv:2510.03363 Tables XXXIII/XXXV (multi-class re-run),https://github.com/NUST-Machine-Intelligence-Laboratory/HVQ_Trans,survey,true,BTAD AUPRO 75.6 / MPDD AUPRO 88.0; 表中数字为综述统一协议复跑，非原作者报告
