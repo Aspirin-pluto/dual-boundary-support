@@ -68,3 +68,12 @@
 
 - reg-base@448、ev=0.99：image **0.7202** / pixel **0.9173**（`runs/pca_regbase_visa12.json`）。
 - 与官方 93.2 相距极远 → 该复现是**弱代理**：只能比较不同骨干之间的相对差异，不能当作 SubspaceAD 的等价实现，也不能进主表。
+
+## VisA 复现缺口：已定位到测试集截断（2026-12-10 01:20）
+
+- 现象：官方 README 报 1-shot VisA 93.4/98.2，本仓库官方管线复现 85.78/97.93/91.80，差 7.4 分。
+- 根因候选（按可能性排序）：① 我们的 `data/visa_jpg` 每类仅保留 100 正常 + 100 异常测试图（共 2174 图），而 `D:\data\<class>\Data\Images` 每类 1100 张；② 掩码命名与官方 loader 的 `<test-stem>.png` 约定不同（已用硬链接改名修好）。
+- 处置：用官方 `tools/prepare_visa.py --data-folder D:\data --split-file D:\data\split_csv\1cls.csv --split-type 1cls` 重建完整布局 `data/VisA_pytorch/1cls`（每类 1200 文件：`train/good`、`test/{good,bad}`、`ground_truth/bad`）。
+- 复跑命令：`python scripts/repro/run_subspacead.py --data data/VisA_pytorch/1cls --dataset visa --k 1 --res 448 --layers "-1..-8" --aug-count 7 --aug-list hflip vflip rotate color_jitter affine --tag _visafull`
+- 依赖补丁：`third_party/pylibs`（pandas 2.2.3 + pytz/dateutil/six/tzdata，手动解包，pip 在沙箱内无法解包），记录在 `docs/BASELINE_OFFICIAL.md`。
+- 判定：若完整测试集上回到 93 附近 → VisA 行的 7.4 分归因"转换截断"，CSV 的 `reproduced_partial` 可解除；若仍差 >2 分 → 需查 resize/裁剪协议与 `aug_list` 默认值。
