@@ -68,16 +68,17 @@ imputed. Our own row is marked `(ours)`.
 
 | dataset | metric | 报告行数 | 占比 |
 |---|---|---|---|
-| MVTec-AD | I-AUROC | 27 | 63% |
-| MVTec-AD | P-AUROC | 19 | 44% |
-| MVTec-AD | AUPRO | 15 | 35% |
-| VisA | I-AUROC | 23 | 53% |
-| VisA | P-AUROC | 17 | 40% |
-| VisA | AUPRO | 14 | 33% |
-| BTAD | I-AUROC | 24 | 56% |
-| BTAD | P-AUROC | 24 | 56% |
-| MPDD | I-AUROC | 22 | 51% |
-| MPDD | P-AUROC | 20 | 47% |
+| MVTec-AD | I-AUROC | 27 | 61% |
+| MVTec-AD | P-AUROC | 19 | 43% |
+| MVTec-AD | AUPRO | 15 | 34% |
+| VisA | I-AUROC | 23 | 52% |
+| VisA | P-AUROC | 17 | 39% |
+| VisA | AUPRO | 14 | 32% |
+| BTAD | I-AUROC | 25 | 57% |
+| BTAD | P-AUROC | 25 | 57% |
+| BTAD | AUPRO | 1 | 2% |
+| MPDD | I-AUROC | 22 | 50% |
+| MPDD | P-AUROC | 20 | 45% |
 
 ## 与靶子的差距
 
