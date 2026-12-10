@@ -6,15 +6,15 @@
 | Domain | Metric | Dataset | PromptAD<br>(CVPR'24) | AnomalyDINO<br>(WACV'25) | UniVAD<br>(CVPR'25) | PFSRN<br>(TASE'26) | SubspaceAD<br>(CVPR'26) | WinCLIP<br>(CVPR'23) | VAND<br>(CVPR'23) | AnomalyCLIP<br>(ICLR'24) | Ours<br>(baseline) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Industrial | Image-level<br>(AUROC) | MVTec | 94.6 | 96.6 | <u>97.8</u> | <u>97.8</u> | **98.0** | – | – | – | 97.0 |
-| | | VisA | 86.9 | 87.4 | <u>93.5</u> | **96.0** | 93.3 | – | – | – | 88.5 |
+| | | VisA | 86.9 | 87.4 | <u>93.5</u> | **96.0** | 93.3 | – | – | – | 87.4 |
 | | | MPDD | <u>80.7</u> | – | – | **88.3** | – | – | – | – | – |
 | | | MVTec LOCO | **71.2** | – | <u>71.0</u> | – | – | – | – | – | – |
-| | | Average | 90.8 | 92.0 | <u>95.7</u> | **96.9** | <u>95.7</u> | – | – | – | 92.8 |
+| | | Average | 90.8 | 92.0 | <u>95.7</u> | **96.9** | <u>95.7</u> | – | – | – | 92.2 |
 | Industrial | Pixel-level<br>(AUROC) | MVTec | 95.9 | 96.8 | 96.5 | – | **97.6** | – | – | – | <u>96.9</u> |
-| | | VisA | 96.7 | 97.8 | <u>98.2</u> | – | **98.3** | – | – | – | 98.0 |
+| | | VisA | 96.7 | 97.8 | <u>98.2</u> | – | **98.3** | – | – | – | 97.6 |
 | | | MPDD | 96.2 | – | – | – | – | – | – | – | – |
 | | | MVTec LOCO | <u>73.0</u> | – | **75.1** | – | – | – | – | – | – |
-| | | Average | 96.3 | 97.3 | 97.4 | – | **98.0** | – | – | – | <u>97.5</u> |
+| | | Average | 96.3 | 97.3 | <u>97.4</u> | – | **98.0** | – | – | – | 97.3 |
 | Medical | Image-level<br>(AUROC) | BraTS2021 | – | – | – | – | – | 86.6 | <u>89.3</u> | **90.3** | – |
 | | | Br35H | – | – | – | – | – | 80.5 | <u>93.1</u> | **94.6** | – |
 | | | Average | – | – | – | – | – | 83.6 | <u>91.2</u> | **92.5** | – |
@@ -33,7 +33,7 @@
 - **PFSRN (IEEE TASE 2026, vol.23, 5953–5967)**：image-only：MVTec 97.8、VisA 96.0、MPDD 88.3；pixel 在付费墙 Table II，未取到；backbone 未公开。
 - **SubspaceAD (CVPR'26)**：camera-ready 摘要 98.0/97.6、93.3/98.3；arXiv v3 正文仍写 97.1/97.5、93.2/98.2（两版不一致，本表取 camera-ready，正文加脚注）。
 - **WinCLIP (CVPR'23) / VAND (CVPR'23) / AnomalyCLIP (ICLR'24)**：均取自 AnomalyCLIP (ICLR'24) Table 2（zero-shot 医学泛化表，VAND 在该表中为对照方法）；AnomalyCLIP 为 CLIP ViT-L/14@336；WinCLIP 为 ViT-B/16+@240；VAND 为 CLIP ViT-B/16+。
-- **Ours (baseline)**：本仓库 1-shot 基线（ViT-S/14 @448、7 视图、1 seed）；MVTec/VisA 已跑，MPDD/LOCO/医学未跑；最终替换为本文方法。
+- **Ours (baseline)**：本仓库 1-shot 基线（ViT-S/14 @448；aug7 = 1 张正常图 + 7 个旋转角度；1 seed）；MVTec/VisA 已跑，MPDD/LOCO/医学未跑；最终替换为本文方法。
 
 ## 与老师表格的差距（诚实清单）
 
