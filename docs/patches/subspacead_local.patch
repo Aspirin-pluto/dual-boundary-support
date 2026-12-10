@@ -1,8 +1,20 @@
 ﻿diff --git a/main.py b/main.py
-index f92c5d2..58c7ef7 100644
+index f92c5d2..eb6bd27 100644
 --- a/main.py
 +++ b/main.py
-@@ -185,7 +185,7 @@ def compute_aupro(
+@@ -72,7 +72,10 @@ def _quantile_threshold_from_negatives(y_true, y_score, target_fpr=0.01):
+     if neg.size == 0:
+         return None
+     q = np.clip(1.0 - float(target_fpr), 0.0, 1.0)
+-    return float(np.quantile(neg, q, interpolation="linear"))
++    try:
++        return float(np.quantile(neg, q, method="linear"))  # numpy>=1.22
++    except TypeError:
++        return float(np.quantile(neg, q, interpolation="linear"))
+ 
+ 
+ def _pick_threshold_with_fallback(y_true, y_score, target_fpr):
+@@ -185,7 +188,7 @@ def compute_aupro(
          fprs_s = np.concatenate([fprs_s, [fpr_limit]])
          pros_s = np.concatenate([pros_s, [pros_s[-1]]])
  
@@ -11,7 +23,7 @@ index f92c5d2..58c7ef7 100644
      return float(aupro)
  
  
-@@ -235,6 +235,12 @@ def main():
+@@ -235,6 +238,12 @@ def main():
  
      run_name += f"_seed{args.seed}"
  
@@ -83,3 +95,19 @@ index 63487d5..ff45a21 100644
      elif name == "mvtec_loco":
          return MVTecLOCODataset(root_path, category)
      elif name == "mvtec_ad2":
+diff --git a/src/subspacead/utils/common.py b/src/subspacead/utils/common.py
+index fd867b7..8f24db2 100644
+--- a/src/subspacead/utils/common.py
++++ b/src/subspacead/utils/common.py
+@@ -90,7 +90,10 @@ def _quantile_threshold_from_negatives(y_true, y_score, target_fpr=0.01):
+     if neg.size == 0:
+         return None
+     q = np.clip(1.0 - float(target_fpr), 0.0, 1.0)
+-    return float(np.quantile(neg, q, interpolation="linear"))
++    try:
++        return float(np.quantile(neg, q, method="linear"))  # numpy>=1.22
++    except TypeError:
++        return float(np.quantile(neg, q, interpolation="linear"))
+ 
+ 
+ def pick_threshold_with_fallback(y_true, y_score, target_fpr):
