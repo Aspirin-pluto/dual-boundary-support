@@ -1,0 +1,85 @@
+﻿diff --git a/main.py b/main.py
+index f92c5d2..58c7ef7 100644
+--- a/main.py
++++ b/main.py
+@@ -185,7 +185,7 @@ def compute_aupro(
+         fprs_s = np.concatenate([fprs_s, [fpr_limit]])
+         pros_s = np.concatenate([pros_s, [pros_s[-1]]])
+ 
+-    aupro = np.trapz(pros_s, fprs_s) / fpr_limit
++    aupro = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(pros_s, fprs_s) / fpr_limit
+     return float(aupro)
+ 
+ 
+@@ -235,6 +235,12 @@ def main():
+ 
+     run_name += f"_seed{args.seed}"
+ 
++    # Keep the run directory path within Windows MAX_PATH (patched for local runs)
++    if len(run_name) > 90:
++        import hashlib
++
++        run_name = run_name[:80] + "_" + hashlib.md5(run_name.encode()).hexdigest()[:8]
++
+     args.outdir = os.path.join(args.outdir, run_name)
+     os.makedirs(args.outdir, exist_ok=True)
+     setup_logging(args.outdir, not args.no_log_file)
+diff --git a/src/subspacead/config.py b/src/subspacead/config.py
+index 15b6456..800c17a 100644
+--- a/src/subspacead/config.py
++++ b/src/subspacead/config.py
+@@ -34,7 +34,7 @@ def get_args():
+         "--dataset_name",
+         type=str,
+         required=True,
+-        choices=["mvtec_ad", "mvtec_ad2", "visa"],
++        choices=["mvtec_ad", "mvtec_ad2", "visa", "mvtec_loco", "mpdd"],
+         help="Name of the dataset to use.",
+     )
+     data_group.add_argument(
+diff --git a/src/subspacead/data/datasets.py b/src/subspacead/data/datasets.py
+index 63487d5..ff45a21 100644
+--- a/src/subspacead/data/datasets.py
++++ b/src/subspacead/data/datasets.py
+@@ -157,10 +157,41 @@ class VisADataset(BaseDatasetHandler):
+         return None
+ 
+ 
++class MPDDDataset(BaseDatasetHandler):
++    """Handler for MPDD (Metal Parts Defect Detection).
++
++    HF mirror layout (xcyao00/MMR-AD), all .png:
++        train_good/*.png
++        test/<defect_type>/*.png
++        test_good/*.png
++        ground_truth/<defect_type>/<stem>_mask.png
++    """
++
++    def get_train_paths(self):
++        return sorted(glob.glob(str(self.category_path / "train_good" / "*.png")))
++
++    def get_test_paths(self):
++        return sorted(
++            glob.glob(str(self.category_path / "test" / "*" / "*.png"))
++            + glob.glob(str(self.category_path / "test_good" / "*.png"))
++        )
++
++    def get_ground_truth_path(self, test_path: str):
++        p = Path(test_path)
++        if p.parent.name == "test_good":
++            return None
++        candidate = (
++            self.category_path / "ground_truth" / p.parent.name / f"{p.stem}_mask.png"
++        )
++        return str(candidate) if candidate.exists() else None
++
++
+ def get_dataset_handler(name: str, root_path: str, category: str) -> BaseDatasetHandler:
+     """Factory function to get the correct dataset handler."""
+     if name == "mvtec_ad":
+         return MVTecADDataset(root_path, category)
++    elif name == "mpdd":
++        return MPDDDataset(root_path, category)
+     elif name == "mvtec_loco":
+         return MVTecLOCODataset(root_path, category)
+     elif name == "mvtec_ad2":

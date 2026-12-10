@@ -25,3 +25,7 @@ Thumbs.db
 /.tmp/
 # stray pip temp dirs (created when an install is killed mid-flight)
 pip-*/
+
+# --- external official repos (clone separately, pin commit + patch) ---
+/external/
+/dinov2_l
