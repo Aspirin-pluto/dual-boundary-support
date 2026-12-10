@@ -92,7 +92,7 @@ def _load_local_weights(name: str, path: Path, resolution: int):
 
 _LOCAL: tuple[tuple[str, str], ...] = (
     ("reg4_dinov2", "regbase.safetensors"),
-    ("vit_giant_patch14_dinov2", "giant_ms.safetensors"),
+    ("vit_giant_patch14_dinov2", "giant_timm.safetensors"),
 )
 
 
