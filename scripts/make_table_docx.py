@@ -175,10 +175,24 @@ N_COLS = 3 + len(METHODS)  # 12
 table = doc.add_table(rows=N_ROWS, cols=N_COLS)
 table.alignment = 1
 set_table_borders(table)
-cell_margins(table)
+cell_margins(table, left=30, right=30)
 table.autofit = False
 
-widths = [Cm(1.6), Cm(2.2), Cm(2.8)] + [Cm(2.2)] * len(METHODS)
+# 总宽必须留在页面可用宽度内（29.7 - 2*1.5 = 26.7cm），并显式固定列宽：
+# 只设 cell.width 不够，Word 会沿用默认 tblGrid（每列等宽 2.22cm × 12 + 边距 → 溢出页面，右侧列被裁掉）。
+widths = [Cm(1.4), Cm(2.0), Cm(2.6)] + [Cm(2.05)] * len(METHODS)
+
+# 固定布局 + 表宽 + 网格列宽（三处一致，Word/LibreOffice 才不会重新分配）
+tblPr = table._tbl.tblPr
+layout = OxmlElement("w:tblLayout")
+layout.set(qn("w:type"), "fixed")
+tblPr.append(layout)
+tblW = OxmlElement("w:tblW")
+tblW.set(qn("w:w"), str(sum(int(round(w.cm / 2.54 * 1440)) for w in widths)))
+tblW.set(qn("w:type"), "dxa")
+tblPr.append(tblW)
+for j, w in enumerate(widths):
+    table.columns[j].width = w
 
 # 表头
 for j in range(3):
