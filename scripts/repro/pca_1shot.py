@@ -1,4 +1,4 @@
-﻿"""One-shot PCA-subspace baseline (SubspaceAD-style) on a timm backbone.
+"""One-shot PCA-subspace baseline (SubspaceAD-style) on a timm backbone.
 
 Why this exists: the official SubspaceAD code needs a HuggingFace-format checkpoint,
 and the HF cache is not writable in this sandbox. This script re-implements the
@@ -42,6 +42,23 @@ def residual_maps(feats: torch.Tensor, basis: torch.Tensor, center: torch.Tensor
     return to_score_map(resid, grid_for(res), (res, res))
 
 
+_LAP = torch.tensor([[[[0.0, 1.0, 0.0], [1.0, -4.0, 1.0], [0.0, 1.0, 0.0]]]])
+
+
+def texture_maps(paths: list[str], res: int, grid: int = 32) -> torch.Tensor:
+    """Per-patch Laplacian energy, mean-pooled to (grid, grid), normalised by its mean."""
+    from src.backbone import load_image
+
+    out = []
+    for p in paths:
+        x = load_image(p, res).mean(0, keepdim=True).unsqueeze(0)  # 1,1,H,W
+        e = torch.nn.functional.conv2d(x, _LAP, padding=1).abs()[:, 0]         # 1,H,W
+        e = torch.nn.functional.avg_pool2d(e.unsqueeze(1), res // grid, res // grid)
+        out.append(e / e.mean().clamp_min(1e-6))
+    return torch.cat(out).cpu()
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", required=True)
@@ -50,6 +67,8 @@ def main() -> int:
     ap.add_argument("--resolution", type=int, default=448)
     ap.add_argument("--layers", default="-1,-2,-3,-4")
     ap.add_argument("--ev", type=float, default=0.99)
+    ap.add_argument("--texture-alpha", type=float, default=0.0,
+                    help="residual * (1 + alpha * |texture(test) - texture(support)|); 0 = off")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -78,13 +97,26 @@ def main() -> int:
         print(json.dumps({"target": cat, "basis": int(basis.shape[1]), "patches": int(flat.shape[0])}))
 
         paths = [r["path"] for r in test]
+        if args.texture_alpha > 0:
+            tex_ref = texture_maps(train[:1], res).cuda()
+            tex_ref = torch.nn.functional.interpolate(tex_ref, size=(res, res), mode="bilinear",
+                                                     align_corners=False).squeeze(1)
+        else:
+            tex_ref = None
         maps = []
         batch = int(os.environ.get("DBS_BATCH", "6"))
         for i in range(0, len(paths), batch):
-            f = extract(model, paths[i:i + batch], res)
+            chunk = paths[i:i + batch]
+            f = extract(model, chunk, res)
             f = emb_avg(f.cuda(), grid_for(res), k=3)
-            maps.append(residual_maps(f.reshape(-1, f.shape[-1]).reshape(f.shape[0], -1, f.shape[-1]),
-                                      basis, center, res).cpu())
+            m = residual_maps(f.reshape(-1, f.shape[-1]).reshape(f.shape[0], -1, f.shape[-1]),
+                              basis, center, res)
+            if tex_ref is not None:
+                t = texture_maps(chunk, res).cuda()
+                t = torch.nn.functional.interpolate(t, size=(res, res), mode="bilinear",
+                                                   align_corners=False).squeeze(1)
+                m = m * (1.0 + args.texture_alpha * (t - tex_ref).abs())
+            maps.append(m.cpu())
         maps = torch.cat(maps, 0)
         maps_np = normalize_maps(maps).numpy()
         labels = np.array([r["label"] for r in test])

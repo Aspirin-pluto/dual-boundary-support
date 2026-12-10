@@ -13,6 +13,8 @@ Conventions
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 __all__ = [
@@ -58,6 +60,9 @@ def roc_auc(y_true: np.ndarray, y_score: np.ndarray) -> float:
     n_neg = int((~y_true).sum())
     if n_pos == 0 or n_neg == 0:
         return float("nan")
+    if os.environ.get("DBS_FAST_METRICS") == "1":
+        from sklearn.metrics import roc_auc_score
+        return float(roc_auc_score(y_true, y_score))
     r = rankdata(y_score)
     return float((r[y_true].sum() - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
 
@@ -71,6 +76,9 @@ def average_precision(y_true: np.ndarray, y_score: np.ndarray) -> float:
     n_pos = int(y_true.sum())
     if n_pos == 0:
         return float("nan")
+    if os.environ.get("DBS_FAST_METRICS") == "1":
+        from sklearn.metrics import average_precision_score
+        return float(average_precision_score(y_true, y_score))
     order = np.argsort(-y_score, kind="mergesort")
     y = y_true[order]
     s = y_score[order]
