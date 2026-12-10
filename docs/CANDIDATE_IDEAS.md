@@ -6,7 +6,9 @@
 
 ---
 
-## Idea 1 · 局部协方差重标定（Local Mahalanobis Rescoring）——先跑这个
+## Idea 1 · 局部协方差重标定（Local Mahalanobis Rescoring）——**已试：负结果，弃**
+
+> 2026-12-10 smoke（bottle/capsule，ViT-B@448）：pixel 平均 0.9758 → 0.9530（comb）/−17.7（replace）。见 `docs/runs/2026-12-10_i1_local_rescore.md`。不扩大实验。
 
 - **机制一句话**：SubspaceAD 的残差是全局各向同性的；正常图上的“边界/纹理边缘” patch 残差也大，被误当异常。用测试 patch 的 k 近邻协方差做**局部 Mahalanobis 标准化**，把“正常边界”压下去、真异常抬起来。
 - **为什么可能 beat**：我们的 pixel 瓶颈就在边界（0.77 面积混杂正说明边界模糊）；这是不动骨干、不改召回的**逐 patch 各向异性修正**，理论上只动排序、不伤 image。
