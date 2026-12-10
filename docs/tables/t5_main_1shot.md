@@ -37,6 +37,18 @@
 - **PromptAD**（CVPR 2024，pp.16838–16848，[repo](https://github.com/FuNz-0/PromptAD)）：Table 1（多 seed）1-shot 94.6±1.7 / 95.9（MVTec）、86.9±2.3 / 96.7（VisA）— [arXiv:2404.05231](https://arxiv.org/abs/2404.05231)。**96.6 是 4-shot，不是 1-shot。**
 - **PFSRN**（IEEE TASE 2026-03，DOI 10.1109/11419155，无 arXiv/repo）：摘要 image "97.8 / 96.0 / 88.3 on MVTec-AD/VisA/MPDD" — [IEEE 页](https://ieeexplore.ieee.org/document/11419155)（付费墙）。pixel **NOT FOUND**；不补猜值。
 
+## 公平对照行（DINOv2-G @672）：受阻，需决策（2026-12-10）
+
+- 目标：用官方 SubspaceAD 设置（DINOv2-G @672、30 aug views）跑一次 Ours，得到与对手同骨干的可比行。
+- 现状：
+  - 本地 `data/tools/giant_ms.safetensors`（4335MB）是 **HF `Dinov2Model`** 格式，`use_swiglu_ffn=true` + `layerscale_value=1.0`（SwiGLU FFN + LayerScale）→ timm 的 `vit_giant_patch14_dinov2` 无法映射（键名/MLP 结构都不同）。`runs/giant/mvtec.log`（12-09）即在此失败。
+  - 已修 timm 格式的 pos-embed 前缀插值（保留 CLS/register 前缀），但 HF SwiGLU 权重仍不可用。
+  - 官方 SubspaceAD 代码走 transformers（`third_party/pylibs` 4.46.3）：plain `dinov2` 可加载，但 4060 8GB 上 G@672 fp32 大概率 OOM；`dinov2-reg-large` 已因 `dinov2_with_registers` 不被识别而失败。
+- 路径（二选一）：
+  1. 下 timm 格式 G 权重（`timm/vit_giant_patch14_dinov2.lvd142m`，约 4.3GB，HF 镜像）→ 走我们自己的 timm 管线；先测 fp16 显存（当前 8GB）。
+  2. 租一次 GPU（≥24GB）→ 官方 repo + 官方 G 权重跑 Ours supports，最稳可复现。
+- 在路径选定前，主表 Ours 行保留 ViT-S @448 并标注；**不猜 G 行数字**。
+
 ## 待补（不阻塞主表）
 
 1. PFSRN pixel AUROC（付费墙；找作者版/预印本）。

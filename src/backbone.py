@@ -55,18 +55,38 @@ def _load_local_weights(name: str, path: Path, resolution: int):
 
     net = timm.create_model(name, pretrained=False, num_classes=0,
                             img_size=resolution, dynamic_img_size=True)
-    sd = load_file(str(path))
-    pe = sd["pos_embed"]
-    side = int(round(pe.shape[1] ** 0.5))
-    c = pe.shape[-1]
-    tgt = resolution // PATCH
-    if side != tgt:
-        x = pe.reshape(1, side, side, c).permute(0, 3, 1, 2)
-        x = torch.nn.functional.interpolate(x, size=(tgt, tgt), mode="bicubic", align_corners=False)
-        sd["pos_embed"] = x.permute(0, 2, 3, 1).reshape(1, tgt * tgt, c)
+    raw = load_file(str(path))
+
+    def _interp(pe: torch.Tensor) -> torch.Tensor:
+        n = pe.shape[1]
+        side = int(round(n ** 0.5))
+        prefix = n - side * side
+        tgt = resolution // PATCH
+        if side == tgt:
+            return pe
+        grid = pe[:, prefix:].reshape(1, side, side, -1).permute(0, 3, 1, 2)
+        grid = torch.nn.functional.interpolate(grid, size=(tgt, tgt), mode="bicubic",
+                                               align_corners=False)
+        grid = grid.permute(0, 2, 3, 1).reshape(1, tgt * tgt, -1)
+        return torch.cat([pe[:, :prefix], grid], 1)
+
+    if "pos_embed" in raw:  # timm layout
+        sd = dict(raw)
+        sd["pos_embed"] = _interp(sd["pos_embed"])
+    elif "embeddings.position_embeddings" in raw:  # HF transformers layout
+        raise RuntimeError(
+            "HF-layout DINOv2 checkpoint: the local giant uses SwiGLU FFN + LayerScale "
+            "(use_swiglu_ffn=true), which timm's plain ViT cannot load. Fetch the "
+            "timm-format weights (timm/vit_giant_patch14_dinov2.lvd142m) instead."
+        )
+    else:
+        raise RuntimeError("unrecognized local checkpoint layout")
+
+    model_keys = set(net.state_dict().keys())
+    sd = {k: v for k, v in sd.items() if k in model_keys}
     missing, unexpected = net.load_state_dict(sd, strict=False)
     if missing or unexpected:
-        raise RuntimeError(f"weight mismatch: missing={len(missing)} unexpected={len(unexpected)}")
+        raise RuntimeError(f"weight mismatch: missing={sorted(missing)[:3]} unexpected={sorted(unexpected)[:3]}")
     return net
 
 
