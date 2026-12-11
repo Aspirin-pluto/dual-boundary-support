@@ -242,7 +242,8 @@ notes = [
     ("注：粗体 = 该行最优；下划线 = 次优（同分同标；只有一个报告值时不标）。"
      "– = 原文未报告/未评估（不是 0）。† = 本仓库用官方代码复跑（非原文数字）。"
      "Average = 该块内已报告数据集均值；"
-     "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）。", 7.5),
+     "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）。"
+     "已报告 37/48 格（77%），缺口均为对手原文未报告；AP / AU-PRO 见 Table 1b。", 7.5),
     ("协议：全部为 1-shot（K=0 实测失败 0.31–0.58，降级为 1-shot）。", 7.5),
     ("来源：PromptAD (CVPR'24) 正文 Table 3/4 + 附录 E Table 9；AnomalyDINO (WACV'25) Table 2/3；"
      "UniVAD (CVPR'25) Table 1；PFSRN (IEEE TASE'26) §V（pixel 在付费墙 Table II）；"
@@ -262,3 +263,57 @@ for text, size in notes:
 
 doc.save(OUT)
 print("saved", OUT)
+
+# ---------------- Table 1b：AP / AU-PRO ----------------
+doc.add_page_break()
+p = doc.add_paragraph()
+p.paragraph_format.space_before = Pt(10)
+p.paragraph_format.space_after = Pt(2)
+r = p.add_run("Table 1b: ")
+set_run_font(r, size=9, bold=True)
+r = p.add_run("Image-level AP and pixel-level AU-PRO（只列原文报告者）。")
+set_run_font(r, size=9, bold=True)
+
+APRO = [
+    ("PromptAD", "MVTec", "97.1", "87.9"),
+    ("PromptAD", "VisA", "88.4", "85.1"),
+    ("AnomalyDINO", "MVTec", "98.2", "92.7"),
+    ("AnomalyDINO", "VisA", "89.0", "92.5"),
+    ("SubspaceAD (arXiv v2)", "MVTec", "98.6", "93.7"),
+    ("SubspaceAD (arXiv v2)", "VisA", "93.1", "93.5"),
+    ("Ours (baseline)", "MVTec", "97.6b", "93.2b"),
+    ("Ours (baseline)", "VisA", "89.1b", "91.6b"),
+    ("Ours (baseline)", "MPDD", "69.0b", "90.9b"),
+    ("Ours (baseline)", "MVTec LOCO", "73.6b", "67.4b"),
+]
+t2 = doc.add_table(rows=1 + len(APRO), cols=4)
+t2.alignment = 1
+set_table_borders(t2)
+cell_margins(t2, left=30, right=30)
+t2.autofit = False
+w2 = [Cm(5.6), Cm(4.4), Cm(3.6), Cm(3.8)]
+for j, w in enumerate(w2):
+    t2.columns[j].width = w
+for j, txt in enumerate(["Method", "Dataset", "Image AP", "Pixel AU-PRO"]):
+    write_cell(t2.cell(0, j), txt, size=8.5, bold=True)
+    add_border(t2.cell(0, j), "bottom", sz="12")
+for i, (m, ds, ap, pro) in enumerate(APRO):
+    ridx = 1 + i
+    write_cell(t2.cell(ridx, 0), m, size=8.5)
+    write_cell(t2.cell(ridx, 1), ds, size=8.5)
+    for j, val in ((2, ap), (3, pro)):
+        bold = val.endswith("b")
+        write_cell(t2.cell(ridx, j), val[:-1] if bold else val, size=8.5, bold=bold)
+for row in t2.rows:
+    for j, cell in enumerate(row.cells):
+        cell.width = w2[j]
+
+p = doc.add_paragraph()
+p.paragraph_format.space_before = Pt(3)
+r = p.add_run("Table 1b 注：UniVAD (CVPR'25) 主表只有 AUC、PFSRN (TASE'26) 付费墙且摘要无 AP/PRO → 记 NR，不列入。"
+              "SubspaceAD 的 AP/PRO 取自 arXiv v2 同一张表（该表 AUROC 为 97.1/97.5，与本表 camera-ready 的 98.0/97.6 属不同版本；"
+              "camera-ready 未给 AP/PRO），故单独标 “arXiv v2”。PromptAD 的 AP/PRO 在附录 F Table 15–18（subset-wise AUPR/PRO），"
+              "正文 Table 1/4 只有 AUROC；AnomalyDINO 在 Table 2/3 主表直接给 AP+PRO。Ours 为本文 1-shot 基线（pinned 命令见主表注），"
+              "AP = image AUPR、AU-PRO = pixel per-region overlap。")
+set_run_font(r, size=7.5, cn=True)
+doc.save(OUT)
