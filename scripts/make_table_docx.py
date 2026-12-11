@@ -38,6 +38,21 @@ PIXEL = [
     ("MVTec LOCO", "73.0", "–", "75.1b", "–", "69.5†", "74.1u"),
     ("Average", "96.3", "97.3", "97.4u", "–", "98.0b", "97.5"),
 ]
+# 6 个值：PromptAD, AnomalyDINO, UniVAD, PFSRN, SubspaceAD, Ours
+IMAGE_AP = [
+    ("MVTec", "97.1", "98.2u", "–", "–", "98.6b", "97.6"),
+    ("VisA", "88.4", "89.0", "–", "–", "93.1b", "89.1u"),
+    ("MPDD", "–", "–", "–", "–", "–", "69.0"),
+    ("MVTec LOCO", "–", "–", "–", "–", "–", "73.6"),
+    ("Average", "92.8", "93.6u", "–", "–", "95.9b", "93.4"),
+]
+PIXEL_PRO = [
+    ("MVTec", "87.9", "92.7u", "–", "–", "93.7b", "93.2"),
+    ("VisA", "85.1", "92.5u", "–", "–", "93.5b", "91.6"),
+    ("MPDD", "–", "–", "–", "–", "–", "90.9"),
+    ("MVTec LOCO", "–", "–", "–", "–", "–", "67.4"),
+    ("Average", "86.5", "92.6u", "–", "–", "93.6b", "92.4"),
+]
 
 NUM_FONT = "Times New Roman"
 CN_FONT = "宋体"
@@ -152,11 +167,11 @@ set_run_font(r, size=10, bold=True)
 
 p = doc.add_paragraph()
 p.paragraph_format.space_after = Pt(6)
-r = p.add_run("Image-level and pixel-level AUROC are reported in percentage. "
+r = p.add_run("Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage. "
               "The best and second-best results are highlighted in bold and underlined, respectively.")
 set_run_font(r, size=9)
 
-N_ROWS = 1 + len(IMAGE) + len(PIXEL)  # 11
+N_ROWS = 1 + len(IMAGE) + len(IMAGE_AP) + len(PIXEL) + len(PIXEL_PRO)  # 21
 N_COLS = 3 + len(METHODS)  # 9
 table = doc.add_table(rows=N_ROWS, cols=N_COLS)
 table.alignment = 1
@@ -216,7 +231,9 @@ def fill_block(rows, row_start):
 
 r0 = 1
 fill_block(IMAGE, r0)
-fill_block(PIXEL, r0 + len(IMAGE))
+fill_block(IMAGE_AP, r0 + len(IMAGE))
+fill_block(PIXEL, r0 + len(IMAGE) + len(IMAGE_AP))
+fill_block(PIXEL_PRO, r0 + len(IMAGE) + len(IMAGE_AP) + len(PIXEL))
 
 # 合并 Domain（只有一个工业块）
 d1 = table.cell(1, 0).merge(table.cell(N_ROWS - 1, 0))
@@ -228,7 +245,9 @@ def merge_metric(start, count, text):
     write_cell(m, text, size=8.5)
 
 merge_metric(1, len(IMAGE), "Image-level\n(AUROC)")
-merge_metric(1 + len(IMAGE), len(PIXEL), "Pixel-level\n(AUROC)")
+merge_metric(1 + len(IMAGE), len(IMAGE_AP), "Image-level\n(AP)")
+merge_metric(1 + len(IMAGE) + len(IMAGE_AP), len(PIXEL), "Pixel-level\n(AUROC)")
+merge_metric(1 + len(IMAGE) + len(IMAGE_AP) + len(PIXEL), len(PIXEL_PRO), "Pixel-level\n(AU-PRO)")
 
 # Ours 列浅灰底
 for ridx in range(N_ROWS):
@@ -243,7 +262,11 @@ notes = [
      "– = 原文未报告/未评估（不是 0）。† = 本仓库用官方代码复跑（非原文数字）。"
      "Average = 该块内已报告数据集均值；"
      "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）。"
-     "已报告 37/48 格（77%），缺口均为对手原文未报告；AP / AU-PRO 见 Table 1b。", 7.5),
+     "已报告 54/96 格（56%），缺口均为对手原文未报告。", 7.5),
+    ("AP/AU-PRO 来源：AnomalyDINO 主表直接给 AP+PRO；PromptAD 在附录 F Table 15–18（subset-wise AUPR/PRO），"
+     "正文 Table 1/4 只有 AUROC；SubspaceAD 取自 arXiv v2 同一张表（该表 AUROC 97.1/97.5，与 camera-ready 98.0/97.6 属不同版本，"
+     "camera-ready 未给 AP/PRO）；UniVAD 主表只有 AUC、PFSRN 付费墙且摘要无 AP/PRO → 记 NR。"
+     "Ours 的 AP = image AUPR、AU-PRO = pixel per-region overlap（同一 pinned 命令）。", 7.5),
     ("协议：全部为 1-shot（K=0 实测失败 0.31–0.58，降级为 1-shot）。", 7.5),
     ("来源：PromptAD (CVPR'24) 正文 Table 3/4 + 附录 E Table 9；AnomalyDINO (WACV'25) Table 2/3；"
      "UniVAD (CVPR'25) Table 1；PFSRN (IEEE TASE'26) §V（pixel 在付费墙 Table II）；"
@@ -263,57 +286,3 @@ for text, size in notes:
 
 doc.save(OUT)
 print("saved", OUT)
-
-# ---------------- Table 1b：AP / AU-PRO ----------------
-doc.add_page_break()
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(10)
-p.paragraph_format.space_after = Pt(2)
-r = p.add_run("Table 1b: ")
-set_run_font(r, size=9, bold=True)
-r = p.add_run("Image-level AP and pixel-level AU-PRO（只列原文报告者）。")
-set_run_font(r, size=9, bold=True)
-
-APRO = [
-    ("PromptAD", "MVTec", "97.1", "87.9"),
-    ("PromptAD", "VisA", "88.4", "85.1"),
-    ("AnomalyDINO", "MVTec", "98.2", "92.7"),
-    ("AnomalyDINO", "VisA", "89.0", "92.5"),
-    ("SubspaceAD (arXiv v2)", "MVTec", "98.6", "93.7"),
-    ("SubspaceAD (arXiv v2)", "VisA", "93.1", "93.5"),
-    ("Ours (baseline)", "MVTec", "97.6b", "93.2b"),
-    ("Ours (baseline)", "VisA", "89.1b", "91.6b"),
-    ("Ours (baseline)", "MPDD", "69.0b", "90.9b"),
-    ("Ours (baseline)", "MVTec LOCO", "73.6b", "67.4b"),
-]
-t2 = doc.add_table(rows=1 + len(APRO), cols=4)
-t2.alignment = 1
-set_table_borders(t2)
-cell_margins(t2, left=30, right=30)
-t2.autofit = False
-w2 = [Cm(5.6), Cm(4.4), Cm(3.6), Cm(3.8)]
-for j, w in enumerate(w2):
-    t2.columns[j].width = w
-for j, txt in enumerate(["Method", "Dataset", "Image AP", "Pixel AU-PRO"]):
-    write_cell(t2.cell(0, j), txt, size=8.5, bold=True)
-    add_border(t2.cell(0, j), "bottom", sz="12")
-for i, (m, ds, ap, pro) in enumerate(APRO):
-    ridx = 1 + i
-    write_cell(t2.cell(ridx, 0), m, size=8.5)
-    write_cell(t2.cell(ridx, 1), ds, size=8.5)
-    for j, val in ((2, ap), (3, pro)):
-        bold = val.endswith("b")
-        write_cell(t2.cell(ridx, j), val[:-1] if bold else val, size=8.5, bold=bold)
-for row in t2.rows:
-    for j, cell in enumerate(row.cells):
-        cell.width = w2[j]
-
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(3)
-r = p.add_run("Table 1b 注：UniVAD (CVPR'25) 主表只有 AUC、PFSRN (TASE'26) 付费墙且摘要无 AP/PRO → 记 NR，不列入。"
-              "SubspaceAD 的 AP/PRO 取自 arXiv v2 同一张表（该表 AUROC 为 97.1/97.5，与本表 camera-ready 的 98.0/97.6 属不同版本；"
-              "camera-ready 未给 AP/PRO），故单独标 “arXiv v2”。PromptAD 的 AP/PRO 在附录 F Table 15–18（subset-wise AUPR/PRO），"
-              "正文 Table 1/4 只有 AUROC；AnomalyDINO 在 Table 2/3 主表直接给 AP+PRO。Ours 为本文 1-shot 基线（pinned 命令见主表注），"
-              "AP = image AUPR、AU-PRO = pixel per-region overlap。")
-set_run_font(r, size=7.5, cn=True)
-doc.save(OUT)
