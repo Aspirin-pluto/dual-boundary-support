@@ -20,37 +20,23 @@ METHODS = [
     ("UniVAD", "CVPR'25"),
     ("PFSRN", "TASE'26"),
     ("SubspaceAD", "CVPR'26"),
-    ("WinCLIP", "CVPR'23"),
-    ("VAND", "CVPR'23"),
-    ("AnomalyCLIP", "ICLR'24"),
     ("Ours", "baseline"),
 ]
 
-# 9 个值：PromptAD, AnomalyDINO, UniVAD, PFSRN, SubspaceAD, WinCLIP, VAND, AnomalyCLIP, Ours
+# 6 个值：PromptAD, AnomalyDINO, UniVAD, PFSRN, SubspaceAD, Ours
 IMAGE = [
-    ("MVTec", "94.6", "96.6", "97.8u", "97.8u", "98.0b", "–", "–", "–", "97.0"),
-    ("VisA", "86.9", "87.4", "93.5u", "96.0b", "93.3", "–", "–", "–", "87.8"),
-    ("MPDD", "80.7u", "–", "–", "88.3b", "64.9†", "–", "–", "–", "64.8"),
-    ("MVTec LOCO", "71.2b", "–", "71.0u", "–", "60.3†", "–", "–", "–", "62.4"),
-    ("Average", "90.8", "92.0", "95.7u", "96.9b", "95.7u", "–", "–", "–", "92.4"),
+    ("MVTec", "94.6", "96.6", "97.8u", "97.8u", "98.0b", "97.0"),
+    ("VisA", "86.9", "87.4", "93.5u", "96.0b", "93.3", "87.8"),
+    ("MPDD", "80.7u", "–", "–", "88.3b", "64.9†", "64.8"),
+    ("MVTec LOCO", "71.2b", "–", "71.0u", "–", "60.3†", "62.4"),
+    ("Average", "90.8", "92.0", "95.7u", "96.9b", "95.7u", "92.4"),
 ]
 PIXEL = [
-    ("MVTec", "95.9", "96.8", "96.5", "–", "97.6b", "–", "–", "–", "96.9u"),
-    ("VisA", "96.7", "97.8", "98.2u", "–", "98.3b", "–", "–", "–", "98.0"),
-    ("MPDD", "96.2", "–", "–", "–", "97.0†b", "–", "–", "–", "96.8u"),
-    ("MVTec LOCO", "73.0", "–", "75.1b", "–", "69.5†", "–", "–", "–", "74.1u"),
-    ("Average", "96.3", "97.3", "97.4u", "–", "98.0b", "–", "–", "–", "97.5"),
-]
-IMAGE_MED = [
-    ("BraTS2021", "–", "–", "–", "–", "–", "86.6", "89.3u", "90.3b", "–"),
-    ("Br35H", "–", "–", "–", "–", "–", "80.5", "93.1u", "94.6b", "–"),
-    ("Average", "–", "–", "–", "–", "–", "83.6", "91.2u", "92.5b", "–"),
-]
-PIXEL_MED = [
-    ("ClinicDB", "–", "–", "–", "–", "–", "51.2", "80.5u", "82.9b", "–"),
-    ("Kvasir", "–", "–", "–", "–", "–", "69.7", "75.0u", "78.9b", "–"),
-    ("ColonDB", "–", "–", "–", "–", "–", "70.3", "78.4u", "81.9b", "–"),
-    ("Average", "–", "–", "–", "–", "–", "63.7", "78.0u", "81.2b", "–"),
+    ("MVTec", "95.9", "96.8", "96.5", "–", "97.6b", "96.9u"),
+    ("VisA", "96.7", "97.8", "98.2u", "–", "98.3b", "98.0"),
+    ("MPDD", "96.2", "–", "–", "–", "97.0†b", "96.8u"),
+    ("MVTec LOCO", "73.0", "–", "75.1b", "–", "69.5†", "74.1u"),
+    ("Average", "96.3", "97.3", "97.4u", "–", "98.0b", "97.5"),
 ]
 
 NUM_FONT = "Times New Roman"
@@ -161,7 +147,7 @@ p = doc.add_paragraph()
 p.paragraph_format.space_after = Pt(2)
 r = p.add_run("Table 1: ")
 set_run_font(r, size=10, bold=True)
-r = p.add_run("1-shot industrial and zero-shot medical anomaly detection and localization performance.")
+r = p.add_run("1-shot industrial anomaly detection and localization performance.")
 set_run_font(r, size=10, bold=True)
 
 p = doc.add_paragraph()
@@ -170,8 +156,8 @@ r = p.add_run("Image-level and pixel-level AUROC are reported in percentage. "
               "The best and second-best results are highlighted in bold and underlined, respectively.")
 set_run_font(r, size=9)
 
-N_ROWS = 1 + len(IMAGE) + len(PIXEL) + len(IMAGE_MED) + len(PIXEL_MED)  # 18
-N_COLS = 3 + len(METHODS)  # 12
+N_ROWS = 1 + len(IMAGE) + len(PIXEL)  # 11
+N_COLS = 3 + len(METHODS)  # 9
 table = doc.add_table(rows=N_ROWS, cols=N_COLS)
 table.alignment = 1
 set_table_borders(table)
@@ -180,7 +166,7 @@ table.autofit = False
 
 # 总宽必须留在页面可用宽度内（29.7 - 2*1.5 = 26.7cm），并显式固定列宽：
 # 只设 cell.width 不够，Word 会沿用默认 tblGrid（每列等宽 2.22cm × 12 + 边距 → 溢出页面，右侧列被裁掉）。
-widths = [Cm(1.4), Cm(2.0), Cm(2.6)] + [Cm(2.05)] * len(METHODS)
+widths = [Cm(1.6), Cm(2.2), Cm(2.8)] + [Cm(3.1)] * len(METHODS)
 
 # 固定布局 + 表宽 + 网格列宽（三处一致，Word/LibreOffice 才不会重新分配）
 tblPr = table._tbl.tblPr
@@ -231,14 +217,10 @@ def fill_block(rows, row_start):
 r0 = 1
 fill_block(IMAGE, r0)
 fill_block(PIXEL, r0 + len(IMAGE))
-fill_block(IMAGE_MED, r0 + len(IMAGE) + len(PIXEL))
-fill_block(PIXEL_MED, r0 + len(IMAGE) + len(PIXEL) + len(IMAGE_MED))
 
-# 合并 Domain
-d1 = table.cell(1, 0).merge(table.cell(1 + len(IMAGE) + len(PIXEL) - 1, 0))
+# 合并 Domain（只有一个工业块）
+d1 = table.cell(1, 0).merge(table.cell(N_ROWS - 1, 0))
 write_cell(d1, "Industrial", size=8.5)
-d2 = table.cell(1 + len(IMAGE) + len(PIXEL), 0).merge(table.cell(N_ROWS - 1, 0))
-write_cell(d2, "Medical", size=8.5)
 
 # 合并 Metric
 def merge_metric(start, count, text):
@@ -247,8 +229,6 @@ def merge_metric(start, count, text):
 
 merge_metric(1, len(IMAGE), "Image-level\n(AUROC)")
 merge_metric(1 + len(IMAGE), len(PIXEL), "Pixel-level\n(AUROC)")
-merge_metric(1 + len(IMAGE) + len(PIXEL), len(IMAGE_MED), "Image-level\n(AUROC)")
-merge_metric(1 + len(IMAGE) + len(PIXEL) + len(IMAGE_MED), len(PIXEL_MED), "Pixel-level\n(AUROC)")
 
 # Ours 列浅灰底
 for ridx in range(N_ROWS):
@@ -262,21 +242,16 @@ notes = [
     ("注：粗体 = 该行最优；下划线 = 次优（同分同标；只有一个报告值时不标）。"
      "– = 原文未报告/未评估（不是 0）。† = 本仓库用官方代码复跑（非原文数字）。"
      "Average = 该块内已报告数据集均值；"
-     "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）；"
-     "医学块 image = BraTS2021 + Br35H、pixel = ClinicDB + Kvasir + ColonDB。", 7.5),
-    ("协议：工业块 = 1-shot（K=0 实测失败 0.31–0.58，降级为 1-shot）；医学块 = zero-shot；"
-     "两块协议不同，不可直接横比。", 7.5),
+     "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）。", 7.5),
+    ("协议：全部为 1-shot（K=0 实测失败 0.31–0.58，降级为 1-shot）。", 7.5),
     ("来源：PromptAD (CVPR'24) 正文 Table 3/4 + 附录 E Table 9；AnomalyDINO (WACV'25) Table 2/3；"
      "UniVAD (CVPR'25) Table 1；PFSRN (IEEE TASE'26) §V（pixel 在付费墙 Table II）；"
      "SubspaceAD (CVPR'26) camera-ready 摘要（arXiv 正文 97.1/97.5 与摘要 98.0/97.6 不一致，正文需加注）；"
      "SubspaceAD 的 MPDD 两格为本仓库用官方代码复跑（L/14@256、1-shot、30 视图、seed 42；image 4/6 类 < 0.5，"
-     "已用 max 聚合复测排除聚合法问题）；LOCO 两格同为官方代码复跑（60.3/69.5）；"
-     "医学三列取自 AnomalyCLIP (ICLR'24) Table 2。", 7.5),
+     "已用 max 聚合复测排除聚合法问题）；LOCO 两格同为官方代码复跑（60.3/69.5）。", 7.5),
     ("Ours 为本仓库 1-shot 基线，唯一 pinned 命令：DINOv2-base/14 @448、层 -1..-8、k=1、aug7（1 张正常图 + 7 个增强视图）、"
      "PCA ev 0.99、seed 42、官方代码 third_party/SubspaceAD；五数据集同一命令：MVTec 97.03/96.94、VisA 87.77/97.99、"
-     "MPDD 64.76/96.82、LOCO 62.39/74.12（BTAD 94.21/97.51 未进本表）；1 seed，不是论文方法。"
-     "MVFA-AD (CVPR'24) 在自建 leave-one-out 协议下报 BrainMRI 78.63/90.27、RESC 83.31/92.05，"
-     "划分不同、不可直接比，未并入。", 7.5),
+     "MPDD 64.76/96.82、LOCO 62.39/74.12（BTAD 94.21/97.51 未进本表）；1 seed，不是论文方法。", 7.5),
 ]
 for text, size in notes:
     p = doc.add_paragraph()
