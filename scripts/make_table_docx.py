@@ -167,8 +167,7 @@ set_run_font(r, size=10, bold=True)
 
 p = doc.add_paragraph()
 p.paragraph_format.space_after = Pt(6)
-r = p.add_run("Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage. "
-              "The best and second-best results are highlighted in bold and underlined, respectively.")
+r = p.add_run("Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage.")
 set_run_font(r, size=9)
 
 N_ROWS = 1 + len(IMAGE) + len(IMAGE_AP) + len(PIXEL) + len(PIXEL_PRO)  # 21
