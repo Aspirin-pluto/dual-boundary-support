@@ -12,8 +12,8 @@
 | | | Average | 90.8 | 92.0 | <u>95.7</u> | **96.9** | 95.3 | 92.4 |
 | | Image-level<br>(AP) | MVTec | 97.1 | <u>98.2</u> | – | – | **98.6** | 97.6 |
 | | | VisA | 88.4 | 89.0 | – | – | **93.1** | <u>89.1</u> |
-| | | MPDD | – | 75.8† | – | – | – | <u>69.0</u> |
-| | | MVTec LOCO | – | 75.8† | – | – | – | 73.6 |
+| | | MPDD | – | 75.8† | – | – | 69.0† | <u>69.0</u> |
+| | | MVTec LOCO | – | 75.8† | – | – | 73.6† | 73.6 |
 | | | Average | 92.8 | <u>93.6</u> | – | – | **95.9** | 93.4 |
 | | Pixel-level<br>(AUROC) | MVTec | 95.9 | 96.8 | 96.5 | – | **97.5** | <u>96.9</u> |
 | | | VisA | 96.7 | 97.8 | **98.2** | – | **98.2** | <u>98.0</u> |
@@ -22,11 +22,11 @@
 | | | Average | 96.3 | 97.3 | 97.4 | – | **97.9** | 97.5 |
 | | Pixel-level<br>(AU-PRO) | MVTec | 87.9 | <u>92.7</u> | – | – | **93.7** | 93.2 |
 | | | VisA | 85.1 | <u>92.5</u> | – | – | **93.5** | 91.6 |
-| | | MPDD | – | <u>90.4†</u> | – | – | – | **90.9** |
-| | | MVTec LOCO | – | **88.3†** | – | – | – | <u>67.4</u> |
+| | | MPDD | – | <u>90.4†</u> | – | – | 90.9† | **90.9** |
+| | | MVTec LOCO | – | **88.3†** | – | – | 67.4† | <u>67.4</u> |
 | | | Average | 86.5 | <u>92.6</u> | – | – | **93.6** | 92.4 |
 
-**注**：粗体 = 行最优；下划线 = 次优（同分同标；单值不标）。`–` = 原文未报告（非 0）；`†` = 本仓库用官方代码复跑（不参与 Average）。Average = MVTec + VisA 均值；已报告 62/96 格（64.6%）。全部 1-shot。来源：PromptAD (CVPR'24) Table 3/4、附录 E/F；AnomalyDINO (WACV'25) Table 2/3 + 本仓复跑 MPDD/LOCO；UniVAD (CVPR'25) Table 1；PFSRN (TASE'26) §V；SubspaceAD (CVPR'26) camera-ready Table 1（97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要旧值 98.0/97.6 属同一论文两版不一致，正文需加注）。UniVAD/PFSRN 原文无 AP/PRO；PromptAD 的 MPDD/LOCO AP/PRO 原文未报告。Ours：本仓库 1-shot 基线（非论文方法），pinned 命令 DINOv2-base/14@448、层 -1..-8、k=1、aug7、PCA ev 0.99、seed 42、官方代码；四数据集 AUROC/AP/Pixel AUROC/AU-PRO：MVTec 97.03/97.58/96.94/93.16，VisA 87.77/89.12/97.99/91.60，MPDD 64.76/69.04/96.82/90.86，LOCO 62.39/73.58/74.12/67.41。
+**注**：粗体 = 行最优；下划线 = 次优（同分同标；单值不标）。`–` = 原文未报告（非 0）；`†` = 本仓库用官方代码复跑（不参与 Average）。Average = MVTec + VisA 均值；已报告 66/96 格（68.8%）。全部 1-shot。来源：PromptAD (CVPR'24) Table 3/4、附录 E/F；AnomalyDINO (WACV'25) Table 2/3 + 本仓复跑 MPDD/LOCO；UniVAD (CVPR'25) Table 1；PFSRN (TASE'26) §V；SubspaceAD (CVPR'26) camera-ready Table 1（97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要旧值 98.0/97.6 属同一论文两版不一致，正文需加注）。UniVAD/PFSRN 原文无 AP/PRO；PromptAD 的 MPDD/LOCO AP/PRO 原文未报告。Ours：本仓库 1-shot 基线（非论文方法），pinned 命令 DINOv2-base/14@448、层 -1..-8、k=1、aug7、PCA ev 0.99、seed 42、官方代码；四数据集 AUROC/AP/Pixel AUROC/AU-PRO：MVTec 97.03/97.58/96.94/93.16，VisA 87.77/89.12/97.99/91.60，MPDD 64.76/69.04/96.82/90.86，LOCO 62.39/73.58/74.12/67.41。
 
 ## 逐列来源
 
@@ -34,7 +34,7 @@
 - **AnomalyDINO (WACV'25)**：MVTec 96.6/96.8、VisA 87.4/97.8，原文 Table 2/3；AP/PRO 同表直接给（98.2/92.7、89.0/92.5）。MPDD 原文未评，本仓用官方代码复跑（DINOv2-S/14@672、1-shot、faiss CPU）：image AUROC 74.5†、AP 75.8†、pixel AUROC 96.4†、AU-PRO 90.4†。MVTec LOCO 原文也未评；本仓复跑 image AUROC 63.4†、AP 75.8†（全集），pixel 91.1†、AU-PRO 88.3†（只对有掩码的结构异常子集计算；每类约 82–140 张无掩码的逻辑异常图被跳过，故 pixel 与人家的全集口径不同）。
 - **UniVAD (CVPR'25)**：Table 1 的 1-normal-shot：MVTec 97.8/96.5、VisA 93.5/98.2、LOCO 71.0/75.1；只有 AUC，无 AP/PRO。
 - **PFSRN (IEEE TASE 2026, vol.23, 5953–5967)**：image-only：MVTec 97.8、VisA 96.0、MPDD 88.3；pixel 在付费墙 Table II，未取到；backbone 未公开；无 AP/PRO。
-- **SubspaceAD (CVPR'26)**：MVTec/VisA = camera-ready **Table 1** 的 1-shot（5 seeds）：97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要仍写 98.0/97.6（旧值，正文脚注说明）。MPDD 两格 = 本仓库用官方代码（L/14@256、1-shot、30 视图、PCA ev 0.99、seed 42）跑：image 64.9† / pixel 97.0†；其中 4/6 类 image AUROC < 0.5（bracket_black 0.4468、bracket_brown 0.4600、bracket_white 0.5389、connector 0.4976），已用 `--img_score_agg max` 复测（0.4661）排除聚合法问题，属 1-shot 下 MPDD test_good 的域偏移，不能当官方数字。MVTec LOCO 两格 = 同一官方代码（60.3† / 69.5†）：逻辑异常不是局部纹理异常，PCA 重建天然弱，5 类 image 0.52–0.70、pixel 0.52–0.86。
+- **SubspaceAD (CVPR'26)**：MVTec/VisA = camera-ready **Table 1** 的 1-shot（5 seeds）：97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要仍写 98.0/97.6（旧值，正文脚注说明）。MPDD 两格 = 本仓库用官方代码（L/14@256、1-shot、30 视图、PCA ev 0.99、seed 42）跑：image 64.9† / pixel 97.0†；其中 4/6 类 image AUROC < 0.5（bracket_black 0.4468、bracket_brown 0.4600、bracket_white 0.5389、connector 0.4976），已用 `--img_score_agg max` 复测（0.4661）排除聚合法问题，属 1-shot 下 MPDD test_good 的域偏移，不能当官方数字。AP/AU-PRO 四格来自同一条 pinned 复跑（MPDD 69.0†/90.9†、LOCO 73.6†/67.4†）。MVTec LOCO 两格 = 同一官方代码（60.3† / 69.5†）：逻辑异常不是局部纹理异常，PCA 重建天然弱，5 类 image 0.52–0.70、pixel 0.52–0.86。
 - **Ours (baseline)**：本仓库 1-shot 基线，**唯一 pinned 命令**：DINOv2-**base**/14 @448；层 -1..-8；k=1；aug7（1 张正常图 + 7 个增强视图：hflip/vflip/rotate/color_jitter/affine）；PCA ev 0.99；seed 42；官方代码 `third_party/SubspaceAD`。五数据集全部用这一条命令跑：MVTec 97.03/97.58/96.94/93.16、VisA 87.77/89.12/97.99/91.60、MPDD 64.76/69.04/96.82/90.86、MVTec LOCO 62.39/73.58/74.12/67.41（AuROC/AP/AUROC/AU-PRO；BTAD 94.21/97.51，未进本表）。1 seed；不是论文方法，最终替换。
 
 ## 与老师表格的差距（诚实清单）
