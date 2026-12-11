@@ -258,8 +258,7 @@ for row in table.rows:
 
 notes = [
     ("注：粗体 = 行最优；下划线 = 次优；– = 原文未报告（非 0）；† = 本仓库用官方代码复跑；"
-     "Average = MVTec + VisA 均值；已报告 54/96 格（56%）。", 7.5),
-    ("Ours 为 1-shot 基线（非论文方法）；来源、复跑命令与逐格出处见 docs/tables/T1_big_table.md。", 7.5),
+     "Average = MVTec + VisA 均值；已报告 54/96 格（56%）。Ours 为 1-shot 基线（非论文方法）。", 7.5),
 ]
 for text, size in notes:
     p = doc.add_paragraph()
