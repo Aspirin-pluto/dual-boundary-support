@@ -258,24 +258,14 @@ for row in table.rows:
         cell.width = widths[j]
 
 notes = [
-    ("注：粗体 = 该行最优；下划线 = 次优（同分同标；只有一个报告值时不标）。"
-     "– = 原文未报告/未评估（不是 0）。† = 本仓库用官方代码复跑（非原文数字）。"
-     "Average = 该块内已报告数据集均值；"
-     "工业块 = MVTec + VisA（MPDD/LOCO 覆盖不足，不进均值）。"
-     "已报告 54/96 格（56%），缺口均为对手原文未报告。", 7.5),
-    ("AP/AU-PRO 来源：AnomalyDINO 主表直接给 AP+PRO；PromptAD 在附录 F Table 15–18（subset-wise AUPR/PRO），"
-     "正文 Table 1/4 只有 AUROC；SubspaceAD 取自 arXiv v2 同一张表（该表 AUROC 97.1/97.5，与 camera-ready 98.0/97.6 属不同版本，"
-     "camera-ready 未给 AP/PRO）；UniVAD 主表只有 AUC、PFSRN 付费墙且摘要无 AP/PRO → 记 NR。"
-     "Ours 的 AP = image AUPR、AU-PRO = pixel per-region overlap（同一 pinned 命令）。", 7.5),
-    ("协议：全部为 1-shot（K=0 实测失败 0.31–0.58，降级为 1-shot）。", 7.5),
-    ("来源：PromptAD (CVPR'24) 正文 Table 3/4 + 附录 E Table 9；AnomalyDINO (WACV'25) Table 2/3；"
-     "UniVAD (CVPR'25) Table 1；PFSRN (IEEE TASE'26) §V（pixel 在付费墙 Table II）；"
-     "SubspaceAD (CVPR'26) camera-ready 摘要（arXiv 正文 97.1/97.5 与摘要 98.0/97.6 不一致，正文需加注）；"
-     "SubspaceAD 的 MPDD 两格为本仓库用官方代码复跑（L/14@256、1-shot、30 视图、seed 42；image 4/6 类 < 0.5，"
-     "已用 max 聚合复测排除聚合法问题）；LOCO 两格同为官方代码复跑（60.3/69.5）。", 7.5),
-    ("Ours 为本仓库 1-shot 基线，唯一 pinned 命令：DINOv2-base/14 @448、层 -1..-8、k=1、aug7（1 张正常图 + 7 个增强视图）、"
-     "PCA ev 0.99、seed 42、官方代码 third_party/SubspaceAD；五数据集同一命令：MVTec 97.03/96.94、VisA 87.77/97.99、"
-     "MPDD 64.76/96.82、LOCO 62.39/74.12（BTAD 94.21/97.51 未进本表）；1 seed，不是论文方法。", 7.5),
+    ("注：粗体 = 行最优；下划线 = 次优（同分同标；单值不标）。– = 原文未报告（非 0）；† = 本仓库用官方代码复跑；"
+     "Average = MVTec + VisA 均值；已报告 54/96 格（56%）。全部 1-shot。", 7.5),
+    ("来源：PromptAD (CVPR'24) Table 3/4、附录 E/F；AnomalyDINO (WACV'25) Table 2/3；UniVAD (CVPR'25) Table 1；"
+     "PFSRN (TASE'26) §V；SubspaceAD (CVPR'26) camera-ready（AP/PRO 取自 arXiv v2；两版 AUROC 97.1/97.5 vs 98.0/97.6 不一致）。"
+     "UniVAD/PFSRN 原文无 AP/PRO，记 NR。", 7.5),
+    ("Ours：本仓库 1-shot 基线（非论文方法），pinned 命令 DINOv2-base/14@448、层 -1..-8、k=1、aug7、PCA ev 0.99、seed 42、官方代码；"
+     "四数据集 AUROC/AP/Pixel AUROC/AU-PRO：MVTec 97.03/97.58/96.94/93.16，VisA 87.77/89.12/97.99/91.60，"
+     "MPDD 64.76/69.04/96.82/90.86，LOCO 62.39/73.58/74.12/67.41。", 7.5),
 ]
 for text, size in notes:
     p = doc.add_paragraph()
