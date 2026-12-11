@@ -258,14 +258,9 @@ for row in table.rows:
         cell.width = widths[j]
 
 notes = [
-    ("注：粗体 = 行最优；下划线 = 次优（同分同标；单值不标）。– = 原文未报告（非 0）；† = 本仓库用官方代码复跑；"
-     "Average = MVTec + VisA 均值；已报告 54/96 格（56%）。全部 1-shot。", 7.5),
-    ("来源：PromptAD (CVPR'24) Table 3/4、附录 E/F；AnomalyDINO (WACV'25) Table 2/3；UniVAD (CVPR'25) Table 1；"
-     "PFSRN (TASE'26) §V；SubspaceAD (CVPR'26) camera-ready（AP/PRO 取自 arXiv v2；两版 AUROC 97.1/97.5 vs 98.0/97.6 不一致）。"
-     "UniVAD/PFSRN 原文无 AP/PRO，记 NR。", 7.5),
-    ("Ours：本仓库 1-shot 基线（非论文方法），pinned 命令 DINOv2-base/14@448、层 -1..-8、k=1、aug7、PCA ev 0.99、seed 42、官方代码；"
-     "四数据集 AUROC/AP/Pixel AUROC/AU-PRO：MVTec 97.03/97.58/96.94/93.16，VisA 87.77/89.12/97.99/91.60，"
-     "MPDD 64.76/69.04/96.82/90.86，LOCO 62.39/73.58/74.12/67.41。", 7.5),
+    ("注：粗体 = 行最优；下划线 = 次优；– = 原文未报告（非 0）；† = 本仓库用官方代码复跑；"
+     "Average = MVTec + VisA 均值；已报告 54/96 格（56%）。", 7.5),
+    ("Ours 为 1-shot 基线（非论文方法）；来源、复跑命令与逐格出处见 docs/tables/T1_big_table.md。", 7.5),
 ]
 for text, size in notes:
     p = doc.add_paragraph()
