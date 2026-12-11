@@ -29,3 +29,7 @@ pip-*/
 # --- external official repos (clone separately, pin commit + patch) ---
 /external/
 /dinov2_l
+
+# research scratch dirs (per-paper extraction notes, not deliverables)
+_promptad/
+_uniVAD/
