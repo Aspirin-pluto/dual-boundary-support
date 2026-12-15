@@ -23,4 +23,4 @@ CSV：`runs/subspacead_loco_256/.../benchmark_results.csv`
 ## 判定
 - LOCO 的逻辑异常（数量/结构变化）不是局部纹理异常，PCA 重建类方法天然弱；这不是实现 bug，是方法假设与数据集不匹配。
 - 与 UniVAD 71.0/75.1、PromptAD 71.2/73.0 相比，SubspaceAD 1-shot 在 LOCO 明显更低。
-- 进表方式：60.3† / 69.5†，脚注 our run + 协议；不用于 Average。
+- 进表方式（2026-12-15 统一）：四格 image AUROC / image AP / pixel AUROC / AU-PRO = 60.3† / 76.0† / 69.5† / 61.9†（CSV 原值 0.6029 / 0.7601 / 0.6949 / 0.6188），脚注 our run + 协议；不用于 Average。

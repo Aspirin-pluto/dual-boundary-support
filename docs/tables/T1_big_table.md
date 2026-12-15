@@ -3,11 +3,6 @@
 > Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage. The best and second-best results are highlighted in bold and underlined, respectively.
 > 表形对齐老师给的参考表：Domain / Metric / Dataset 三列 + 方法列 + Ours 列 + 每块 Average 行。本表只保留工业块（1-shot）；老师表的医学块（zero-shot）不并入，避免协议混排。
 
-# Table 1: 1-shot industrial anomaly detection and localization performance
-
-> Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage. The best and second-best results are highlighted in bold and underlined, respectively.
-> 表形对齐老师给的参考表：Domain / Metric / Dataset 三列 + 方法列 + Ours 列 + 每块 Average 行。本表只保留工业块（1-shot）；老师表的医学块（zero-shot）不并入，避免协议混排。
-
 | Domain | Metric | Dataset | PromptAD<br>(CVPR'24) | AnomalyDINO<br>(WACV'25) | UniVAD<br>(CVPR'25) | INP-Former<br>(CVPR'25) | SubspaceAD<br>(CVPR'26) | Ours<br>(baseline) |
 |---|---|---|---|---|---|---|---|---|
 | Industrial | Image-level<br>(AUROC) | MVTec | 94.6 | 96.6 | **97.8** | 96.6 | <u>97.1</u> | 97.0 |
@@ -17,8 +12,8 @@
 |  |  | Average | 90.8 | 92.0 | **95.7** | 94.0 | <u>95.3</u> | 92.4 |
 |  | Image-level<br>(AP) | MVTec | 97.1 | <u>98.2</u> | – | <u>98.2</u> | **98.6** | 97.6 |
 |  |  | VisA | 88.4 | 89.0 | – | <u>92.2</u> | **93.1** | 89.1 |
-|  |  | MPDD | – | **75.8†** | – | – | <u>69.0†</u> | <u>69.0</u> |
-|  |  | MVTec LOCO | – | **75.8†** | – | – | <u>73.6†</u> | <u>73.6</u> |
+|  |  | MPDD | – | **75.8†** | – | – | 68.2† | <u>69.0</u> |
+|  |  | MVTec LOCO | – | <u>75.8†</u> | – | – | **76.0†** | 73.6 |
 |  |  | Average | 92.8 | 93.6 | – | <u>95.2</u> | **95.9** | 93.4 |
 |  | Pixel-level<br>(AUROC) | MVTec | 95.9 | 96.8 | 96.5 | <u>97.0</u> | **97.5** | 96.9 |
 |  |  | VisA | 96.7 | 97.8 | **98.2** | 96.3 | **98.2** | <u>98.0</u> |
@@ -27,8 +22,8 @@
 |  |  | Average | 96.3 | 97.3 | 97.4 | 96.7 | **97.9** | <u>97.5</u> |
 |  | Pixel-level<br>(AU-PRO) | MVTec | 87.9 | 92.7 | – | 92.6 | **93.7** | <u>93.2</u> |
 |  |  | VisA | 85.1 | <u>92.5</u> | – | 89.5 | **93.5** | 91.6 |
-|  |  | MPDD | – | <u>90.4†</u> | – | – | **90.9†** | **90.9** |
-|  |  | MVTec LOCO | – | **88.3†** | – | – | <u>67.4†</u> | <u>67.4</u> |
+|  |  | MPDD | – | <u>90.4†</u> | – | – | 89.3† | **90.9** |
+|  |  | MVTec LOCO | – | **88.3†** | – | – | 61.9† | <u>67.4</u> |
 |  |  | Average | 86.5 | <u>92.6</u> | – | 91.1 | **93.6** | 92.4 |
 
 **注**：粗体 = 行最优；下划线 = 次优（同分同标；单值不标）。`–` = 原文未报告（非 0）；`†` = 本仓库用官方代码复跑（不参与 Average）。Average = MVTec + VisA 均值；已报告 74/96 格（77.1%）。全部 1-shot。来源：PromptAD (CVPR'24) Table 3/4、附录 E/F；AnomalyDINO (WACV'25) Table 2/3 + 本仓复跑 MPDD/LOCO；UniVAD (CVPR'25) Table 1；INP-Former (CVPR'25) 附录 Table S6（1-shot：96.6/98.2/97.0/92.6、91.4/92.2/96.3/89.5）；SubspaceAD (CVPR'26) camera-ready Table 1（97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要旧值 98.0/97.6 属同一论文两版不一致，正文需加注）。UniVAD 原文无 AP/PRO；PromptAD 的 MPDD/LOCO AP/PRO 原文未报告。Ours：本仓库 1-shot 基线（非论文方法），pinned 命令 DINOv2-base/14@448、层 -1..-8、k=1、aug7、PCA ev 0.99、seed 42、官方代码；四数据集 AUROC/AP/Pixel AUROC/AU-PRO：MVTec 97.03/97.58/96.94/93.16，VisA 87.77/89.12/97.99/91.60，MPDD 64.76/69.04/96.82/90.86，LOCO 62.39/73.58/74.12/67.41。
@@ -39,8 +34,23 @@
 - **AnomalyDINO (WACV'25)**：MVTec 96.6/96.8、VisA 87.4/97.8，原文 Table 2/3；AP/PRO 同表直接给（98.2/92.7、89.0/92.5）。MPDD 原文未评，本仓用官方代码复跑（DINOv2-S/14@672、1-shot、faiss CPU）：image AUROC 74.5†、AP 75.8†、pixel AUROC 96.4†、AU-PRO 90.4†。MVTec LOCO 原文也未评；本仓复跑 image AUROC 63.4†、AP 75.8†（全集），pixel 91.1†、AU-PRO 88.3†（只对有掩码的结构异常子集计算；每类约 82–140 张无掩码的逻辑异常图被跳过，故 pixel 与人家的全集口径不同）。
 - **UniVAD (CVPR'25)**：Table 1 的 1-normal-shot：MVTec 97.8/96.5、VisA 93.5/98.2、LOCO 71.0/75.1；只有 AUC，无 AP/PRO。
 - **INP-Former (CVPR'25)**：附录 Table S6（1-shot，官方代码 github.com/luow23/INP-Former）：MVTec 96.6/98.2/97.0/92.6、VisA 91.4/92.2/96.3/89.5（I-AUROC/I-AP/P-AUROC/AU-PRO）；MPDD/LOCO 原文未评。
-- **SubspaceAD (CVPR'26)**：MVTec/VisA = camera-ready **Table 1** 的 1-shot（5 seeds）：97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要仍写 98.0/97.6（旧值，正文脚注说明）。MPDD 两格 = 本仓库用官方代码（L/14@256、1-shot、30 视图、PCA ev 0.99、seed 42）跑：image 64.9† / pixel 97.0†；其中 4/6 类 image AUROC < 0.5（bracket_black 0.4468、bracket_brown 0.4600、bracket_white 0.5389、connector 0.4976），已用 `--img_score_agg max` 复测（0.4661）排除聚合法问题，属 1-shot 下 MPDD test_good 的域偏移，不能当官方数字。AP/AU-PRO 四格来自同一条 pinned 复跑（MPDD 69.0†/90.9†、LOCO 73.6†/67.4†）。MVTec LOCO 两格 = 同一官方代码（60.3† / 69.5†）：逻辑异常不是局部纹理异常，PCA 重建天然弱，5 类 image 0.52–0.70、pixel 0.52–0.86。
-- **Ours (baseline)**：本仓库 1-shot 基线，**唯一 pinned 命令**：DINOv2-**base**/14 @448；层 -1..-8；k=1；aug7（1 张正常图 + 7 个增强视图：hflip/vflip/rotate/color_jitter/affine）；PCA ev 0.99；seed 42；官方代码 `third_party/SubspaceAD`。五数据集全部用这一条命令跑：MVTec 97.03/97.58/96.94/93.16、VisA 87.77/89.12/97.99/91.60、MPDD 64.76/69.04/96.82/90.86、MVTec LOCO 62.39/73.58/74.12/67.41（AuROC/AP/AUROC/AU-PRO；BTAD 94.21/97.51，未进本表）。1 seed；不是论文方法，最终替换。
+- **SubspaceAD (CVPR'26)**：MVTec/VisA = camera-ready **Table 1** 的 1-shot（5 seeds）：97.1/98.6/97.5/93.7、93.4/93.1/98.2/93.5；摘要仍写 98.0/97.6（旧值，正文脚注说明）。MPDD/LOCO 四格 = 本仓库用官方代码同一配置（DINOv2-L/14 with registers @256、1-shot、30 视图、PCA ev 0.99、seed 42）跑：MPDD 64.9†/68.2†/97.0†/89.3†，LOCO 60.3†/76.0†/69.5†/61.9†（顺序 image AUROC / image AP / pixel AUROC / AU-PRO；CSV：`runs/subspacead_mpdd_256/mpdd_mean_layers-12-13-14-15-16-17-18_res256_docrop0_score-reconstruction_clahe0_c4cf9724/benchmark_results.csv`、`runs/subspacead_loco_256/mvtec_loco_mean_layers-12-13-14-15-16-17-18_res256_docrop0_score-reconstruction__6661f3e2/benchmark_results.csv`）。其中 MPDD 4/6 类 image AUROC < 0.5（bracket_black 0.4468、bracket_brown 0.4600、bracket_white 0.5389、connector 0.4976），已用 `--img_score_agg max` 复测（0.4661）排除聚合法问题，属 1-shot 下 MPDD test_good 的域偏移，不能当官方数字。原表中的 MPDD 69.0†/90.9†、LOCO 73.6†/67.4†（AP/AU-PRO）来自 res448 pinned（Ours baseline 配置），已从本行移除。LOCO 的逻辑异常不是局部纹理异常，PCA 重建天然弱，5 类 image 0.52–0.70、pixel 0.52–0.86。
+- **Ours (baseline)**：本仓库 1-shot 基线，**唯一 pinned 命令**：DINOv2-**base**/14 @448；层 -1..-8；k=1；aug7（1 张正常图 + 7 个增强视图：hflip/vflip/rotate/color_jitter/affine）；PCA ev 0.99；seed 42；官方代码 `third_party/SubspaceAD`。五数据集全部用这一条命令跑：MVTec 97.03/97.58/96.94/93.16、VisA 87.77/89.12/97.99/91.60、MPDD 64.76/69.04/96.82/90.86、MVTec LOCO 62.39/73.58/74.12/67.41（AuROC/AP/AUROC/AU-PRO；BTAD 94.21/97.51，未进本表）。T1 的 LOCO 62.4/74.1 取自本 pinned CSV 的 0.6239/0.7412；`runs/ours_loco_448` 的 63.12/73.64 属另一条非 pinned 运行，不进入本表。1 seed；不是论文方法，最终替换。
+
+## HOLD 处置记录（2026-12-15，config 统一）
+
+审计包 `audit/T1_conflicts.csv` 的 6 个 HOLD 单元全部处置如下；数字均来自 `benchmark_results.csv`，seed 42。
+
+| 审计 HOLD 单元 | 原值 | 处置后 | 来源 CSV / 依据 |
+|---|---:|---:|---|
+| image_AUROC LOCO Ours_base | 62.4 | **62.4（不变）** | `runs/baselines/subspacead_1shot_res448_pinned_loco_20261211_002958.csv` = 0.6239；`runs/ours_loco_448` 的 63.12 是另一条非 pinned 运行，不采用 |
+| image_AP MPDD SubspaceAD | 69.0 | **68.2†** | `runs/subspacead_mpdd_256/.../benchmark_results.csv` = 0.6815 |
+| image_AP LOCO SubspaceAD | 73.6 | **76.0†** | `runs/subspacead_loco_256/.../benchmark_results.csv` = 0.7601 |
+| pixel_AUROC LOCO Ours_base | 74.1 | **74.1（不变）** | pinned CSV = 0.7412；`runs/ours_loco_448` 的 73.64 是另一条运行，不采用 |
+| AU-PRO MPDD SubspaceAD | 90.9 | **89.3†** | res256 MPDD CSV = 0.8934 |
+| AU-PRO LOCO SubspaceAD | 67.4 | **61.9†** | res256 LOCO CSV = 0.6188 |
+
+口径：SubspaceAD† 的 MPDD/LOCO 四格统一采用官方代码默认配置（DINOv2-L/14 with registers @256、1-shot、30 views、PCA ev=0.99、seed 42），不再混入 res448 pinned 数（原 69.0/90.9、73.6/67.4 来自 `runs/baselines/subspacead_1shot_res448_pinned_*`，那是 Ours baseline 所用配置）。Ours 行继续采用 pinned res448 四指标（MPDD 64.76/69.04/96.82/90.86；LOCO 62.39/73.58/74.12/67.41）。
 
 ## 与老师表格的差距（诚实清单）
 

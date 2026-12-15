@@ -34,4 +34,4 @@ CSV：`runs/subspacead_mpdd_256/mpdd_mean_layers-12-13-14-15-16-17-18_res256_doc
 ## 异常与判定
 - 4/6 类 image AUROC < 0.5（好图得分反而高）。已用 `--img_score_agg max` 复测 bracket_black：0.4661，排除 top-1% 聚合问题。
 - 判定：1-shot 下 MPDD 的 test_good 与唯一支持图存在光照/姿态域偏移，正常图残差更高；像素级定位正常。**这是官方代码在 1-shot 协议下的真实结果，不是 bug，也不能当原文数字**。
-- 进表方式：image 64.9† / pixel 97.0†，脚注写明 our run + 协议；不用于 Average。
+- 进表方式（2026-12-15 统一）：四格 image AUROC / image AP / pixel AUROC / AU-PRO = 64.9† / 68.2† / 97.0† / 89.3†（CSV 原值 0.6489 / 0.6815 / 0.9697 / 0.8934），脚注写明 our run + 协议；不用于 Average。
