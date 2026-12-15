@@ -1,0 +1,14 @@
+{
+  "config": "audit_oracle_mpdd_anomalydino",
+  "description": "B-line diagnostic upper-bound probe: oracle block reranking on saved AnomalyDINO MPDD maps (seed 0). Formalised reproducibility run; not a trained method.",
+  "run_output": "runs/audit/oracle_mpdd_anomalydino.json",
+  "args": {
+    "maps": "third_party/AnomalyDINO/results_MPDD/dinov2_vits14_672/1-shot_preprocess=agnostic/anomaly_maps/seed=0",
+    "data": "data/mpdd_mvtec",
+    "metrics": "third_party/AnomalyDINO/results_MPDD/dinov2_vits14_672/1-shot_preprocess=agnostic/metrics_seed=0.json",
+    "resolution": 448,
+    "block": 28,
+    "seed": 0,
+    "out": "runs/audit/oracle_mpdd_anomalydino.json"
+  }
+}
