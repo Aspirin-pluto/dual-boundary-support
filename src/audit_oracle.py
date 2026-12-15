@@ -213,7 +213,7 @@ class Truth:
             rr = r[r[:, 2] == k]
             a["n_" + g] = len(rr)
             if len(rr):
-                a["Gap_" + g] = (r[:, 0] - r[:, 1]).mean()
+                a["Gap_" + g] = (rr[:, 0] - rr[:, 1]).mean()
         if ref_thr is None:
             ref_thr = neg[int(0.99 * (len(neg) - 1))]
         stats = []

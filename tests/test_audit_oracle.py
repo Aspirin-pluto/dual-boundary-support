@@ -66,6 +66,26 @@ def test_top_one_percent():
     check("top_one_percent", abs(A.top(s) - 99.0) < 1e-12)
 
 
+def test_size_bin_gap_uses_bin_rows():
+    """Regression: each size bin must average only its own band rows."""
+    y = np.zeros((3, 64, 64), bool)
+    y[1, 20:22, 20:22] = True
+    y[2, 20:26, 20:26] = True
+    truth = A.Truth(y)
+    maps = np.zeros((3, 64, 64), np.float32)
+    maps[1][y[1]] = 10
+    maps[2][y[2]] = 10
+    for i, sl, b, c, g in truth.bands:
+        if i == 2:
+            flat = maps[i][sl].ravel()
+            flat[c] = 10
+            maps[i][sl] = flat.reshape(maps[i][sl].shape)
+    res, _ = truth.evaluate(maps, np.zeros(3))
+    check("size_bin_gap_rows", abs(res["Gap_small"] - 90.0) < 1e-9
+          and abs(res["Gap_medium"] - 0.0) < 1e-9,
+          f"got small={res.get('Gap_small')} medium={res.get('Gap_medium')}")
+
+
 if __name__ == "__main__":
     for fn in (
         test_blocks_roundtrip,
@@ -73,6 +93,7 @@ if __name__ == "__main__":
         test_oracle_prioritises_small_component,
         test_weighted_areas_perfect,
         test_top_one_percent,
+        test_size_bin_gap_uses_bin_rows,
     ):
         fn()
     print(f"OK {len(PASSED)} checks: {', '.join(PASSED)}")
