@@ -1,0 +1,78 @@
+{
+  "experiment": "gate1_strongbase_pcb3",
+  "date": "2026-12-17",
+  "purpose": "Gate 1 feasibility: test whether a stronger official SubspaceAD configuration (DINOv2 reg-large or giant, official layers -12..-18, 30 views, PCA 0.99) gives a clear Image-AUROC signal on VisA class pcb3 before any full evaluation.",
+  "dataset": "VisA_pytorch/1cls",
+  "class": "pcb3",
+  "seed": 42,
+  "k_shot": 1,
+  "metric_reference": {
+    "project_pinned_baseline_B14_448_aug7": {
+      "image_auroc": 0.7531,
+      "image_ap": 0.7850,
+      "pixel_auroc": 0.9493,
+      "au_pro": 0.7721
+    }
+  },
+  "attempts": [
+    {
+      "run": "visa_pcb3_lreg256_v2",
+      "model_ckpt": "data/tools/dinov2-reg-large",
+      "image_res": 256,
+      "layers": "-12,-13,-14,-15,-16,-17,-18",
+      "aug_count": 30,
+      "pca_ev": 0.99,
+      "batch_size": 4,
+      "status": "completed",
+      "result_csv": "runs/gate1_strongbase/visa_pcb3_lreg256_v2/official/benchmark_results.csv",
+      "log": "runs/gate1_strongbase/visa_pcb3_lreg256_v2.log",
+      "metrics": {"image_auroc": 0.6880, "image_ap": 0.7005, "pixel_auroc": 0.9271, "au_pro": 0.7777},
+      "timing": "201 test images; 13.8696 s total inference; 14.49 img/s (batch 4); full command ~34 s wall"
+    },
+    {
+      "run": "visa_pcb3_giant672",
+      "model_ckpt": "data/tools/dinov2-giant-clean",
+      "image_res": 672,
+      "layers": "-12,-13,-14,-15,-16,-17,-18",
+      "aug_count": 30,
+      "pca_ev": 0.99,
+      "batch_size": 1,
+      "status": "oom",
+      "log": "runs/gate1_strongbase/visa_pcb3_giant672.log",
+      "error": "RuntimeError: CUDA driver error: out of memory (attention matmul)"
+    },
+    {
+      "run": "visa_pcb3_giant448",
+      "model_ckpt": "data/tools/dinov2-giant-clean",
+      "image_res": 448,
+      "layers": "-12,-13,-14,-15,-16,-17,-18",
+      "aug_count": 30,
+      "pca_ev": 0.99,
+      "batch_size": 1,
+      "status": "aborted_too_slow",
+      "log": "runs/gate1_strongbase/visa_pcb3_giant448.log",
+      "timing_note": "~11 s per PCA pass iteration; ~8.5 s/test image; projected >28 min for 201 images"
+    },
+    {
+      "run": "visa_pcb3_lreg672",
+      "model_ckpt": "data/tools/dinov2-reg-large",
+      "image_res": 672,
+      "layers": "-12,-13,-14,-15,-16,-17,-18",
+      "aug_count": 30,
+      "pca_ev": 0.99,
+      "batch_size": 1,
+      "status": "aborted_too_slow",
+      "log": "runs/gate1_strongbase/visa_pcb3_lreg672.log",
+      "timing_note": "PCA passes ~3.5 s/it (31 it each); test inference started 3.7 s/image and degraded to ~31 s/image by image 33/201; full class projected >1 h"
+    }
+  ],
+  "environment": {
+    "python": "C:/Users/28405/miniconda3/envs/dbnd/python.exe",
+    "gpu": "RTX 4060 Laptop 8GB",
+    "dbs_run_name": "official",
+    "hf_hub_offline": "1",
+    "wrapper": "experiments/gate1_strongbase/run_official_subspacead.py",
+    "wrapper_note": "executes unmodified third_party/SubspaceAD/main.py with only the NumPy 2.x np.trapz compatibility alias"
+  },
+  "conclusion": "L-reg@256 gives lower image metrics than the B/14@448 baseline on pcb3 (68.80/70.05 vs 75.31/78.50) while AU-PRO is +0.56; official G/14@672 is OOM on the 8GB GPU, and feasible high-resolution configurations are too slow for a full class (>28 min to >1 h) or have not completed. No positive Gate 1 signal was established on this machine; a full strong-backbone evaluation is not feasible in the current compute budget."
+}
