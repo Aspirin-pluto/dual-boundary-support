@@ -80,6 +80,7 @@ def main():
     args = ap.parse_args()
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
     cache = Path(cfg["cache_root"])
+    classes = list(cfg.get("classes", CLASSES))
     repo_root = Path(__file__).resolve().parents[2]
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo_root, text=True).strip()
@@ -89,7 +90,7 @@ def main():
 
     class_rows = []
     feature_names = None
-    for cls in CLASSES:
+    for cls in classes:
         p = cache / cls
         scores = np.load(p / "scores.npy")
         labels = np.load(p / "labels.npy").astype(int)
@@ -182,8 +183,8 @@ def main():
             "dataset": cfg["dataset"],
             "detector": cfg["detector"],
             "cache_root": str(cache),
-            "classes": CLASSES,
-            "n_classes": len(CLASSES),
+            "classes": classes,
+            "n_classes": len(classes),
             "n_images": int(sum(r["n"] for r in class_rows)),
             "cv_folds": cfg["cv_folds"],
         },

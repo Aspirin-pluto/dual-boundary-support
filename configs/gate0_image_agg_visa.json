@@ -1,0 +1,13 @@
+{
+  "experiment": "gate0_image_agg_visa",
+  "purpose": "Gate 0 diagnostic: image-level aggregation headroom on cached official SubspaceAD VisA score maps; labels used only for evaluation and cross-validated oracle diagnostic, never to construct a score.",
+  "dataset": "VisA (1cls)",
+  "detector": "SubspaceAD project-pinned official; DINOv2-B/14@448; k=1; aug7; seed=42",
+  "classes": ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4", "pipe_fryum"],
+  "cache_root": "C:/Users/28405/Documents/deepseek-harness/default-workspace/tmp/k1_audit/visa_ad_42",
+  "output": "runs/gate0_image_agg_visa.json",
+  "top_fractions_percent": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10],
+  "fixed_top_k": [1, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000],
+  "cv_folds": 5,
+  "cv_model": "StandardScaler + LogisticRegression(C=1.0, max_iter=2000, class_weight=balanced, solver=liblinear)"
+}
