@@ -1,0 +1,27 @@
+{
+  "name": "local_subspace_lreg256_k128_full",
+  "purpose": "ICMR 2027 positive-method candidate: LocalSubspaceAD-style local PCA mixture on official SubspaceAD features",
+  "implementation": "experiments/local_subspace/local_subspace_probe.py (our reimplementation; no official code found for arXiv:2611.32424)",
+  "backbone": "data/tools/dinov2-reg-large",
+  "image_res": 256,
+  "layers": [-12, -13, -14, -15, -16, -17, -18],
+  "agg_method": "mean",
+  "support_views": "reference + 30 rotate augmentations (aug_count=30, aug_list=rotate)",
+  "seed": 42,
+  "k": 128,
+  "tau": 0.99,
+  "min_cluster": 20,
+  "kmeans_n_init": 1,
+  "batch_size": 4,
+  "score_mode": "min",
+  "datasets": ["MVTec AD 15 classes", "VisA 12 classes"],
+  "reference_protocol": "pinned MVTec AD / VisA 42 support references from tmp/k1_audit READY.json",
+  "same_backbone_global_baseline": "local_subspace_probe.py --k 1 (same backbone, resolution, layers, 30 rotations); baseline runs in runs/local_subspace/*_l256_k1_*.json",
+  "primary_results": {
+    "MVTec_AD_15class_mean_k128": {"image_auroc": 0.9543, "image_ap": 0.9767, "pixel_auroc": 0.9659, "au_pro": 0.9177},
+    "MVTec_AD_15class_mean_k1": {"image_auroc": 0.9238, "image_ap": 0.9551, "pixel_auroc": 0.9693, "au_pro": 0.9112},
+    "VisA_12class_mean_k128": {"image_auroc": 0.9138, "image_ap": 0.9241, "pixel_auroc": 0.9737, "au_pro": 0.9026},
+    "VisA_12class_mean_k1": {"image_auroc": 0.9007, "image_ap": 0.9105, "pixel_auroc": 0.9742, "au_pro": 0.9023}
+  },
+  "notes": "Local-subspace mixture improves image AUROC/AP strongly and AU-PRO slightly over same-backbone global; pixel AUROC is -0.34 (MVTec) and -0.05 (VisA). Cluster-normalized scoring and simple global-local alpha fusion were tested and were not better; not used."
+}

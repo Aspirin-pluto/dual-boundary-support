@@ -60,6 +60,12 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--score-batch-size", type=int, default=4096)
     ap.add_argument("--kmeans-n-init", type=int, default=1)
+    ap.add_argument(
+        "--score-mode",
+        choices=["min", "norm"],
+        default="min",
+        help="min: LocalSubspaceAD-style raw min residual; norm: min residual normalized by each cluster's support in-cluster residual scale",
+    )
     ap.add_argument("--out", required=True)
     return ap.parse_args()
 
@@ -139,23 +145,40 @@ def main() -> None:
         r = min(r, vt.shape[0])
         basis = vt[:r].T.astype(np.float32)  # (D, r)
         components.append((mu.astype(np.float32), basis))
+
+    # Per-cluster support residual scale (in-cluster mean squared residual), used only in "norm" mode.
+    scales = []
+    for c, (mu, basis) in enumerate(components):
+        xk = support_tokens[labels == c].astype(np.float32)
+        xc = xk - mu
+        d2 = (xc * xc).sum(1)
+        if basis.shape[1] > 0:
+            proj = xc @ basis
+            d2 = d2 - (proj * proj).sum(1)
+        d2 = np.maximum(d2, 0.0)
+        s = float(np.mean(d2))
+        scales.append(s if s > 1e-12 else 1.0)
     print(f"[fit] KMeans/PCA done in {time.perf_counter()-t1:.1f}s; clusters={len(components)}; "
           f"r_stats min/median/max={np.min([c[1].shape[1] for c in components])}/"
           f"{np.median([c[1].shape[1] for c in components])}/{np.max([c[1].shape[1] for c in components])}", flush=True)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    comp_t = [(torch.from_numpy(mu).to(device), torch.from_numpy(b).to(device)) for mu, b in components]
+    comp_t = [
+        (torch.from_numpy(mu).to(device), torch.from_numpy(b).to(device),
+         1.0 if args.score_mode == "min" else s)
+        for (mu, b), s in zip(components, scales)
+    ]
 
     def score_tokens(tok: np.ndarray) -> np.ndarray:
         x = torch.from_numpy(tok.astype(np.float32, copy=False)).to(device)
         best = None
-        for mu, b in comp_t:
+        for mu, b, scale in comp_t:
             xc = x - mu
             d2 = (xc * xc).sum(1)
             if b.shape[1] > 0:
                 proj = xc @ b
                 d2 = d2 - (proj * proj).sum(1)
-            d2 = torch.clamp(d2, min=0.0)
+            d2 = torch.clamp(d2, min=0.0) / scale
             best = d2 if best is None else torch.minimum(best, d2)
         return best.cpu().numpy()
 
@@ -199,6 +222,7 @@ def main() -> None:
         "ref": Path(ref_path).name,
         "seed": args.seed,
         "method": "our reimplementation of LocalSubspaceAD (arXiv:2611.32424): K-means local PCA mixture, min residual; official SubspaceAD feature extractor",
+        "score_mode": args.score_mode,
         "config": vars(args),
         "support_tokens": int(n),
         "k_requested": int(args.k),
