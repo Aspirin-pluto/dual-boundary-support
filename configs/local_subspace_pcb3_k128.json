@@ -1,0 +1,37 @@
+{
+  "experiment": "local_subspace_pcb3_k128",
+  "date": "2026-12-17",
+  "purpose": "First probe of a LocalSubspaceAD-style local PCA mixture (our reimplementation of arXiv:2611.32424) on VisA pcb3 with the project-pinned SubspaceAD B/14@448 1-shot baseline pipeline.",
+  "method_status": "our reimplementation; official LocalSubspaceAD code was not found in CLendering/SubspaceAD at probe time",
+  "reference": {
+    "dataset": "VisA_pytorch/1cls",
+    "category": "pcb3",
+    "support_file": "0226.JPG",
+    "support_choice": "same 1-shot reference as local baseline cache tmp/k1_audit/visa_ad_42 (seed 42)"
+  },
+  "config": {
+    "model_ckpt": "data/tools/dinov2-base",
+    "image_res": 448,
+    "layers": "-1,-2,-3,-4,-5,-6,-7,-8",
+    "agg_method": "mean",
+    "aug_list": ["hflip", "vflip", "rotate", "color_jitter", "affine"],
+    "aug_count": 7,
+    "seed": 42,
+    "pca_variance_tau": 0.99,
+    "K": 128,
+    "min_cluster": 20,
+    "kmeans_n_init": 1,
+    "batch_size": 4,
+    "score_batch_size": 4096,
+    "img_score_agg": "mtop1p"
+  },
+  "baseline_reference_metrics": {
+    "source": "tmp/k1_audit/visa_ad_42/pcb3 and T1 local baseline (official SubspaceAD B/14@448, aug7, seed42)",
+    "image_auroc": 0.7531,
+    "image_ap": 0.7850,
+    "pixel_auroc": 0.9493,
+    "au_pro": 0.7721
+  },
+  "command": "C:\\Users\\28405\\miniconda3\\envs\\dbnd\\python.exe experiments\\local_subspace\\local_subspace_probe.py --dataset visa --data-root data/VisA_pytorch/1cls --category pcb3 --ref 0226.JPG --model-ckpt data/tools/dinov2-base --image-res 448 --layers=-1,-2,-3,-4,-5,-6,-7,-8 --aug-count 7 --aug-list hflip vflip rotate color_jitter affine --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 4 --kmeans-n-init 1 --out runs/local_subspace/visa_pcb3_k128_seed42.json",
+  "outputs": ["runs/local_subspace/visa_pcb3_k128_seed42.json"]
+}
