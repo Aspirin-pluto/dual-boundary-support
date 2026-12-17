@@ -1,0 +1,54 @@
+{
+  "name": "local_subspace_global_local_fusion_b448_aug7_validation",
+  "date": "2026-12-17",
+  "status": "validation; negative on MVTec image metrics, small positive on VisA at alpha=0.01",
+  "method": "global PCA (K=1) residual + alpha * local KMeans-PCA (K=128) residual; median support residual normalization; official SubspaceAD feature extractor/post-processing/metrics",
+  "scripts": [
+    "experiments/local_subspace/local_subspace_fusion_probe.py",
+    "experiments/local_subspace/summarize_fusion.py"
+  ],
+  "data_root": {
+    "mvtec_ad": "data/mvtec_ad/mvtech_anomaly_detection",
+    "visa": "data/VisA_pytorch/1cls"
+  },
+  "support_refs": {
+    "mvtec_ad": "tmp/k1_audit/mvtec_ad_42/READY.json",
+    "visa": "tmp/k1_audit/visa_ad_42/READY.json"
+  },
+  "model_ckpt": "data/tools/dinov2-base",
+  "image_res": 448,
+  "layers": "-1,-2,-3,-4,-5,-6,-7,-8",
+  "aug_count": 7,
+  "aug_list": ["hflip", "vflip", "rotate", "color_jitter", "affine"],
+  "aug_exception": "transistor aug_count=0",
+  "seed": 42,
+  "k_local": 128,
+  "tau": 0.99,
+  "min_cluster": 20,
+  "batch_size": 4,
+  "alphas": [0.0, 0.01, 0.02, 0.05],
+  "combine": "linear",
+  "command_template": "python experiments/local_subspace/local_subspace_fusion_probe.py --dataset {dataset} --data-root {data_root} --category {category} --ref {ref} --model-ckpt data/tools/dinov2-base --image-res 448 --layers=-1,-2,-3,-4,-5,-6,-7,-8 --aug-count {aug} --aug-list hflip vflip rotate color_jitter affine --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 4 --alphas 0.0,0.01,0.02,0.05 --combine linear --out runs/local_subspace/fusion_b448_{prefix}_{category}.json",
+  "n": {"mvtec_ad": 15, "visa": 12},
+  "results_summary": {
+    "mvtec_ad": {
+      "alpha_0": {"image_auroc": 96.9166, "image_ap": 97.5543, "pixel_auroc": 96.9294, "au_pro": 93.1181},
+      "alpha_0.01": {"image_auroc": 96.0729, "image_ap": 96.2487, "pixel_auroc": 96.9473, "au_pro": 93.2147},
+      "alpha_0.02": {"image_auroc": 95.7786, "image_ap": 95.9346, "pixel_auroc": 96.9394, "au_pro": 93.2481},
+      "alpha_0.05": {"image_auroc": 95.5368, "image_ap": 95.7641, "pixel_auroc": 96.8916, "au_pro": 93.2452}
+    },
+    "visa": {
+      "alpha_0": {"image_auroc": 87.8694, "image_ap": 89.3630, "pixel_auroc": 97.9885, "au_pro": 91.6472},
+      "alpha_0.01": {"image_auroc": 88.1569, "image_ap": 89.4648, "pixel_auroc": 98.0480, "au_pro": 91.6792},
+      "alpha_0.02": {"image_auroc": 88.2141, "image_ap": 89.4274, "pixel_auroc": 98.0594, "au_pro": 91.6032},
+      "alpha_0.05": {"image_auroc": 88.0455, "image_ap": 89.0592, "pixel_auroc": 98.0221, "au_pro": 91.3039}
+    },
+    "average": {
+      "alpha_0": {"image_auroc": 92.3930, "image_ap": 93.4587, "pixel_auroc": 97.4589, "au_pro": 92.3826},
+      "alpha_0.01": {"image_auroc": 92.1149, "image_ap": 92.8568, "pixel_auroc": 97.4976, "au_pro": 92.4470},
+      "alpha_0.02": {"image_auroc": 91.9963, "image_ap": 92.6810, "pixel_auroc": 97.4994, "au_pro": 92.4256},
+      "alpha_0.05": {"image_auroc": 91.7911, "image_ap": 92.4116, "pixel_auroc": 97.4568, "au_pro": 92.2746}
+    }
+  },
+  "notes": "Baseline alpha=0 reproduces T1 Ours baseline averages (92.4/93.4/97.5/92.4) closely. Unlike the DINOv2-L/14-reg@256 sweep, alpha>0 reduces MVTec image AUROC/AP substantially; VisA alpha=0.01 is slightly positive on all four metrics. This config-dependent result must not be reported as a robust method gain."
+}
