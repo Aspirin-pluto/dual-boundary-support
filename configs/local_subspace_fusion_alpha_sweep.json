@@ -1,0 +1,37 @@
+{
+  "name": "local_subspace_global_local_fusion_alpha_sweep",
+  "date": "2026-12-17",
+  "status": "exploration; positive candidate on MVTec AD + VisA with DINOv2-L/14-reg @256",
+  "method": "global PCA (K=1) residual + alpha * local KMeans-PCA (K=128) residual, both normalized by median support residual; official SubspaceAD feature extractor, pre/post-process, metrics",
+  "scripts": [
+    "experiments/local_subspace/local_subspace_fusion_probe.py",
+    "experiments/local_subspace/summarize_fusion.py"
+  ],
+  "data_root": {
+    "mvtec_ad": "data/mvtec_ad/mvtech_anomaly_detection",
+    "visa": "data/VisA_pytorch/1cls"
+  },
+  "support_refs": {
+    "mvtec_ad": "tmp/k1_audit/mvtec_ad_42/READY.json",
+    "visa": "tmp/k1_audit/visa_ad_42/READY.json"
+  },
+  "model_ckpt": "data/tools/dinov2-reg-large",
+  "image_res": 256,
+  "layers": "-12,-13,-14,-15,-16,-17,-18",
+  "aug_count": 30,
+  "aug_list": ["rotate"],
+  "seed": 42,
+  "k_local": 128,
+  "tau": 0.99,
+  "min_cluster": 20,
+  "batch_size": 4,
+  "alphas": [0.0, 0.005, 0.01, 0.02, 0.05],
+  "combine": "linear",
+  "command_template": "python experiments/local_subspace/local_subspace_fusion_probe.py --dataset {dataset} --data-root {data_root} --category {category} --ref {ref} --model-ckpt data/tools/dinov2-reg-large --image-res 256 --layers=-12,-13,-14,-15,-16,-17,-18 --aug-count 30 --aug-list rotate --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 4 --alphas 0.0,0.005,0.01,0.02,0.05 --combine linear --out runs/local_subspace/fusion_alpha_{prefix}_{category}.json",
+  "results_summary": {
+    "mvtec_ad": {"n": 15, "alpha_0": {"image_auroc": 92.3786, "image_ap": 95.5125, "pixel_auroc": 96.9266, "au_pro": 91.1232}, "alpha_0.02": {"image_auroc": 94.2109, "image_ap": 96.6416, "pixel_auroc": 96.9950, "au_pro": 91.8233}},
+    "visa": {"n": 12, "alpha_0": {"image_auroc": 90.0714, "image_ap": 91.0447, "pixel_auroc": 97.4232, "au_pro": 90.2324}, "alpha_0.02": {"image_auroc": 91.9714, "image_ap": 92.6928, "pixel_auroc": 97.6108, "au_pro": 90.9849}},
+    "average": {"alpha_0": {"image_auroc": 91.2250, "image_ap": 93.2786, "pixel_auroc": 97.1749, "au_pro": 90.6778}, "alpha_0.02": {"image_auroc": 93.0911, "image_ap": 94.6672, "pixel_auroc": 97.3029, "au_pro": 91.4041}, "delta_alpha_0.02": {"image_auroc": 1.8661, "image_ap": 1.3886, "pixel_auroc": 0.1280, "au_pro": 0.7263}}
+  },
+  "notes": "Alpha=0 equals the same-backbone K=1 global SubspaceAD baseline in this pipeline. The fusion is training-free; alpha=0.02 was selected on MVTec AD and applied unchanged to VisA. B/14@448 aug7 four-class sanity check also showed positive deltas at alpha=0.01/0.02 except a -0.0014 pixel AUROC on pill at alpha=0.02."
+}

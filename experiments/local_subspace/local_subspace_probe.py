@@ -62,10 +62,12 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--kmeans-n-init", type=int, default=1)
     ap.add_argument(
         "--score-mode",
-        choices=["min", "norm"],
+        choices=["min", "norm", "top2", "softmin"],
         default="min",
-        help="min: LocalSubspaceAD-style raw min residual; norm: min residual normalized by each cluster's support in-cluster residual scale",
+        help="min: LocalSubspaceAD-style raw min residual; norm: min residual normalized by cluster support residual; top2: mean of two smallest residuals; softmin: softmin over normalized residuals",
     )
+    ap.add_argument("--tta", choices=["none", "hflip"], default="none", help="test-time horizontal-flip averaging of token score maps")
+    ap.add_argument("--image-norm", choices=["none", "zscore"], default="none", help="per-image token-map normalization before upsampling")
     ap.add_argument("--out", required=True)
     return ap.parse_args()
 
@@ -171,7 +173,7 @@ def main() -> None:
 
     def score_tokens(tok: np.ndarray) -> np.ndarray:
         x = torch.from_numpy(tok.astype(np.float32, copy=False)).to(device)
-        best = None
+        vals = []
         for mu, b, scale in comp_t:
             xc = x - mu
             d2 = (xc * xc).sum(1)
@@ -179,8 +181,17 @@ def main() -> None:
                 proj = xc @ b
                 d2 = d2 - (proj * proj).sum(1)
             d2 = torch.clamp(d2, min=0.0) / scale
-            best = d2 if best is None else torch.minimum(best, d2)
-        return best.cpu().numpy()
+            vals.append(d2)
+        stack = torch.stack(vals, 0)
+        if args.score_mode == "top2":
+            k = min(2, stack.shape[0])
+            out = torch.topk(stack, k=k, largest=False, dim=0).values.mean(0)
+        elif args.score_mode == "softmin":
+            temp = 0.25
+            out = -temp * torch.logsumexp(-stack / temp, dim=0)
+        else:
+            out = stack.min(0).values
+        return out.cpu().numpy()
 
     img_scores, img_labels, px_scores, px_gts, maps, gts = [], [], [], [], [], []
     t2 = time.perf_counter()
@@ -196,8 +207,25 @@ def main() -> None:
         for j in range(0, flat.shape[0], args.score_batch_size):
             scores[j : j + args.score_batch_size] = score_tokens(flat[j : j + args.score_batch_size])
         score_maps = scores.reshape(bsz, hp, wp)
+        if args.tta == "hflip":
+            flipped = []
+            for im in batch_pil:
+                im2 = im.copy()
+                im2 = im2.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                flipped.append(im2)
+            tokens2, (h_p2, w_p2), _ = extractor.extract_tokens(flipped, args.image_res, layers, "mean", [], False, False, 0)
+            flat2 = tokens2.reshape(-1, c)
+            scores2 = np.empty(flat2.shape[0], dtype=np.float32)
+            for j in range(0, flat2.shape[0], args.score_batch_size):
+                scores2[j : j + args.score_batch_size] = score_tokens(flat2[j : j + args.score_batch_size])
+            maps2 = scores2.reshape(bsz, hp, wp)[:, :, ::-1]
+            if maps2.shape == score_maps.shape:
+                score_maps = 0.5 * (score_maps + maps2)
         for j in range(bsz):
-            amap = post_process_map(score_maps[j], args.image_res)
+            sm = score_maps[j]
+            if args.image_norm == "zscore":
+                sm = (sm - float(sm.mean())) / (float(sm.std()) + 1e-8)
+            amap = post_process_map(sm, args.image_res)
             is_anomaly = ("good" not in str(batch_paths[j])) and ("Normal" not in str(batch_paths[j]))
             img_score = topk_mean(amap, frac=0.01)
             img_scores.append(float(img_score))

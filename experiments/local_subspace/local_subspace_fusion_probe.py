@@ -40,6 +40,9 @@ def parse():
     ap.add_argument("--min-cluster", type=int, default=20)
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--alphas", default="0,0.25,0.5,0.75,1.0", help="weight on local score; 0=global only, 1=local only")
+    ap.add_argument("--combine", choices=["linear", "gate_switch", "gate_add", "gate_global"], default="linear")
+    ap.add_argument("--q", type=float, default=0.0, help="normalized local-residual gate threshold; 0 => 99th percentile of normalized support residuals")
+    ap.add_argument("--gq", type=float, default=0.95, help="support quantile for the normalized global-residual gate used by gate_global")
     ap.add_argument("--out", required=True)
     return ap.parse_args()
 
@@ -123,7 +126,9 @@ def main():
     r_l = residuals(support, local_comps, device)
     scale_g = float(np.median(r_g) + 1e-8)
     scale_l = float(np.median(r_l) + 1e-8)
-    print(f"[fit] tokens={n} dim={d} grid={grid} global_scale={scale_g:.4g} local_scale={scale_l:.4g}", flush=True)
+    gate_q = float(args.q) if args.q > 0 else float(np.quantile(r_l / scale_l, 0.99))
+    gate_g_q = float(np.quantile(r_g / scale_g, args.gq))
+    print(f"[fit] tokens={n} dim={d} grid={grid} global_scale={scale_g:.4g} local_scale={scale_l:.4g} gate_q={gate_q:.4g} gate_g_q={gate_g_q:.4g}", flush=True)
     alphas = [float(x) for x in args.alphas.split(",")]
     per_alpha = {a: {"img": [], "lbl": [], "px": [], "gt": [], "maps": []} for a in alphas}
     test_imgs = [Image.open(p).convert("RGB") for p in test_paths]
@@ -136,7 +141,14 @@ def main():
         for j in range(bs):
             is_anom = ("good" not in str(paths[j])) and ("Normal" not in str(paths[j]))
             for a in alphas:
-                raw = (1 - a) * dg[j] + a * dl[j]
+                if args.combine == "linear":
+                    raw = (1 - a) * dg[j] + a * dl[j]
+                elif args.combine == "gate_switch":
+                    raw = np.where(dl[j] > gate_q, dl[j], dg[j])
+                elif args.combine == "gate_global":
+                    raw = dg[j] + np.where(dg[j] > gate_g_q, a * dl[j], 0.0)
+                else:
+                    raw = dg[j] + np.where(dl[j] > gate_q, dl[j], 0.0)
                 amap = post_process_map(raw.astype(np.float32), args.image_res)
                 per_alpha[a]["img"].append(float(topk_mean(amap, frac=0.01)))
                 per_alpha[a]["lbl"].append(1 if is_anom else 0)
