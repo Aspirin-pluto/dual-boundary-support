@@ -21,6 +21,51 @@ from subspacead.data.datasets import get_dataset_handler  # noqa: E402
 from subspacead.data.transforms import get_augmentation_transform  # noqa: E402
 from subspacead.post_process.scoring import post_process_map  # noqa: E402
 from main import compute_aupro, topk_mean  # noqa: E402
+from transformers import AutoImageProcessor, AutoModel  # noqa: E402
+
+
+class FastFeatureExtractor:
+    """Same DINOv2 weights/processor/layer aggregation as official FeatureExtractor,
+    but skips output_attentions (not needed by our method) and uses SDPA attention
+    when available. Token features should match the official extractor up to
+    insignificant floating-point differences."""
+
+    def __init__(self, model_ckpt):
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = torch.device(device)
+        self.processor = AutoImageProcessor.from_pretrained(model_ckpt)
+        self.model = AutoModel.from_pretrained(model_ckpt).eval().to(self.device)
+        try:
+            self.model.set_attn_implementation("sdpa")
+        except Exception:
+            pass
+
+    @torch.no_grad()
+    def extract_tokens(self, pil_imgs, res, layers, agg_method, grouped_layers=None, docrop=False, use_clahe=False, dino_saliency_layer=0):
+        if docrop or use_clahe:
+            raise ValueError("FastFeatureExtractor supports only docrop=False, use_clahe=False")
+        size = {"height": res, "width": res}
+        inputs = self.processor(
+            images=pil_imgs, return_tensors="pt", do_resize=True, size=size,
+            do_center_crop=False, crop_size=size,
+        ).to(self.device)
+        outputs = self.model(**inputs, output_hidden_states=True, output_attentions=False)
+        hs = outputs.hidden_states
+        cfg = self.model.config
+        ps = cfg.patch_size
+        num_reg = getattr(cfg, "num_register_tokens", 0)
+        drop_front = 1 + num_reg
+        hp, wp = res // ps, res // ps
+        n_expected = hp * wp
+        bs = inputs.pixel_values.shape[0]
+        feats = [hs[li][:, drop_front:drop_front + n_expected, :].reshape(bs, hp, wp, -1) for li in layers]
+        if agg_method == "mean":
+            fused = torch.stack(feats, dim=0).mean(dim=0)
+        elif agg_method == "concat":
+            fused = torch.cat(feats, dim=-1)
+        else:
+            raise ValueError(f"Unsupported agg_method {agg_method}")
+        return fused.cpu().numpy(), (hp, wp), None
 
 
 def parse():
@@ -43,6 +88,7 @@ def parse():
     ap.add_argument("--combine", choices=["linear", "gate_switch", "gate_add", "gate_global"], default="linear")
     ap.add_argument("--q", type=float, default=0.0, help="normalized local-residual gate threshold; 0 => 99th percentile of normalized support residuals")
     ap.add_argument("--gq", type=float, default=0.95, help="support quantile for the normalized global-residual gate used by gate_global")
+    ap.add_argument("--fast-attn", action="store_true", help="use FastFeatureExtractor (SDPA, no attentions) instead of official eager FeatureExtractor; token features are the same weights/processor mean-pool")
     ap.add_argument("--out", required=True)
     return ap.parse_args()
 
@@ -108,7 +154,7 @@ def main():
     aug = get_augmentation_transform(args.aug_list, args.image_res) if args.aug_count > 0 else None
     ref_img = Image.open(ref_path).convert("RGB")
     support_imgs = [ref_img] + ([aug(ref_img) for _ in range(args.aug_count)] if aug else [])
-    extractor = FeatureExtractor(args.model_ckpt)
+    extractor = FastFeatureExtractor(args.model_ckpt) if args.fast_attn else FeatureExtractor(args.model_ckpt)
     layers = [int(x) for x in args.layers.split(",")]
     def extract(imgs):
         toks = []

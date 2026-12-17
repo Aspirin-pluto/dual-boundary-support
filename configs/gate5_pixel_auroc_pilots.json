@@ -1,0 +1,33 @@
+{
+  "name": "gate5_pixel_auroc_pilots_lreg448",
+  "date": "2026-12-17",
+  "model": "data/tools/dinov2-reg-large",
+  "image_res": 448,
+  "seed": 42,
+  "pilot_categories": ["mvtec_ad/metal_nut", "mvtec_ad/transistor", "visa/pcb3"],
+  "pilots": {
+    "alpha_tail_layers_-12..-18": {
+      "script": "experiments/local_subspace/local_subspace_fusion_probe.py",
+      "alphas": [0.0, 0.1, 0.2, 0.3, 1.0],
+      "files": "runs/local_subspace/pilot_alpha_tail_lreg448_*.json",
+      "note": "Higher alpha helps image on transistor/pcb3 but degrades metal_nut pixel/AU-PRO; not a uniform fix."
+    },
+    "dual_backbone_b14_global_lreg_local": {
+      "script": "experiments/local_subspace/dual_backbone_fusion_probe.py",
+      "global_model": "data/tools/dinov2-base",
+      "global_layers": "-1..-8",
+      "global_aug_count": 7,
+      "local_layers": "-12..-18",
+      "alphas": [0.0, 0.02, 0.05, 0.1, 0.3],
+      "files": "runs/local_subspace/pilot_dual_backbone_*.json",
+      "note": "Image/AU-PRO improve on pcb3 and transistor, pixel AUROC slightly drops there; metal_nut pixel improves strongly."
+    },
+    "last8_layers_-1..-8": {
+      "script": "experiments/local_subspace/local_subspace_fusion_probe.py",
+      "alphas": [0.0, 0.02, 0.05, 0.1],
+      "files": "runs/local_subspace/pilot_lreg448_last8_*.json",
+      "note": "pcb3/transistor improve strongly vs -12..-18; metal_nut slightly lower; full sweep needed."
+    }
+  },
+  "fast_extractor": "local_subspace_fusion_probe.py --fast-attn uses same model/processor/layer mean pooling, skips output_attentions and uses SDPA when available; alpha=0 matched official FeatureExtractor on pcb3 exactly, but local KMeans can show small drift (pcb3 last8 alpha=0.05: 83.13 slow vs 83.93 fast image AUROC)."
+}
