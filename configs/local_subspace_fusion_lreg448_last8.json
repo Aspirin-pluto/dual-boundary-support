@@ -1,0 +1,30 @@
+{
+  "name": "local_subspace_fusion_lreg448_last8_full",
+  "date": "2026-12-17",
+  "goal": "Full 27-class validation of last-8-layer L-reg@448 local-subspace global fusion against the card-4 -12..-18 full result and T1 Ours baseline.",
+  "model_ckpt": "data/tools/dinov2-reg-large",
+  "datasets": {
+    "mvtec_ad": {"root": "data/mvtec_ad/mvtech_anomaly_detection", "ready_json": "tmp_k1_audit_READY/mvtec_ad_42/READY.json", "classes": 15},
+    "visa": {"root": "data/VisA_pytorch/1cls", "ready_json": "tmp_k1_audit_READY/visa_ad_42/READY.json", "classes": 12}
+  },
+  "args": {
+    "image_res": 448,
+    "layers": "-1,-2,-3,-4,-5,-6,-7,-8",
+    "aug_count": 30,
+    "aug_list": "rotate",
+    "seed": 42,
+    "k": 128,
+    "tau": 0.99,
+    "min_cluster": 20,
+    "batch_size": 2,
+    "alphas": [0.0, 0.02, 0.05, 0.1],
+    "combine": "linear"
+  },
+  "input_reference": "1-shot reference image per category from the frozen READY.json support rows",
+  "config_sha_note": "seed=42, augmentation global RNG seeded once (s42) as in card-4 config; comparator -12..-18 full run uses configs/local_subspace_fusion_lreg448.json",
+  "acceptance": {
+    "relative": "weighted delta vs alpha=0 positive on all four metrics",
+    "absolute": "weighted Pixel AUROC >= 97.465 and no regression of the other three below 93.3638/94.5752/93.6674",
+    "fallback": "if not met, retain -12..-18 alpha=0.05 as the positive result and stop layer-selection experiments"
+  }
+}
