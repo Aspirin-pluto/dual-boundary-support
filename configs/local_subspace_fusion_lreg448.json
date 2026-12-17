@@ -1,0 +1,39 @@
+{
+  "name": "local_subspace_global_local_fusion_lreg448_full",
+  "date": "2026-12-17",
+  "status": "running; gate: all four weighted metrics positive vs alpha=0 and absolute weighted >= T1 Ours baseline",
+  "method": "global PCA (K=1) residual + alpha * local KMeans-PCA (K=128) residual; median support residual normalization; official SubspaceAD feature extractor/post-processing/metrics",
+  "scripts": [
+    "experiments/local_subspace/local_subspace_fusion_probe.py",
+    "experiments/local_subspace/summarize_fusion.py"
+  ],
+  "data_root": {
+    "mvtec_ad": "data/mvtec_ad/mvtech_anomaly_detection",
+    "visa": "data/VisA_pytorch/1cls"
+  },
+  "support_refs": {
+    "mvtec_ad": "tmp/k1_audit/mvtec_ad_42/READY.json",
+    "visa": "tmp/k1_audit/visa_ad_42/READY.json"
+  },
+  "model_ckpt": "data/tools/dinov2-reg-large",
+  "image_res": 448,
+  "layers": "-12,-13,-14,-15,-16,-17,-18",
+  "aug_count": 30,
+  "aug_list": ["rotate"],
+  "seed": 42,
+  "k_local": 128,
+  "tau": 0.99,
+  "min_cluster": 20,
+  "batch_size": 2,
+  "alphas": [0.0, 0.01, 0.02, 0.05],
+  "combine": "linear",
+  "command_template": "python experiments/local_subspace/local_subspace_fusion_probe.py --dataset {dataset} --data-root {data_root} --category {category} --ref {ref} --model-ckpt data/tools/dinov2-reg-large --image-res 448 --layers=-12,-13,-14,-15,-16,-17,-18 --aug-count 30 --aug-list rotate --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 2 --alphas 0.0,0.01,0.02,0.05 --combine linear --out runs/local_subspace/fusion_lreg448_{prefix}_{category}.json",
+  "n": {"mvtec_ad": 15, "visa": 12},
+  "pilot": "toothbrush at alpha=0.05 improves all four metrics (+0.28pp I-AUROC, +0.07pp I-AP, +0.28pp P-AUROC, +1.71pp AU-PRO over alpha=0)",
+  "acceptance": [
+    "weighted avg delta all four metrics > 0 vs alpha=0",
+    "MVTec and VisA Image AUROC/AP not below alpha=0",
+    "weighted avg absolute >= T1 Ours baseline 92.4/93.4/97.5/92.4",
+    "class wins >= 9/15 on MVTec and >= 7/12 on VisA"
+  ]
+}
