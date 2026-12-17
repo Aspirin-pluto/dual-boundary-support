@@ -1,0 +1,30 @@
+{
+  "name": "local_subspace_fusion_lreg448_seed_repro",
+  "date": "2026-12-17",
+  "goal": "Reproducibility check of final positive config with additional seeds 0 and 1; seed 42 is the existing full run.",
+  "model_ckpt": "data/tools/dinov2-reg-large",
+  "args": {
+    "image_res": 448,
+    "layers": "-12,-13,-14,-15,-16,-17,-18",
+    "aug_count": 30,
+    "aug_list": "rotate",
+    "k": 128,
+    "tau": 0.99,
+    "min_cluster": 20,
+    "batch_size": 2,
+    "alphas": [0.0, 0.01, 0.02, 0.05],
+    "combine": "linear"
+  },
+  "seeds": [0, 1],
+  "output_template": "runs/local_subspace/seeds/seed{seed}/fusion_lreg448_{mvtec|visa}_{category}.json",
+  "reference": "1-shot support rows fixed from frozen READY.json; seed changes augmentation draw and KMeans random state only",
+  "seed42_reference_result": {
+    "weighted": {"image_auroc": 93.3638, "image_ap": 94.5752, "pixel_auroc": 97.2873, "au_pro": 93.6674},
+    "delta_vs_alpha0": {"image_auroc": 1.5819, "image_ap": 1.2278, "pixel_auroc": 0.3155, "au_pro": 0.9221}
+  },
+  "acceptance": {
+    "seed_agreement": "at least 2 of 3 seeds positive on all four weighted deltas",
+    "absolute": "at least 2 of 3 seeds reach >=3/4 metrics of T1 Ours baseline (92.4/93.4/97.5/92.4)",
+    "failure": "if seeds reverse, keep config but lower stability claim in paper; no further seeding"
+  }
+}
