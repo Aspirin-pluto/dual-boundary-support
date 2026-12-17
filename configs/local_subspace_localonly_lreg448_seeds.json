@@ -1,0 +1,37 @@
+{
+  "name": "local_subspace_localonly_lreg448_seeds",
+  "date": "2026-12-18",
+  "goal": "Evaluate the local-only endpoint (alpha=1) of the calibrated global-local fusion on the same support, features, and seeds as the final GLSF configuration. The local branch follows the LocalSubspaceAD recipe (k-means partition + per-cluster PCA + minimum residual); no official LocalSubspaceAD code was available, so this is our reimplementation under one fixed configuration.",
+  "model_ckpt": "data/tools/dinov2-reg-large",
+  "args": {
+    "dataset": "mvtec_ad",
+    "data_root": "data/mvtec_ad/mvtech_anomaly_detection",
+    "image_res": 448,
+    "layers": "-12,-13,-14,-15,-16,-17,-18",
+    "aug_count": 30,
+    "aug_list": ["rotate"],
+    "k": 128,
+    "tau": 0.99,
+    "min_cluster": 20,
+    "batch_size": 2,
+    "alphas": [1.0],
+    "combine": "linear",
+    "seed": 42
+  },
+  "seeds": [42, 0, 1],
+  "datasets": {
+    "mvtec_ad": {
+      "prefix": "mvtec",
+      "data_root": "data/mvtec_ad/mvtech_anomaly_detection",
+      "ready": "tmp/k1_audit/mvtec_ad_42/READY.json"
+    },
+    "visa": {
+      "prefix": "visa",
+      "data_root": "data/VisA_pytorch/1cls",
+      "ready": "tmp/k1_audit/visa_ad_42/READY.json"
+    }
+  },
+  "output_template": "runs/local_subspace/seeds/seed{seed}/localonly_lreg448_{prefix}_{category}.json",
+  "reference": "Fixed 1-shot support rows from frozen READY.json; seed changes only rotation draws and KMeans random state, matching the final 3-seed GLSF evaluation.",
+  "comparison": "Compare alpha=1 (LocalSubspaceAD-style local-only reimplementation) against alpha=0 (global-only) and alpha=0.05 (GLSF) on all 27 classes, three seeds, equal-weight MVTec+VisA average."
+}
