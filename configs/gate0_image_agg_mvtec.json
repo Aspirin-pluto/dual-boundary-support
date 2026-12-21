@@ -3,7 +3,7 @@
   "purpose": "Gate 0 diagnostic: image-level aggregation headroom on cached official SubspaceAD score maps; labels used only for evaluation and cross-validated oracle diagnostic, never to construct a score.",
   "dataset": "MVTec AD",
   "detector": "SubspaceAD project-pinned official; DINOv2-B/14@448; k=1; aug7; seed=42",
-  "cache_root": "C:/Users/28405/Documents/deepseek-harness/default-workspace/tmp/k1_audit/mvtec_ad_42",
+  "cache_root": "runs/k1_audit/mvtec_ad_42",
   "output": "runs/gate0_image_agg_mvtec.json",
   "top_fractions_percent": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10],
   "fixed_top_k": [1, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000],

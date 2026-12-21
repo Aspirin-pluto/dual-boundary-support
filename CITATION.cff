@@ -1,17 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this code or its numbers, please cite this repository."
-title: "Dual-Sided Boundary Support: a matched-budget audit of synthesized support points for visual anomaly localization"
-abstract: "Frozen DINOv2 features, 1-shot target classes, four arms with matched budget. Supports synthesized between paired anchors lose to the raw anchors, and the gap widens with backbone capacity."
+message: "Please cite the repository and specify the commit, evaluation protocol and experiment round."
+title: "One-shot Industrial Anomaly Detection: Boundary Support, Local Reconstruction and Review"
+type: software
 authors:
-  - family-names: "Aspirin-pluto"
-    affiliation: "ICMR 2027 submission (anonymous during review)"
-version: 0.1.0
-date-released: "2026-12-08"
+  - name: "Aspirin-pluto"
+abstract: "Experiments on matched-budget support synthesis, local reconstruction, donor redundancy and low-cost model review for industrial anomaly detection."
 license: MIT
 repository-code: "https://github.com/Aspirin-pluto/dual-boundary-support"
 keywords:
-  - visual anomaly detection
-  - anomaly synthesis
-  - boundary support
-  - zero-reference
+  - industrial anomaly detection
+  - one-shot learning
+  - anomaly localization
   - reproducible research

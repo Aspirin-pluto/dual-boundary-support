@@ -1,0 +1,48 @@
+{
+    "breakfast_box": {
+        "seg_AUPRO": 0.883246473869966,
+        "seg_AUROC": 0.9111771390451004,
+        "seg_F1": 0.33178543483452577,
+        "classification_AUROC": 0.8008047149495636,
+        "classification_AP": 0.8927044789371643,
+        "classification_F1": 0.7930174563591023
+    },
+    "juice_bottle": {
+        "seg_AUPRO": 0.7672242726592187,
+        "seg_AUROC": 0.8341207890877523,
+        "seg_F1": 0.2480180109175039,
+        "classification_AUROC": 0.6383429498737829,
+        "classification_AP": 0.8357847986094804,
+        "classification_F1": 0.8555555555555555
+    },
+    "pushpins": {
+        "seg_AUPRO": 0.6947093189204542,
+        "seg_AUROC": 0.8886138642688949,
+        "seg_F1": 0.1981519306190902,
+        "classification_AUROC": 0.502190765082575,
+        "classification_AP": 0.5733324197721734,
+        "classification_F1": 0.7136929460580913
+    },
+    "screw_bag": {
+        "seg_AUPRO": 0.8073221333159131,
+        "seg_AUROC": 0.9352668199944317,
+        "seg_F1": 0.3626009967111601,
+        "classification_AUROC": 0.5910247773036904,
+        "classification_AP": 0.7479335101632494,
+        "classification_F1": 0.7821428571428571
+    },
+    "splicing_connectors": {
+        "seg_AUPRO": 0.8078345952720719,
+        "seg_AUROC": 0.9611966267601542,
+        "seg_F1": 0.29598661354493006,
+        "classification_AUROC": 0.6366525884965385,
+        "classification_AP": 0.740305083308435,
+        "classification_F1": 0.7831578947368422
+    },
+    "mean_au_pro": 0.7920673588075247,
+    "mean_segmentation_au_roc": 0.9060750478312667,
+    "mean_segmentation_f1": 0.287308597325442,
+    "mean_classification_au_roc": 0.6338031591412301,
+    "mean_classification_ap": 0.7580120581581005,
+    "mean_classification_f1": 0.7855133419704896
+}

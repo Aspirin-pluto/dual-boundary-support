@@ -7,8 +7,7 @@ manuscript. This script turns the run outputs into two tracked artifacts:
     docs/TABLES.md     human-readable tables, one section per experiment
     docs/results.csv   long format (experiment, variant, target, metric, value)
 
-Both carry the generation date, the git commit, and a hash of every source JSON,
-so any table row can be traced back to the exact run file that produced it.
+The Markdown lists the hashes of all source JSON snapshots.
 
 Usage
 -----
@@ -25,9 +24,7 @@ import csv
 import hashlib
 import io
 import json
-import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,7 +120,7 @@ CONTRASTS = {
 # ---------------------------------------------------------------------------
 def resolve_run(rel: str) -> Path | None:
     """`runs/` is git-ignored; `docs/runs/` is the frozen, tracked evidence copy."""
-    for cand in (ROOT / rel, ROOT / "docs" / rel):
+    for cand in (ROOT / "docs" / rel, ROOT / rel):
         if cand.exists():
             return cand
     return None
@@ -142,17 +139,6 @@ def load_rows(rel: str) -> list[dict]:
 
 def short_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-
-
-def git_commit() -> str:
-    try:
-        out = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=ROOT, capture_output=True, text=True, timeout=10,
-        )
-        return out.stdout.strip() or "working-tree"
-    except Exception:  # pragma: no cover - git may be absent on some machines
-        return "unknown"
 
 
 def fmt(v) -> str:
@@ -260,12 +246,10 @@ def main() -> int:
     ap.add_argument("--stdout", action="store_true", help="print instead of writing")
     args = ap.parse_args()
 
-    commit = git_commit()
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     head = [
         "# Tables (generated)",
         "",
-        f"Generated **{stamp}** at commit `{commit}` by `scripts/repro/make_tables.py`.",
+        "Generated from frozen evidence by `scripts/repro/make_tables.py`.",
         "Do not edit by hand: re-run the script instead. Machine-readable copy: "
         "[`results.csv`](results.csv).",
         "",
@@ -286,7 +270,7 @@ def main() -> int:
     doc = "\n".join(head) + "\n" + "\n".join(body)
 
     buf = io.StringIO()
-    writer = csv.writer(buf)
+    writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(["experiment", "run_file", "variant", "target", "metric", "value"])
     for row in csv_rows:
         writer.writerow(row)
@@ -301,9 +285,7 @@ def main() -> int:
     stale = False
     for path, text in ((OUT_MD, doc), (OUT_CSV, csv_text)):
         old = path.read_text(encoding="utf-8") if path.exists() else ""
-        # The timestamp changes every run; compare everything else.
-        norm = lambda s: "\n".join(l for l in s.splitlines() if not l.startswith("Generated **"))
-        if norm(old) != norm(text):
+        if old != text:
             stale = True
             if args.check:
                 print(f"STALE: {path.relative_to(ROOT)}")

@@ -1,0 +1,97 @@
+method,dataset,metric,percent,source,locator
+PromptAD,mvtec,image_auroc,94.6,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mvtec,image_auroc,96.6,literature,"Tables 2, 3"
+UniVAD,mvtec,image_auroc,97.8,literature,Table 1
+INP-Former,mvtec,image_auroc,96.6,literature,Supplement S6
+SubspaceAD,mvtec,image_auroc,97.1,literature,Camera-ready Table 1
+PCA baseline,mvtec,image_auroc,97.0,local_baseline,pca_mvtec.csv
+PromptAD,visa,image_auroc,86.9,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,visa,image_auroc,87.4,literature,"Tables 2, 3"
+UniVAD,visa,image_auroc,93.5,literature,Table 1
+INP-Former,visa,image_auroc,91.4,literature,Supplement S6
+SubspaceAD,visa,image_auroc,93.4,literature,Camera-ready Table 1
+PCA baseline,visa,image_auroc,87.8,local_baseline,pca_visa.csv
+PromptAD,mpdd,image_auroc,80.7,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mpdd,image_auroc,74.5,official_rerun,anomalydino_mpdd.json
+UniVAD,mpdd,image_auroc,,missing,
+INP-Former,mpdd,image_auroc,,missing,
+SubspaceAD,mpdd,image_auroc,64.9,official_rerun,subspacead_mpdd.csv
+PCA baseline,mpdd,image_auroc,64.8,local_baseline,pca_mpdd.csv
+PromptAD,loco,image_auroc,71.2,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,loco,image_auroc,63.4,official_rerun,anomalydino_loco.json
+UniVAD,loco,image_auroc,71.0,literature,Table 1
+INP-Former,loco,image_auroc,,missing,
+SubspaceAD,loco,image_auroc,60.3,official_rerun,subspacead_loco.csv
+PCA baseline,loco,image_auroc,62.4,local_baseline,pca_loco.csv
+PromptAD,mvtec,image_ap,97.1,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mvtec,image_ap,98.2,literature,"Tables 2, 3"
+UniVAD,mvtec,image_ap,,missing,
+INP-Former,mvtec,image_ap,98.2,literature,Supplement S6
+SubspaceAD,mvtec,image_ap,98.6,literature,Camera-ready Table 1
+PCA baseline,mvtec,image_ap,97.6,local_baseline,pca_mvtec.csv
+PromptAD,visa,image_ap,88.4,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,visa,image_ap,89.0,literature,"Tables 2, 3"
+UniVAD,visa,image_ap,,missing,
+INP-Former,visa,image_ap,92.2,literature,Supplement S6
+SubspaceAD,visa,image_ap,93.1,literature,Camera-ready Table 1
+PCA baseline,visa,image_ap,89.1,local_baseline,pca_visa.csv
+PromptAD,mpdd,image_ap,,missing,
+AnomalyDINO,mpdd,image_ap,75.8,official_rerun,anomalydino_mpdd.json
+UniVAD,mpdd,image_ap,,missing,
+INP-Former,mpdd,image_ap,,missing,
+SubspaceAD,mpdd,image_ap,68.2,official_rerun,subspacead_mpdd.csv
+PCA baseline,mpdd,image_ap,69.0,local_baseline,pca_mpdd.csv
+PromptAD,loco,image_ap,,missing,
+AnomalyDINO,loco,image_ap,75.8,official_rerun,anomalydino_loco.json
+UniVAD,loco,image_ap,,missing,
+INP-Former,loco,image_ap,,missing,
+SubspaceAD,loco,image_ap,76.0,official_rerun,subspacead_loco.csv
+PCA baseline,loco,image_ap,73.6,local_baseline,pca_loco.csv
+PromptAD,mvtec,pixel_auroc,95.9,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mvtec,pixel_auroc,96.8,literature,"Tables 2, 3"
+UniVAD,mvtec,pixel_auroc,96.5,literature,Table 1
+INP-Former,mvtec,pixel_auroc,97.0,literature,Supplement S6
+SubspaceAD,mvtec,pixel_auroc,97.5,literature,Camera-ready Table 1
+PCA baseline,mvtec,pixel_auroc,96.9,local_baseline,pca_mvtec.csv
+PromptAD,visa,pixel_auroc,96.7,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,visa,pixel_auroc,97.8,literature,"Tables 2, 3"
+UniVAD,visa,pixel_auroc,98.2,literature,Table 1
+INP-Former,visa,pixel_auroc,96.3,literature,Supplement S6
+SubspaceAD,visa,pixel_auroc,98.2,literature,Camera-ready Table 1
+PCA baseline,visa,pixel_auroc,98.0,local_baseline,pca_visa.csv
+PromptAD,mpdd,pixel_auroc,96.2,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mpdd,pixel_auroc,96.4,official_rerun,anomalydino_mpdd.json
+UniVAD,mpdd,pixel_auroc,,missing,
+INP-Former,mpdd,pixel_auroc,,missing,
+SubspaceAD,mpdd,pixel_auroc,97.0,official_rerun,subspacead_mpdd.csv
+PCA baseline,mpdd,pixel_auroc,96.8,local_baseline,pca_mpdd.csv
+PromptAD,loco,pixel_auroc,73.0,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,loco,pixel_auroc,90.6,official_rerun,anomalydino_loco.json
+UniVAD,loco,pixel_auroc,75.1,literature,Table 1
+INP-Former,loco,pixel_auroc,,missing,
+SubspaceAD,loco,pixel_auroc,69.5,official_rerun,subspacead_loco.csv
+PCA baseline,loco,pixel_auroc,74.1,local_baseline,pca_loco.csv
+PromptAD,mvtec,au_pro,87.9,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,mvtec,au_pro,92.7,literature,"Tables 2, 3"
+UniVAD,mvtec,au_pro,,missing,
+INP-Former,mvtec,au_pro,92.6,literature,Supplement S6
+SubspaceAD,mvtec,au_pro,93.7,literature,Camera-ready Table 1
+PCA baseline,mvtec,au_pro,93.2,local_baseline,pca_mvtec.csv
+PromptAD,visa,au_pro,85.1,literature,"Tables 3, 4, 9, 15-18"
+AnomalyDINO,visa,au_pro,92.5,literature,"Tables 2, 3"
+UniVAD,visa,au_pro,,missing,
+INP-Former,visa,au_pro,89.5,literature,Supplement S6
+SubspaceAD,visa,au_pro,93.5,literature,Camera-ready Table 1
+PCA baseline,visa,au_pro,91.6,local_baseline,pca_visa.csv
+PromptAD,mpdd,au_pro,,missing,
+AnomalyDINO,mpdd,au_pro,90.4,official_rerun,anomalydino_mpdd.json
+UniVAD,mpdd,au_pro,,missing,
+INP-Former,mpdd,au_pro,,missing,
+SubspaceAD,mpdd,au_pro,89.3,official_rerun,subspacead_mpdd.csv
+PCA baseline,mpdd,au_pro,90.9,local_baseline,pca_mpdd.csv
+PromptAD,loco,au_pro,,missing,
+AnomalyDINO,loco,au_pro,79.2,official_rerun,anomalydino_loco.json
+UniVAD,loco,au_pro,,missing,
+INP-Former,loco,au_pro,,missing,
+SubspaceAD,loco,au_pro,61.9,official_rerun,subspacead_loco.csv
+PCA baseline,loco,au_pro,67.4,local_baseline,pca_loco.csv

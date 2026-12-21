@@ -1,9 +1,13 @@
 # Table 1: 1-shot industrial anomaly detection and localization performance
 
+[逐格来源 / Sources](../../research/results/T1/cells.csv) · [本地复跑证据](../../research/results/T1/) · [与 R17 的口径区别](../../research/PROTOCOL.md)
+
+> **74 / 96** · 42 个文献值，16 个官方代码复跑值，16 个早期 PCA 基线值。空白保留。Average 仅覆盖 MVTec AD 与 VisA。LOCO 像素样本口径不同，勿据此排名。末列为早期 PCA 基线，R17 另表报告。
+
 > Image-level AUROC/AP and pixel-level AUROC/AU-PRO are reported in percentage. The best and second-best results are highlighted in bold and underlined, respectively.
 > Table layout: Domain / Metric / Dataset columns, one column per method, and an Ours column; each metric block ends with an Average row. Only the 1-shot industrial block is included. A separate zero-shot medical block from the reference table is not merged, avoiding protocol mixing.
 
-| Domain | Metric | Dataset | PromptAD<br>(CVPR'24) | AnomalyDINO<br>(WACV'25) | UniVAD<br>(CVPR'25) | INP-Former<br>(CVPR'25) | SubspaceAD<br>(CVPR'26) | Ours<br>(baseline) |
+| Domain | Metric | Dataset | PromptAD<br>(CVPR'24) | AnomalyDINO<br>(WACV'25) | UniVAD<br>(CVPR'25) | INP-Former<br>(CVPR'25) | SubspaceAD<br>(CVPR'26) | PCA<br>(baseline) |
 |---|---|---|---|---|---|---|---|---|
 | Industrial | Image-level<br>(AUROC) | MVTec | 94.6 | 96.6 | **97.8** | 96.6 | <u>97.1</u> | 97.0 |
 |  |  | VisA | 86.9 | 87.4 | **93.5** | 91.4 | <u>93.4</u> | 87.8 |
@@ -59,4 +63,4 @@
 1. **Zero-shot vs 1-shot**: the reference table is zero-shot; this table's industrial block is 1-shot (K=0 failed at 0.31–0.58 and was downgraded).
 2. **Medical block**: removed by decision; the reference medical rows (BraTS2021/Br35H/ClinicDB/Kvasir/ColonDB) are not merged, avoiding protocol mixing.
 3. **AP / PRO**: included in the table (Image AP and Pixel AU-PRO blocks) only where the original paper reports them; UniVAD does not report AP/PRO and is marked missing.
-4. **Industrial method count**: five 1-shot industrial methods plus Ours, reflecting the methods that report values on all four datasets.
+4. **Industrial method count**: five 1-shot industrial methods plus Ours, with incomplete coverage across the four datasets.

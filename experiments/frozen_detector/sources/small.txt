@@ -1,0 +1,2 @@
+openvino==2026.5.1
+safetensors==0.8.0

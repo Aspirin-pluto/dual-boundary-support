@@ -1,8 +1,11 @@
-name: ci
+name: Research checks
 
 on:
   push:
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   numpy-core:
@@ -13,11 +16,16 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install (numpy only - no torch needed for metrics/anchors/tables)
-        run: pip install numpy==2.4.6 pytest
-      - name: Metric tests
-        run: python -m pytest tests/test_metrics.py -q
-      - name: Anchor tests
-        run: python -m pytest tests/test_anchor.py -q
+        run: python -m pip install numpy==2.4.6
+      - name: Metrics, anchors and review policy
+        run: |
+          python tests/test_metrics.py
+          python tests/test_anchor.py
+          python tests/test_audit_oracle.py
+      - name: Donor and metric invariants
+        run: python -m unittest discover -s tests -p "test_research*.py"
+      - name: Check T1, global/local comparison, R10 and R13 to R18
+        run: python scripts/repro/verify_research.py
       - name: Tables match the frozen evidence in docs/runs/
         run: python scripts/repro/make_tables.py --check
       - name: Figures regenerate cleanly

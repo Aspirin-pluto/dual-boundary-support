@@ -1,0 +1,10 @@
+rice
+can
+chewinggum
+macaroni1
+fruit_jelly
+sheet_metal
+pcb3
+transistor
+pcb4
+macaroni2

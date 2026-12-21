@@ -1,0 +1,15 @@
+# Python 3.11 or 3.12 on x86-64 Linux. The CUDA index is set by setup_env.sh.
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+transformers==4.57.6
+huggingface-hub==0.36.0
+tokenizers==0.22.2
+safetensors==0.6.2
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+Pillow>=11.0,<14
+opencv-python-headless>=4.11,<5.2
+openvino>=2025.3,<2027

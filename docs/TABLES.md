@@ -1,19 +1,19 @@
 # Tables (generated)
 
-Generated **2026-12-08T14:41Z** at commit `a90d88d` by `scripts/repro/make_tables.py`.
+Generated from frozen evidence by `scripts/repro/make_tables.py`.
 Do not edit by hand: re-run the script instead. Machine-readable copy: [`results.csv`](results.csv).
 
 Source files (sha256 of every JSON the tables below are built from):
 
-- `runs/c1/c1_round1.json` · `ea8006cc40a0`
-- `runs/c1_vitb/c1_vitb.json` · `1d070752e38b`
-- `runs/c1/c1b_round1.json` · `0305b4de6c97`
-- `runs/p1/p1_round1.json` · `c91060a5249c`
-- `runs/p1/p1_dup_control.json` · `a486a3e29f89`
-- `runs/p2/p2_metric.json` · `c3fe45266356`
-- `runs/c2/c2_contam.json` · `ec9653c16b80`
-- `runs/v6/v6.json` · `59f66931d2d8`
-- `runs/base/fewshot_k1_shotonly.json` · `cdf670223ee3`
+- `docs/runs/c1/c1_round1.json` · `b3748c20b955`
+- `docs/runs/c1_vitb/c1_vitb.json` · `edc5890d6c23`
+- `docs/runs/c1/c1b_round1.json` · `52b670368401`
+- `docs/runs/p1/p1_round1.json` · `91992b6106f1`
+- `docs/runs/p1/p1_dup_control.json` · `b689a2eb2113`
+- `docs/runs/p2/p2_metric.json` · `55b68be20398`
+- `docs/runs/c2/c2_contam.json` · `7446c895e500`
+- `docs/runs/v6/v6.json` · `b31d830e6949`
+- `docs/runs/base/fewshot_k1_shotonly.json` · `74027398f9ff`
 
 ### C1 · four ways to build supports, matched budget (DINOv2 ViT-S/14)
 
@@ -25,7 +25,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | v7 | candle | 2316 | 0.9106 | 0.0474 | 0.7298 |
 | v7 | cashew | 2316 | 0.7958 | 0.0819 | 0.7594 |
 | v7 | macaroni1 | 2316 | 0.8126 | 0.0010 | 0.6325 |
-| **v7** | **mean(4)** | **2316.0000** | **0.8230** | **0.0371** | **0.6948** |
+| **v7** | **mean(4)** | **2316.0000** | **0.8229** | **0.0371** | **0.6948** |
 | v5 | capsules | 2316 | 0.7011 | 0.0075 | 0.5307 |
 | v5 | candle | 2316 | 0.8271 | 0.0177 | 0.6744 |
 | v5 | cashew | 2316 | 0.6540 | 0.0312 | 0.7330 |
@@ -46,7 +46,7 @@ Source files (sha256 of every JSON the tables below are built from):
 
 | metric | v7 | v5 | Δ (A−B) | per-class Δ |
 |---|---|---|---|---|
-| pixel_auroc | 0.8230 | 0.7477 | +0.0753 | capsules +0.0717, candle +0.0835, cashew +0.1418, macaroni1 +0.0041 |
+| pixel_auroc | 0.8229 | 0.7477 | +0.0753 | capsules +0.0717, candle +0.0835, cashew +0.1418, macaroni1 +0.0041 |
 | pixel_ap | 0.0371 | 0.0144 | +0.0227 | capsules +0.0106, candle +0.0297, cashew +0.0507, macaroni1 -0.0001 |
 | image_auroc | 0.6948 | 0.6243 | +0.0706 | capsules +0.1270, candle +0.0554, cashew +0.0264, macaroni1 +0.0734 |
 
@@ -60,7 +60,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | v7 | candle | 2316 | 0.9575 | 0.0997 | 0.7686 |
 | v7 | cashew | 2316 | 0.9171 | 0.1123 | 0.6344 |
 | v7 | macaroni1 | 2316 | 0.7711 | 0.0008 | 0.5626 |
-| **v7** | **mean(4)** | **2316.0000** | **0.8714** | **0.0653** | **0.6631** |
+| **v7** | **mean(4)** | **2316.0000** | **0.8714** | **0.0653** | **0.6632** |
 | v5 | capsules | 2316 | 0.6353 | 0.0059 | 0.5703 |
 | v5 | candle | 2316 | 0.8221 | 0.0189 | 0.7211 |
 | v5 | cashew | 2316 | 0.7069 | 0.0464 | 0.6160 |
@@ -70,7 +70,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | v5line | candle | 2316 | 0.8830 | 0.0546 | 0.7173 |
 | v5line | cashew | 2316 | 0.7633 | 0.0577 | 0.7246 |
 | v5line | macaroni1 | 2316 | 0.6601 | 0.0005 | 0.4803 |
-| **v5line** | **mean(4)** | **2316.0000** | **0.7739** | **0.0359** | **0.6453** |
+| **v5line** | **mean(4)** | **2316.0000** | **0.7739** | **0.0359** | **0.6452** |
 | v5shuffle | capsules | 2316 | 0.6570 | 0.0063 | 0.5992 |
 | v5shuffle | candle | 2316 | 0.8343 | 0.0348 | 0.7361 |
 | v5shuffle | cashew | 2316 | 0.5808 | 0.0277 | 0.6498 |
@@ -81,9 +81,9 @@ Source files (sha256 of every JSON the tables below are built from):
 
 | metric | v7 | v5 | Δ (A−B) | per-class Δ |
 |---|---|---|---|---|
-| pixel_auroc | 0.8714 | 0.6723 | +0.1992 | capsules +0.2046, candle +0.1354, cashew +0.2102, macaroni1 +0.2464 |
+| pixel_auroc | 0.8714 | 0.6723 | +0.1991 | capsules +0.2046, candle +0.1354, cashew +0.2102, macaroni1 +0.2464 |
 | pixel_ap | 0.0653 | 0.0179 | +0.0474 | capsules +0.0424, candle +0.0808, cashew +0.0659, macaroni1 +0.0005 |
-| image_auroc | 0.6631 | 0.5878 | +0.0753 | capsules +0.1167, candle +0.0475, cashew +0.0184, macaroni1 +0.1188 |
+| image_auroc | 0.6632 | 0.5878 | +0.0754 | capsules +0.1167, candle +0.0475, cashew +0.0184, macaroni1 +0.1188 |
 
 ### C1b · supports placed at the learned boundary f0 (1-shot)
 
@@ -100,7 +100,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | v5star | candle | 1758 | 0.5813 | 0.0015 | 0.5230 |
 | v5star | cashew | 1758 | 0.1969 | 0.0065 | 0.7838 |
 | v5star | macaroni1 | 1758 | 0.4730 | 0.0003 | 0.5205 |
-| **v5star** | **mean(4)** | **1758.0000** | **0.4388** | **0.0028** | **0.5603** |
+| **v5star** | **mean(4)** | **1758.0000** | **0.4388** | **0.0029** | **0.5603** |
 | v5starshuf | capsules | 2106 | 0.7088 | 0.0062 | 0.5090 |
 | v5starshuf | candle | 2106 | 0.8390 | 0.0200 | 0.6121 |
 | v5starshuf | cashew | 2106 | 0.6258 | 0.0140 | 0.7760 |
@@ -112,7 +112,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | metric | v7 | v5star | Δ (A−B) | per-class Δ |
 |---|---|---|---|---|
 | pixel_auroc | 0.7978 | 0.4388 | +0.3590 | capsules +0.2356, candle +0.3290, cashew +0.5431, macaroni1 +0.3284 |
-| pixel_ap | 0.0226 | 0.0028 | +0.0198 | capsules +0.0093, candle +0.0369, cashew +0.0324, macaroni1 +0.0006 |
+| pixel_ap | 0.0226 | 0.0029 | +0.0198 | capsules +0.0093, candle +0.0369, cashew +0.0324, macaroni1 +0.0006 |
 | image_auroc | 0.6414 | 0.5603 | +0.0811 | capsules +0.2020, candle +0.1714, cashew -0.1722, macaroni1 +0.1232 |
 
 ### P1 · does the abnormal side carry information the normal side does not?
@@ -201,7 +201,7 @@ Source files (sha256 of every JSON the tables below are built from):
 | c25 | candle | 2316 | 0.9265 | 0.0567 | 0.6853 |
 | c25 | cashew | 2316 | 0.6885 | 0.0352 | 0.5890 |
 | c25 | macaroni1 | 2316 | 0.7081 | 0.0006 | 0.5318 |
-| **c25** | **mean(4)** | **2316.0000** | **0.7713** | **0.0262** | **0.6044** |
+| **c25** | **mean(4)** | **2316.0000** | **0.7713** | **0.0263** | **0.6044** |
 | c25filt | capsules | 2216 | 0.7717 | 0.0159 | 0.6078 |
 | c25filt | candle | 2216 | 0.9017 | 0.0487 | 0.6682 |
 | c25filt | cashew | 2216 | 0.6489 | 0.0313 | 0.6214 |

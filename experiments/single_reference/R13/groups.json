@@ -1,0 +1,80 @@
+{
+ "rice": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "d43b48a7474ed442ad15d71d086bc8210dd2be90ea24792a7b23ebe47599ef49",
+  "features": "428d3bd98bd7e48aa1f0a3ae5928526a4cb2e4e9794ab3423e985a00b6552ca8"
+ },
+ "can": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "5adf5cee70d87d86d976ba97095ad952e52961fd49a0155627ee5c2634351cca",
+  "features": "3d2274fbec2648bbae262a5af2c41e62a33015e0dcb1287ab11b6889d7e7be8f"
+ },
+ "chewinggum": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "afca629c9212f2fcfd9e9b56e29201c453ba0f0192b2eee458a83a74fd68f43d",
+  "features": "007dc750adb94962dd6440209983f572d8dee3fdff4c526d7dffb02e6f3263b8"
+ },
+ "macaroni1": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "b6bb62b3bd1992c0cc6948a17fe8a8a2f0ac861612c697a1f4f598bce8281961",
+  "features": "d6be1b2872b4038a6a441bc9b2ba0b80938b2cf3aaf9299842109b0d2a973e63"
+ },
+ "fruit_jelly": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "a28510f1a265615568f77fb450bcaf3aee899981296309c32b3a61965dfbc6c1",
+  "features": "410710fc21758818feaeb9ed6c0f26482da94dcff7f399404321e4b6140c3966"
+ },
+ "sheet_metal": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "650061d451e535f7e0ee4e22c3cfbfcf33e065149fe3a88d9700f1ba4ce59a54",
+  "features": "a05b99548671078c6d532bf9651285b840d884c83ed69a29d06c21b5fb18e711"
+ },
+ "pcb3": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "c171136905ce5362535aee3cd34b8619bbbd20b3fa86fa98511ce8b80caa6954",
+  "features": "873dcbb1e1010e5a866d07e32efe148a867570d52591f5cb8c038e3dc4600b62"
+ },
+ "transistor": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "41c5f2b851f8b1c676723a3fa24d26ccfdf7728f28af430124ac86a4bda1d8d2",
+  "features": "7ae746b7133a9d8511de558f4f9e5b52dbbb2ae3d367981d31af78107ea51aaa"
+ },
+ "pcb4": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "de8a65f076f9ba599995d114078502c3230cc49fe09f47406d1621ca07f0ce33",
+  "features": "c2cdc3ba4dd5fdaaaae534d0c30f487ce520daf93e4667e8093edb119397fea5"
+ },
+ "macaroni2": {
+  "parent": "kdd_r11_core_01_resumed",
+  "manifest": "26c2af54c4983c33632be2fc271867b8ac8ef86423a4b5781860b68de2ad317b",
+  "inputs": "5f8a2baa41ffc1a95a1dcd53be8aa2b2209495637c941faae7401fedfcc97a3d",
+  "features": "730c49f490d55f9f954fc59ab58bccfa0998943d1ec99b48c9ec6e8281ffaf83"
+ },
+ "capsules": {
+  "parent": "kdd_r11_confirm_01",
+  "manifest": "7429cc841247ca1d2e926038963e3d969c9e23e5871fbb717cac2f1b034565a1",
+  "inputs": "675e322a35edd2e5ea6b99f46feca1c00222835ee6bbbb1669bec57193524393",
+  "features": "d59a0de7a8fb4041f2b8c11851b7569e826f4273ea2fa7383f5564291176fe6d"
+ },
+ "pcb2": {
+  "parent": "kdd_r11_confirm_01",
+  "manifest": "7429cc841247ca1d2e926038963e3d969c9e23e5871fbb717cac2f1b034565a1",
+  "inputs": "12086ad7e053d4d2b126a6eaa304ef2cfe2700a7279fad1dfb1333a86e36daf0",
+  "features": "f04b7abe3b16eaf53c784fa7036a65290632c28e052babc8e6243fda4f7a8975"
+ },
+ "pipe_fryum": {
+  "parent": "kdd_r11_confirm_01",
+  "manifest": "7429cc841247ca1d2e926038963e3d969c9e23e5871fbb717cac2f1b034565a1",
+  "inputs": "fd5fd80ac3c5467fc7e573ceb832a818b27c042947b3a031bb916c409820295c",
+  "features": "b65a92d90c256b1dc9b7c8f2aebc08bd749f1a13a107d4771ace87b8a2542d23"
+ }
+}

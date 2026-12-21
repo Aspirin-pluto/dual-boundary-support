@@ -67,7 +67,7 @@
     }
   ],
   "environment": {
-    "python": "C:/Users/28405/miniconda3/envs/dbnd/python.exe",
+    "python": "python",
     "gpu": "RTX 4060 Laptop 8GB",
     "dbs_run_name": "official",
     "hf_hub_offline": "1",

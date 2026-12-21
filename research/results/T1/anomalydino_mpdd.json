@@ -1,0 +1,56 @@
+{
+    "bracket_black": {
+        "seg_AUPRO": 0.9395518150481954,
+        "seg_AUROC": 0.9636124679434005,
+        "seg_F1": 0.30745164732024677,
+        "classification_AUROC": 0.5777925531914894,
+        "classification_AP": 0.6642324463726527,
+        "classification_F1": 0.7460317460317459
+    },
+    "bracket_brown": {
+        "seg_AUPRO": 0.8449115206349838,
+        "seg_AUROC": 0.920225873218605,
+        "seg_F1": 0.08596776974648249,
+        "classification_AUROC": 0.497737556561086,
+        "classification_AP": 0.6732394141229364,
+        "classification_F1": 0.796875
+    },
+    "bracket_white": {
+        "seg_AUPRO": 0.9619234114686289,
+        "seg_AUROC": 0.9960356994861037,
+        "seg_F1": 0.12578562327306048,
+        "classification_AUROC": 0.7033333333333334,
+        "classification_AP": 0.6370980741119526,
+        "classification_F1": 0.7733333333333334
+    },
+    "connector": {
+        "seg_AUPRO": 0.8776726932772715,
+        "seg_AUROC": 0.9632945331943018,
+        "seg_F1": 0.2255522211048028,
+        "classification_AUROC": 0.8071428571428572,
+        "classification_AP": 0.6194001324612779,
+        "classification_F1": 0.7058823529411764
+    },
+    "metal_plate": {
+        "seg_AUPRO": 0.9070357058075076,
+        "seg_AUROC": 0.9723364311727356,
+        "seg_F1": 0.8176339033139112,
+        "classification_AUROC": 1.0,
+        "classification_AP": 1.0,
+        "classification_F1": 1.0
+    },
+    "tubes": {
+        "seg_AUPRO": 0.8929692239080458,
+        "seg_AUROC": 0.9707964484277852,
+        "seg_F1": 0.6170446720263802,
+        "classification_AUROC": 0.8836050724637682,
+        "classification_AP": 0.9527398293260384,
+        "classification_F1": 0.8740740740740741
+    },
+    "mean_au_pro": 0.9040107283574389,
+    "mean_segmentation_au_roc": 0.9643835755738221,
+    "mean_segmentation_f1": 0.36323930613081395,
+    "mean_classification_au_roc": 0.7449352287820891,
+    "mean_classification_ap": 0.7577849827324763,
+    "mean_classification_f1": 0.8160327510633884
+}

@@ -33,3 +33,17 @@ pip-*/
 # research scratch dirs (per-paper extraction notes, not deliverables)
 _promptad/
 _uniVAD/
+
+# Keep inference inputs and local caches outside the published evidence.
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.npy
+*.npz
+.env
+.env.*
+*.pem
+*.key
+/experiments/single_reference/*/truth/
+/experiments/single_reference/*/inputs/

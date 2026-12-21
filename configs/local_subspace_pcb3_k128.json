@@ -32,6 +32,6 @@
     "pixel_auroc": 0.9493,
     "au_pro": 0.7721
   },
-  "command": "C:\\Users\\28405\\miniconda3\\envs\\dbnd\\python.exe experiments\\local_subspace\\local_subspace_probe.py --dataset visa --data-root data/VisA_pytorch/1cls --category pcb3 --ref 0226.JPG --model-ckpt data/tools/dinov2-base --image-res 448 --layers=-1,-2,-3,-4,-5,-6,-7,-8 --aug-count 7 --aug-list hflip vflip rotate color_jitter affine --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 4 --kmeans-n-init 1 --out runs/local_subspace/visa_pcb3_k128_seed42.json",
+  "command": "python experiments\\local_subspace\\local_subspace_probe.py --dataset visa --data-root data/VisA_pytorch/1cls --category pcb3 --ref 0226.JPG --model-ckpt data/tools/dinov2-base --image-res 448 --layers=-1,-2,-3,-4,-5,-6,-7,-8 --aug-count 7 --aug-list hflip vflip rotate color_jitter affine --seed 42 --k 128 --tau 0.99 --min-cluster 20 --batch-size 4 --kmeans-n-init 1 --out runs/local_subspace/visa_pcb3_k128_seed42.json",
   "outputs": ["runs/local_subspace/visa_pcb3_k128_seed42.json"]
 }
