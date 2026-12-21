@@ -24,6 +24,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -153,7 +154,8 @@ def mean(rows: list[dict], key: str) -> float | None:
     vals = [float(r[key]) for r in rows if isinstance(r.get(key), (int, float))]
     if not vals:
         return None
-    return sum(vals) / len(vals)
+    # Keep 4-decimal display ties stable across Python's different sum algorithms.
+    return math.fsum(vals) / len(vals)
 
 
 def targets_of(rows: list[dict]) -> list[str]:

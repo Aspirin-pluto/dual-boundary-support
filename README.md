@@ -2,7 +2,7 @@
 
 **One-shot industrial anomaly detection · Reliable local reconstruction**
 
-[English](README.en.md) · [主对比表 T1](docs/tables/T1_big_table.md) · [实验路线](research/README.md) · [最新结果](research/RESULTS.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
+[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [English](README.en.md) · [主对比表 T1](docs/tables/T1_big_table.md) · [实验路线](research/README.md) · [最新结果](research/RESULTS.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
 
 一张正常参考图很难覆盖所有正常纹理。待测图中的重复结构能补足这些变化，但相邻的划痕也可能互相“作证”。**怎样利用同图信息，同时保留真实缺陷的响应？**
 

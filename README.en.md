@@ -1,6 +1,6 @@
 # One-shot industrial anomaly detection
 
-[中文](README.md) · [Benchmark table](docs/tables/T1_big_table.md) · [Experiment index](research/README.md) · [All comparisons](research/results/summary.csv) · [Code map](experiments/README.md)
+[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [中文](README.md) · [Benchmark table](docs/tables/T1_big_table.md) · [Experiment index](research/README.md) · [All comparisons](research/results/summary.csv) · [Code map](experiments/README.md)
 
 A single normal image rarely spans all normal appearances. Repeated structures in a query can help explain that variation. They can also let adjacent pieces of a scratch explain one another. We study when a detector should accept support from the query itself.
 
