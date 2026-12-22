@@ -4,7 +4,25 @@
 
 A single normal image rarely spans all normal appearances. Repeated structures in a query can help explain that variation. They can also let adjacent pieces of a scratch explain one another. We study when a detector should accept support from the query itself.
 
-## What changed?
+## Findings at a glance
+
+| Setting | Evidence | Scope |
+|---|---|---|
+| [Finite audits](research/PROGRESS.md) | 13 approvals on 75 historical batches. Exact asks for 1,312 labels versus 1,445 with Count. | The continuous relaxation needs only six more labels. |
+| [Transfer to new parts](research/R181.md) | One of five changes passes again on 448 disjoint images. | No additional top-decile detections. |
+| [Merging with audit answers](research/R182-R185.md) | The certified pair margin improves over the best of five fixed merges on 26 of 30 changed queues. | Gains concentrate on already queried examples. |
+
+[Merge solver](experiments/decision/) · [Evidence](research/results/decision/) · [Verification](scripts/repro/verify_decision.py)
+
+[Localization on disjoint Valeo images](research/results/transfer/localization.csv)
+
+## Auditing detector upgrades
+
+[Cross-batch validation](research/R181.md) · [Evidence and limitations](research/PROGRESS.md) · [R19–180 code and tables](research/ROUNDS.md)
+
+R180 used 320 images across three product views, with five separate one-reference runs per view. Of ten batches, four were approved, two feasible upgrades were missed and no false approval was observed. The simpler audit selected the same actions. Image AUROC improved in two views, but the original detector already filled all 165 review slots with defects. Recall remained 18.86%. These are within-batch findings. Run `python -B scripts/repro/verify_upgrade.py` to reconcile the archived counts and costs.
+
+## Early studies through R18
 
 - [Boundary support](docs/boundary-study.md). With a matched support budget, synthesized points underperformed raw anchors in the initial study. The repository retains its original name and the [frozen evidence](docs/runs/).
 - [Global and local subspaces](research/results/glsf/). Across two datasets and three seeds, most of the gain over a global model was also captured by the local model alone.

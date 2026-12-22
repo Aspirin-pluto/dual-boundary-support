@@ -1,0 +1,4 @@
+scope,approvals,Q,forward,reverse,minimum,critical,critical_from_R,critical_W_only,pair_min,pair_min_valid_full,critical_valid_unbounded,all_k,cuts_unproved,expert_save,vs_best_delete
+history,11,238,173,170,168,149,50,99,83,0,5,4,35,70,1
+ELPV,2,47,34,35,33,27,7,20,16,0,0,0,3,14,1
+all,13,285,207,205,201,176,57,119,99,0,5,4,38,84,2

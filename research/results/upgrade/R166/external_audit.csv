@@ -1,0 +1,5 @@
+candidate,mode,lots,full_labels,full_go,approved,TP,FP,TN,FN,original,exact,original_saved_TN,original_saved_FN,original_with_completion,direct_completion_after_exact,count,count_saved_TN,count_saved_FN
+Near,select,9,288,4,1,1,0,5,3,207,173,22,12,263,280,183,7,3
+Near,all,9,288,3,0,0,0,6,3,195,147,31,17,243,265,,,
+Mean,select,9,288,3,0,0,0,6,3,214,166,30,18,278,288,184,9,9
+Mean,all,9,288,3,0,0,0,6,3,201,143,35,23,249,288,,,

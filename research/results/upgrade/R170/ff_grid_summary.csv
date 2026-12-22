@@ -1,0 +1,5 @@
+group,lots,GO,full,miss,original,count,common,weighted,hull,exact,gap,explained,residual,extra_TN,extra_FN,gap_lots,relative_extra_pct
+History,58,7,12,5,976,838,613,581,565,562,276,273,3,3,0,2,0.53097
+ELPV,16,0,2,2,264,226,189,169,159,158,68,67,1,1,0,1,0.62893
+AFID03,1,0,0,0,24,18,18,17,17,17,1,1,0,0,0,0,0.0
+all,75,7,14,7,1264,1082,820,767,741,737,345,341,4,4,0,3,0.53981

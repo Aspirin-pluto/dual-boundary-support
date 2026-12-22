@@ -1,14 +1,41 @@
-# 单张正常参考下的工业缺陷检测
+# 单参考工业异常检测与可靠升级决策
 
 **One-shot industrial anomaly detection · Reliable local reconstruction**
 
-[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [English](README.en.md) · [主对比表 T1](docs/tables/T1_big_table.md) · [实验路线](research/README.md) · [最新结果](research/RESULTS.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
+[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [English](README.en.md) · [主对比表 T1](docs/tables/T1_big_table.md) · [实验路线](research/README.md) · [早期结果](research/RESULTS.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
 
 一张正常参考图很难覆盖所有正常纹理。待测图中的重复结构能补足这些变化，但相邻的划痕也可能互相“作证”。**怎样利用同图信息，同时保留真实缺陷的响应？**
 
-本仓库从等预算的边界支持实验出发，记录全局与局部子空间、同图借用、整图读出和低成本审核的探索。名称沿用最早的双侧边界实验。当前研究进行到 **R18**。
+本仓库从等预算的边界支持实验出发，记录全局与局部子空间、同图借用、整图读出和低成本审核的探索。名称沿用最早的双侧边界实验。当前研究关注一个实际决策。更换视觉检测器后，怎样用有限的人工标签判断哪些改动值得采用，最终能否在相同复检预算下多检出缺陷？
 
-## 主要发现
+**[跨批验证 R181](research/R181.md) · [研究进展与证据边界](research/PROGRESS.md) · [R19–180 逐轮数据及源码](research/ROUNDS.md) · [复算脚本](scripts/repro/verify_upgrade.py)**
+
+## 从异常分数到升级决定
+
+| 证据 | 结果 | 如何解读 |
+|---|---|---|
+| [同一评测批](research/PROGRESS.md) | 历史 75 批批准 13 项升级，精确审核查 1,312 张，计数对照查 1,445 张 | 与更强的连续松弛只差 6 张 |
+| [未参与审核的零件](research/R181.md) | 448 张新图，原 5 项批准中仅 1 项继续达标 | 固定复检名额没有多检出 |
+| [用审核答案优化队列](research/R182-R185.md) | 30 条改动队列中 26 条的保底净纠正量超过逐列最好的简单方法 | 收益主要在已查图片，不能外推为未来检出率 |
+| [分离构造](experiments/decision/THEOREM.md) | 两套答案、70 种合法交织，固定排法至少在一套答案下少保证 64 对 | 定理的比较对象是不读取答案值的排法 |
+
+[审核和交付算法](experiments/decision/) · [匿名实证表](research/results/decision/) · [独立复算](scripts/repro/verify_decision.py)
+
+[Valeo 低误报定位复算 R186](research/R181.md#valeo-的像素定位复算--r186) · [可核对数据](research/results/transfer/localization.csv)
+
+## 新产品审核与复检 · R180
+
+三组真实产品图像，每组各做五次独立的单参考预测。表中为整图 AUROC，单位为百分数。BB 是旧检测器，Lift 按审核结果合并队列，Slots 在原位置重排。
+
+| 产品或视角 | 图片 | BB | Lift | Slots | 三者各自复检命中 / 名额 |
+|---|---:|---:|---:|---:|---:|
+| 铸造叶轮 | 128 | 87.482 | 88.075 | 88.121 | 65 / 65 |
+| 头部 | 96 | 86.440 | 87.425 | 87.747 | 50 / 50 |
+| 螺纹 | 96 | 85.176 | 85.176 | 85.176 | 50 / 50 |
+
+**两组排序改善，固定名额下没有多检出缺陷。** 10 批中批准 4 批，按全标签回看漏批 2 批、误批 0 批。简化方案也得到了相同的采用动作。运行 `python -B scripts/repro/verify_upgrade.py` 可复算[逐批记录与审核开销](research/PROGRESS.md)。
+
+## R17–18 历史对照
 
 **限制重复供体有助于定位，整图收益仍不稳定。** R17 在 17 个已观察类别中，有 13 类的低误报定位提高，7 类同时提高定位和整图 AUROC。与逐图恢复相同分数总量的 Mass 比较，位置选择带来的额外收益较小。R18 按供体数量匹配后，三个产品组的定位差值区间都跨过零。
 

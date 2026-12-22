@@ -1,0 +1,11 @@
+audit,method,impeller_audit,impeller_extra,mbody_audit,mbody_extra,mhead_audit,mhead_extra,audit_labels,extra,total,initial_auc_certified,final_auc_certified,final_hit_certified,hits
+Exact,Slots,80,0,47,0,56,0,183,0,183,6,6,5,165
+Exact,Lift,80,6,47,0,56,0,183,6,189,5,6,4,165
+Exact,ScorePAVA,80,6,47,0,56,1,183,7,190,4,6,4,165
+Exact,RankPAVA,80,11,47,0,56,0,183,11,194,5,6,4,165
+Exact,Raw,80,16,47,0,56,16,183,32,215,0,3,3,165
+Factor,Slots,80,0,48,0,57,0,185,0,185,6,6,5,165
+Factor,Lift,80,6,48,0,57,0,185,6,191,5,6,4,165
+Factor,ScorePAVA,80,6,48,0,57,1,185,7,192,4,6,4,165
+Factor,RankPAVA,80,11,48,0,57,0,185,11,196,5,6,4,165
+Factor,Raw,80,16,48,0,57,15,185,31,216,0,3,3,165

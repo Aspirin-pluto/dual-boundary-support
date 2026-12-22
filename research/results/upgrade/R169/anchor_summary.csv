@@ -1,0 +1,14 @@
+key,cells,anchor,mixture,integer_needed,unknown
+VisA:62:capsules:0,95,95,0,0,0
+VisA:94:cashew:0,80,80,0,0,0
+VisA:94:pcb1:0,80,80,0,0,0
+VisA:94:pcb1:3,95,95,0,0,0
+VisA:94:pcb2:0,95,95,0,0,0
+VisA:94:pcb2:1,70,70,0,0,0
+VisA:94:pcb3:1,90,82,8,0,0
+VisA:94:pcb3:2,100,100,0,0,0
+MVTec:panel:screw:1,110,104,6,0,0
+MVTec:panel:transistor:0,95,91,4,0,0
+KSDD2:panel:ksdd2:3,65,65,0,0,0
+Mono:panel:mono:7,80,76,4,0,0
+Poly:panel:poly:6,85,85,0,0,0

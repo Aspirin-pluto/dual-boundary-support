@@ -1,0 +1,16 @@
+scope,rule,changed,initial,proved,original,extra,total
+All,Raw,19,2,5,1312,179,1491
+All,Slots,19,18,18,1312,0,1312
+All,Lift,19,16,19,1312,13,1325
+All,ScorePAVA,19,16,19,1312,13,1325
+All,RankPAVA,19,16,19,1312,23,1335
+VisA,Raw,8,2,3,553,45,598
+VisA,Slots,8,8,8,553,0,553
+VisA,Lift,8,8,8,553,0,553
+VisA,ScorePAVA,8,8,8,553,0,553
+VisA,RankPAVA,8,8,8,553,0,553
+Other,Raw,11,0,2,759,134,893
+Other,Slots,11,10,10,759,0,759
+Other,Lift,11,8,11,759,13,772
+Other,ScorePAVA,11,8,11,759,13,772
+Other,RankPAVA,11,8,11,759,23,782

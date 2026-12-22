@@ -1,0 +1,11 @@
+rule,phase,used,active,same_list,changed_list,non_decrease_among_changed,strictly_positive,non_decrease,certain_zero
+Raw,Exact,1312,19,10,9,0,0,10,10
+Raw,Plus,1491,19,10,9,0,0,10,10
+Slots,Exact,1312,19,16,3,1,0,17,17
+Slots,Plus,1312,19,16,3,1,0,17,17
+Lift,Exact,1312,19,16,3,1,0,17,17
+Lift,Plus,1325,19,16,3,1,0,17,17
+ScorePAVA,Exact,1312,19,16,3,0,0,16,16
+ScorePAVA,Plus,1325,19,16,3,0,0,16,16
+RankPAVA,Exact,1312,19,16,3,0,0,16,16
+RankPAVA,Plus,1335,19,16,3,0,0,16,16
