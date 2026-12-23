@@ -1,0 +1,81 @@
+method,dataset,metric,percent,source,native_metric,evidence,verified_locator,gap
+PromptAD,mvtec,image_auroc,94.6,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=5,Supplement Table 6,
+AnomalyDINO,mvtec,image_auroc,96.6,literature,I-AUROC,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=6,Table 2,
+UniVAD,mvtec,image_auroc,97.8,literature,Image AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,mvtec,image_auroc,96.6,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,mvtec,image_auroc,97.1,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,visa,image_auroc,86.9,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=5,Supplement Table 8,
+AnomalyDINO,visa,image_auroc,87.4,literature,I-AUROC,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=7,Table 3,
+UniVAD,visa,image_auroc,93.5,literature,Image AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,visa,image_auroc,91.4,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,visa,image_auroc,93.4,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,mpdd,image_auroc,80.7,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,
+AnomalyDINO,mpdd,image_auroc,74.5,official_rerun,mean_classification_au_roc,../T1/anomalydino_mpdd.json,Dataset average,
+UniVAD,mpdd,image_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,no dataset row in cited table
+INP-Former,mpdd,image_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,mpdd,image_auroc,64.9,official_rerun,Image AUROC,../T1/subspacead_mpdd.csv,Dataset average,
+PromptAD,loco,image_auroc,71.2,literature,I-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,
+AnomalyDINO,loco,image_auroc,63.4,official_rerun,mean_classification_au_roc,../T1/anomalydino_loco.json,Dataset average,
+UniVAD,loco,image_auroc,71,literature,Image AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,loco,image_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,loco,image_auroc,60.3,official_rerun,Image AUROC,../T1/subspacead_loco.csv,Dataset average,
+PromptAD,mvtec,image_ap,97.1,literature,I-AUPR,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=6,Supplement Table 10,
+AnomalyDINO,mvtec,image_ap,98.2,literature,I-AP,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=6,Table 2,
+UniVAD,mvtec,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,mvtec,image_ap,98.2,literature,I-AP,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,mvtec,image_ap,98.6,literature,I-AUPR,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,visa,image_ap,88.4,literature,I-AUPR,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=6,Supplement Table 12,
+AnomalyDINO,visa,image_ap,89,literature,I-AP,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=7,Table 3,
+UniVAD,visa,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,visa,image_ap,92.2,literature,I-AP,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,visa,image_ap,93.1,literature,I-AUPR,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,mpdd,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,metric not in dataset table
+AnomalyDINO,mpdd,image_ap,75.8,official_rerun,mean_classification_ap,../T1/anomalydino_mpdd.json,Dataset average,
+UniVAD,mpdd,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,no dataset row in cited table
+INP-Former,mpdd,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,mpdd,image_ap,68.2,official_rerun,Image AUPR,../T1/subspacead_mpdd.csv,Dataset average,
+PromptAD,loco,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,metric not in dataset table
+AnomalyDINO,loco,image_ap,75.8,official_rerun,mean_classification_ap,../T1/anomalydino_loco.json,Dataset average,
+UniVAD,loco,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,loco,image_ap,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,loco,image_ap,76,official_rerun,Image AUPR,../T1/subspacead_loco.csv,Dataset average,
+PromptAD,mvtec,pixel_auroc,95.9,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=5,Supplement Table 7,
+AnomalyDINO,mvtec,pixel_auroc,96.8,literature,P-AUROC,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=6,Table 2,
+UniVAD,mvtec,pixel_auroc,96.5,literature,Pixel AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,mvtec,pixel_auroc,97,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,mvtec,pixel_auroc,97.5,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,visa,pixel_auroc,96.7,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=5,Supplement Table 9,
+AnomalyDINO,visa,pixel_auroc,97.8,literature,P-AUROC,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=7,Table 3,
+UniVAD,visa,pixel_auroc,98.2,literature,Pixel AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,visa,pixel_auroc,96.3,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,visa,pixel_auroc,98.2,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,mpdd,pixel_auroc,96.2,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,
+AnomalyDINO,mpdd,pixel_auroc,96.4,official_rerun,mean_segmentation_au_roc,../T1/anomalydino_mpdd.json,Dataset average,
+UniVAD,mpdd,pixel_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,no dataset row in cited table
+INP-Former,mpdd,pixel_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,mpdd,pixel_auroc,97,official_rerun,Pixel AUROC,../T1/subspacead_mpdd.csv,Dataset average,
+PromptAD,loco,pixel_auroc,73,literature,P-AUROC,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,
+AnomalyDINO,loco,pixel_auroc,90.6,official_rerun,mean_segmentation_au_roc,../T1/anomalydino_loco.json,Dataset average,
+UniVAD,loco,pixel_auroc,75.1,literature,Pixel AUC,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,
+INP-Former,loco,pixel_auroc,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,loco,pixel_auroc,69.5,official_rerun,Pixel AUROC,../T1/subspacead_loco.csv,Dataset average,
+PromptAD,mvtec,au_pro,87.9,literature,PRO,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=6,Supplement Table 11,
+AnomalyDINO,mvtec,au_pro,92.7,literature,PRO,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=6,Table 2,
+UniVAD,mvtec,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,mvtec,au_pro,92.6,literature,AUPRO,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,mvtec,au_pro,93.7,literature,PRO,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,visa,au_pro,85.1,literature,PRO,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=6,Supplement Table 13,
+AnomalyDINO,visa,au_pro,92.5,literature,PRO,https://openaccess.thecvf.com/content/WACV2025/papers/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.pdf#page=7,Table 3,
+UniVAD,visa,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,visa,au_pro,89.5,literature,AUPRO,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,
+SubspaceAD,visa,au_pro,93.5,literature,PRO,https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf#page=6,Table 1,
+PromptAD,mpdd,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,metric not in dataset table
+AnomalyDINO,mpdd,au_pro,90.4,official_rerun,mean_au_pro,../T1/anomalydino_mpdd.json,Dataset average,
+UniVAD,mpdd,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,no dataset row in cited table
+INP-Former,mpdd,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,mpdd,au_pro,89.3,official_rerun,AU-PRO,../T1/subspacead_mpdd.csv,Dataset average,
+PromptAD,loco,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2024/supplemental/Li_PromptAD_Learning_Prompts_CVPR_2024_supplemental.pdf#page=4,Supplement Table 4,metric not in dataset table
+AnomalyDINO,loco,au_pro,79.2,official_rerun,mean_au_pro,../T1/anomalydino_loco.json,Dataset average,
+UniVAD,loco,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf#page=6,Table 1,metric not in dataset table
+INP-Former,loco,au_pro,,missing,,https://openaccess.thecvf.com/content/CVPR2025/supplemental/Luo_Exploring_Intrinsic_Normal_CVPR_2025_supplemental.pdf#page=4,Supplement Table S6,no dataset row in cited table
+SubspaceAD,loco,au_pro,61.9,official_rerun,AU-PRO,../T1/subspacead_loco.csv,Dataset average,

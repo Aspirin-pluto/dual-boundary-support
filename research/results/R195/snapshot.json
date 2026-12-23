@@ -1,0 +1,9 @@
+{
+  "as_of_cst": "2026-12-23T14:13:33+08:00",
+  "protocol": "R195 BB",
+  "datasets_complete": [],
+  "sha256_train_selected_vs_test_overlap": 0,
+  "rgb_train_selected_vs_test_overlap": 0,
+  "Table_1_BB.pdf": "209d0b1ba6b408eb8c5008d4f11adee45b31d9e3bd201a3d0617d1001363f346",
+  "Table_1_BB.xlsx": "0de229acdaeebbf8a350cf682412fabd9f6fcbd61ac42970e43373a32829f46e"
+}

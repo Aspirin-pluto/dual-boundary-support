@@ -1,5 +1,7 @@
 # Table 1: 1-shot industrial anomaly detection and localization performance
 
+> 历史版本 · 此表末列为 PCA 起点。当前评测请看 [Table 1 · 冻结 BB](Table_1_BB.md)。
+
 [逐格来源 / Sources](../../research/results/T1/cells.csv) · [本地复跑证据](../../research/results/T1/) · [与 R17 的口径区别](../../research/PROTOCOL.md)
 
 > **74 / 96** · 42 个文献值，16 个官方代码复跑值，16 个早期 PCA 基线值。空白保留。Average 仅覆盖 MVTec AD 与 VisA。LOCO 像素样本口径不同，勿据此排名。末列为早期 PCA 基线，R17 另表报告。

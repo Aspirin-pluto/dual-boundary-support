@@ -1,0 +1,8 @@
+/private/
+/jobs/
+*.npy
+*.npz
+*.safetensors
+*.tar
+*.zip
+__pycache__/
