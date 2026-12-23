@@ -1,0 +1,728 @@
+{
+ "baseline": "3fe27dc0057a8bd49a25d183331ed340480c259b09a813228a8cff98cffae843",
+ "batches": 89,
+ "by_batch": {
+  "AFID:panel:afid:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "Cloth:panel:cloth:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "DAGM:panel:dagm1:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 4,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "DAGM:panel:dagm1:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "DAGM:panel:dagm1:2": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "DAGM:panel:dagm1:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Extra:panel:impeller:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Extra:panel:impeller:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "Extra:panel:impeller:2": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 16,
+    "Tree": 32
+   },
+   "unique_prefixes": 32
+  },
+  "Extra:panel:impeller:3": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Extra:panel:mbody:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "Extra:panel:mbody:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Extra:panel:mbody:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Extra:panel:mhead:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Extra:panel:mhead:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 3
+  },
+  "Extra:panel:mhead:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Extra:panel:vad:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Extra:panel:vad:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 5
+  },
+  "Extra:panel:vad:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Extra:panel:vad:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "KSDD2:panel:ksdd2:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "KSDD2:panel:ksdd2:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "KSDD2:panel:ksdd2:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "KSDD2:panel:ksdd2:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:bottle:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:bottle:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 8,
+    "Tree": 8
+   },
+   "unique_prefixes": 8
+  },
+  "MVTec:panel:can:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "MVTec:panel:can:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:fruit_jelly:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "MVTec:panel:fruit_jelly:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:hazelnut:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 8,
+    "Tree": 16
+   },
+   "unique_prefixes": 22
+  },
+  "MVTec:panel:hazelnut:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "MVTec:panel:rice:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:rice:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "MVTec:panel:screw:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:screw:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:sheet_metal:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "MVTec:panel:sheet_metal:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "MVTec:panel:transistor:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "MVTec:panel:transistor:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Mono:panel:mono:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Mono:panel:mono:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "Mono:panel:mono:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Mono:panel:mono:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Mono:panel:mono:4": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 4,
+    "Tree": 2
+   },
+   "unique_prefixes": 5
+  },
+  "Mono:panel:mono:5": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Mono:panel:mono:6": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Mono:panel:mono:7": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Poly:panel:poly:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Poly:panel:poly:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Poly:panel:poly:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Poly:panel:poly:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Poly:panel:poly:4": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "Poly:panel:poly:5": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "Poly:panel:poly:6": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "Poly:panel:poly:7": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 5
+  },
+  "VisA:62:capsules:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:62:chewinggum:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:62:fryum:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:62:macaroni1:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:62:macaroni2:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 6
+  },
+  "VisA:62:pcb2:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:62:pcb3:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:62:pcb4:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:62:pipe_fryum:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:candle:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 3
+  },
+  "VisA:94:candle:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 2,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:candle:2": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 4,
+    "Tree": 4
+   },
+   "unique_prefixes": 5
+  },
+  "VisA:94:candle:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:cashew:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:macaroni1:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:macaroni1:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 3
+  },
+  "VisA:94:macaroni1:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:macaroni2:0": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:macaroni2:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:macaroni2:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:pcb1:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:pcb1:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:pcb1:2": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 4,
+    "Tree": 16
+   },
+   "unique_prefixes": 16
+  },
+  "VisA:94:pcb1:3": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:94:pcb2:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:pcb2:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 2,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:94:pcb2:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:pcb3:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:94:pcb3:1": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:pcb3:2": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 1
+   },
+   "unique_prefixes": 1
+  },
+  "VisA:94:pcb4:0": {
+   "completions": {
+    "Pair": 1,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 2
+  },
+  "VisA:94:pcb4:1": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 4
+   },
+   "unique_prefixes": 4
+  },
+  "VisA:94:pcb4:2": {
+   "completions": {
+    "Pair": 2,
+    "Reverse": 1,
+    "Tree": 2
+   },
+   "unique_prefixes": 3
+  }
+ },
+ "check": "bc5f4a5ad6d203587fae4f90d71e680b1dda5853d375926af3a1b8c2f8c0932f",
+ "completions": {
+  "Pair": 119,
+  "Reverse": 148,
+  "Tree": 241
+ },
+ "original_audit": "c626dae20804513e8d9c4c062fc75f0a613f8f58b150950825e774dfbcf62c8b",
+ "plan": "7226871ebda9ab8ebd11e9e0b0f8e872debbe9cc4403597da2c4330ceac36f67",
+ "records": "71a2eecd13dbb969b3f15ca6fab59dcba91040d091efc3145c574662bb64b967",
+ "unique_prefixes": 266
+}

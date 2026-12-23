@@ -1,0 +1,41 @@
+{
+ "inputs": "5b5c571348cd8c6712bd85ebea0644b7996f1501ceb2923eec5c6380574f7a9b",
+ "lots": [
+  {
+   "completions": 1024,
+   "labels": 22,
+   "lot": 0,
+   "min_integer_slack": 44,
+   "product": "impeller"
+  },
+  {
+   "completions": 131072,
+   "labels": 15,
+   "lot": 3,
+   "min_integer_slack": 44,
+   "product": "impeller"
+  },
+  {
+   "completions": 524288,
+   "labels": 13,
+   "lot": 0,
+   "min_integer_slack": 748,
+   "product": "mbody"
+  },
+  {
+   "completions": 32768,
+   "labels": 17,
+   "lot": 1,
+   "min_integer_slack": 644,
+   "product": "mbody"
+  },
+  {
+   "completions": 2048,
+   "labels": 21,
+   "lot": 2,
+   "min_integer_slack": 44,
+   "product": "mbody"
+  }
+ ],
+ "program": "4385ddf5e63b4e985fc7c1f1487d1f8c766d3f3dd737e258b4ad90a795099978"
+}
