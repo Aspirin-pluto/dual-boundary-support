@@ -1,8 +1,19 @@
 # One-shot industrial anomaly detection
 
-[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [中文](README.md) · [Benchmark table](docs/tables/T1_big_table.md) · [Experiment index](research/README.md) · [All comparisons](research/results/summary.csv) · [Code map](experiments/README.md)
+[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [中文](README.md) · [BB benchmark](docs/tables/Table_1_BB.md) · [Experiment index](research/README.md) · [Earlier results](research/results/summary.csv) · [Code map](experiments/README.md)
 
 A single normal image rarely spans all normal appearances. Repeated structures in a query can help explain that variation. They can also let adjacent pieces of a scratch explain one another. We study when a detector should accept support from the query itself.
+
+## Current evidence through R195
+
+| Study | What the data support | Resources |
+|---|---|---|
+| [R195 · Frozen BB](research/R195.md) | The four public datasets cover 38 categories and 5,913 test images. Each run uses one reference. Scores are pending until all five runs per category are complete for a dataset. Only MVTec AD and VisA enter the average. | [Table](docs/tables/Table_1_BB.md) · [PDF](docs/tables/Table_1_BB.pdf) · [Excel](docs/tables/Table_1_BB.xlsx) · [Code](experiments/benchmark/R195/) |
+| [R194 · Error review](research/R194.md) | Among 100 selected misses, 78 had at least half the defect within the top 1% of map responses. These selected examples cannot estimate a population error rate. | [Paired observations](research/results/R194/pairs.csv) · [Ranks](research/results/R194/scores.csv) |
+| [R187–193 · Audit and reinspection](research/R187-R193.md) | Deferring questions saved 82 of 1,586 labels across 89 audits with identical decisions. Neither change yielded a net gain at a fixed review capacity. The next 448-image batch remains unevaluated. | [Tables](research/results/R187-R193/) · [Verification](scripts/repro/verify_r187_r193.py) |
+| [R181 · Later spruce batch](research/R181.md) | Only two of 64 boards failed grading. Each compared deployment hit one of 35 review positions across five references. | [Separate results](research/results/transfer/wood_validation.csv) |
+
+The [earlier PCA benchmark](docs/tables/T1_big_table.md) stays available. BB and R10 remain frozen. Earlier development examples overlap with the public benchmarks, so this evaluation cannot establish performance on unseen products.
 
 ## Findings at a glance
 

@@ -1,5 +1,11 @@
 # 代码入口
 
+| 近期任务 | 实现 | 仓库根目录下的离线检查 |
+|---|---|---|
+| 四数据集单参考评测 | [检测、封存和评估](benchmark/R195/) | `python scripts/repro/verify_r195.py` |
+| 100 对误报与漏检 | [核对与人工复核模板](review/R194/verify.py) | `python experiments/review/R194/verify.py` |
+| 审核与复检共用预算 | [暂缓询问和成本计算](decision/R187-R193/) | `python scripts/repro/verify_r187_r193.py` |
+
 [R19–180 代码与结果](../research/ROUNDS.md) · [复核说明](../research/PROGRESS.md)
 
 [主页](../README.md) · [指标与样本](../research/PROTOCOL.md) · [实验记录](../research/README.md)

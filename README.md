@@ -1,14 +1,25 @@
 # 单参考工业异常检测与可靠升级决策
 
-**One-shot industrial anomaly detection · Reliable local reconstruction**
+**One-shot industrial anomaly detection and reliable detector upgrades**
 
-[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [English](README.en.md) · [主对比表 T1](docs/tables/T1_big_table.md) · [实验路线](research/README.md) · [早期结果](research/RESULTS.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
+[![Research checks](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aspirin-pluto/dual-boundary-support/actions/workflows/ci.yml) · [English](README.en.md) · [BB 大表](docs/tables/Table_1_BB.md) · [实验路线](research/README.md) · [复核指南](research/PROTOCOL.md) · [代码入口](experiments/README.md)
 
 一张正常参考图很难覆盖所有正常纹理。待测图中的重复结构能补足这些变化，但相邻的划痕也可能互相“作证”。**怎样利用同图信息，同时保留真实缺陷的响应？**
 
 本仓库从等预算的边界支持实验出发，记录全局与局部子空间、同图借用、整图读出和低成本审核的探索。名称沿用最早的双侧边界实验。当前研究关注一个实际决策。更换视觉检测器后，怎样用有限的人工标签判断哪些改动值得采用，最终能否在相同复检预算下多检出缺陷？
 
-**[跨批验证 R181](research/R181.md) · [研究进展与证据边界](research/PROGRESS.md) · [R19–180 逐轮数据及源码](research/ROUNDS.md) · [复算脚本](scripts/repro/verify_upgrade.py)**
+## 当前进展 · R195
+
+**视觉检测**采用冻结的分块检测器 BB。**升级审核**保留 R10。两项工作共用一个检验标准，在固定复检名额下是否多找到缺陷，增加名额后又有多少收益仅由额外人工解释。
+
+| 研究问题 | 本次证据 | 数据与代码 |
+|---|---|---|
+| [R195 · BB 在四个数据集上表现如何？](research/R195.md) | 38 类、5,913 张测试图，每类 5 次单参考。全量评测进行中，完整数据集才报分。 | [在线表](docs/tables/Table_1_BB.md) · [PDF](docs/tables/Table_1_BB.pdf) · [Excel](docs/tables/Table_1_BB.xlsx) · [实现](experiments/benchmark/R195/) |
+| [R194 · 为什么定位到了还会漏检？](research/R194.md) | 100 对开发错例中，78 张漏检图的高响应区覆盖至少一半真实缺陷。局部覆盖不能保证整图排在前面。 | [逐对观察](research/results/R194/pairs.csv) · [逐图打分与排名](research/results/R194/scores.csv) |
+| [R187–193 · 省下的审核能换来多少检出？](research/R187-R193.md) | 89 批保持原裁决，少查 82/1,586 张。固定复检名额时两项改动都无净增。新一批 C 的 448 张图片尚未验收。 | [逐轮记录](research/results/R187-R193/) · [算法](experiments/decision/R187-R193/) |
+| [R181 · 晚批云杉板面验证](research/R181.md) | 64 张板面中 2 张不合格。BB 与审核后方案均只命中 1/35 个复检位置。 | [云杉单列表](research/results/transfer/wood_validation.csv) |
+
+BB 大表只对 MVTec AD 和 VisA 取平均。历史开发样本、MPDD 和 LOCO 不参与这个平均。已用于开发的公开数据复测与下一批独立验证分开报告。
 
 ## 从异常分数到升级决定
 
@@ -55,7 +66,8 @@
 
 | 想查的问题 | 研究记录 | 原始依据或实现 |
 |:--|:--|:--|
-| 和已有方法如何比较？ | [T1 四数据集、六方法、四指标](docs/tables/T1_big_table.md) | [96 个单元格逐项来源](research/results/T1/cells.csv) |
+| 和已有方法如何比较？ | [当前 BB 大表](docs/tables/Table_1_BB.md) · [历史 PCA 起点](docs/tables/T1_big_table.md) | [五种对照的指标原名及出处](research/results/R195/sources.csv) |
+| 如何查找之前的研究？ | [研究进展与证据边界](research/PROGRESS.md) · [跨批验证](research/R181.md) | [R19–180 逐轮数据及源码](research/ROUNDS.md) · [复算脚本](scripts/repro/verify_upgrade.py) |
 | 为什么放弃合成边界支持？ | [双侧边界研究](docs/boundary-study.md) · [阶段报告 PDF](docs/report_stage2.pdf) | [自动生成的表格](docs/TABLES.md) · [冻结 JSON](docs/runs/) |
 | 全局与局部信息各贡献多少？ | [27 类、3 个种子的对照](research/RESULTS.md#glsf) | [逐项结果](research/results/glsf/seed_category.csv) · [代码](experiments/local_subspace/) |
 | 图像排名与定位为何背离？ | [R11 开发实验](research/rounds/R11-development.md) · [三类复查](research/rounds/R11-replication.md) | [SmallBoth](experiments/single_reference/R11/smallboth.py) |
@@ -66,11 +78,14 @@ T1 收录 42 个文献值、16 个官方代码复跑值和 16 个早期 PCA 基�
 
 ## 在本机复核
 
-Python 3.11+ 即可复算已发布的整图指标。下列三条命令只使用标准库，不下载数据和权重。
+Python 3.11+ 可检查公开的成绩与汇总。以下命令使用标准库，克隆后无需下载数据和权重。
 
 ```bash
 git clone https://github.com/Aspirin-pluto/dual-boundary-support.git
 cd dual-boundary-support
+python scripts/repro/verify_r195.py
+python experiments/review/R194/verify.py
+python scripts/repro/verify_r187_r193.py
 python scripts/repro/verify_research.py
 python scripts/repro/make_tables.py --check
 python scripts/repro/make_figures.py

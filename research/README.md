@@ -1,6 +1,14 @@
 # 实验路线与证据索引
 
-[R19–180 研究进展](PROGRESS.md) · [跨批验证](R181.md)
+[R19–180 研究进展](PROGRESS.md) · [R181 跨批验证与 R186 定位](R181.md) · [R182–185 队列交付](R182-R185.md)
+
+## 最新记录
+
+| 轮次 | 结果与状态 | 复核材料 |
+|---|---|---|
+| R195 | [冻结 BB 的四数据集评测](R195.md) | [进度及大表](../docs/tables/Table_1_BB.md) · [逐类状态](results/R195/classes.csv) |
+| R194 | [百对错例与复核分界](R194.md) | [编号、参考、假设](results/R194/pairs.csv) · [五次排名](results/R194/scores.csv) |
+| R187–193 | [审核成本、换批收益及后续批次状态](R187-R193.md) | [逐轮记录](results/R187-R193/) · [成本曲线](results/R187-R193/R193/B.csv) |
 
 [主页](../README.md) · [数值对照](RESULTS.md) · [评估协议](PROTOCOL.md) · [审核实验](REVIEW.md) · [实现](../experiments/README.md)
 
